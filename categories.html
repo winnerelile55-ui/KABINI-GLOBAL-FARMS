@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071A33">
+<meta name="description" id="metaDescription" content="KABINI Categories — discover electronics, phones, computing, solar, power, Starlink, gaming, appliances, fashion and everyday essentials.">
+<meta name="keywords" content="KABINI categories, Nigeria marketplace, electronics, phones, computing, solar, inverter, Starlink, gaming, fitness">
+<meta name="author" content="KABINI Global Marketplace">
+<meta property="og:title" id="ogTitle" content="KABINI Categories | Shop Smarter">
+<meta property="og:description" id="ogDescription" content="Explore KABINI categories, products, deals and marketplace collections.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="categories.html">
+<title id="pageTitle">KABINI Categories | Shop Electronics, Phones, Computing, Solar & More</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+ --blue:#0057B8;--blue2:#1677E8;--blue3:#003B80;--red:#E31B23;--red2:#B90E18;
+ --navy:#071A33;--white:#fff;--bg:#F5F7FA;--g50:#F8FAFC;--g100:#F1F5F9;
+ --g200:#E2E8F0;--g300:#CBD5E1;--g400:#94A3B8;--g500:#64748B;--g600:#475569;
+ --g700:#334155;--g800:#1E293B;--g900:#0F172A;--r:10px;--pill:999px;
+ --shadow:0 8px 25px rgba(0,0,0,.09);--shadow2:0 15px 40px rgba(0,0,0,.12);
+ --container:1440px;--ease:.25s ease
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--g900);line-height:1.55;overflow-x:hidden}
+body.locked{overflow:hidden}
+a{text-decoration:none;color:inherit}button,input,select{font:inherit}button{cursor:pointer}
+img{display:block;max-width:100%}.container{width:min(calc(100% - 40px),var(--container));margin:auto}
+.sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--r);padding:10px 15px;font-size:12px;font-weight:800;transition:var(--ease)}
+.blue{background:var(--blue);color:#fff}.blue:hover{background:var(--blue3);transform:translateY(-1px)}
+.red{background:var(--red);color:#fff}.red:hover{background:var(--red2);transform:translateY(-1px)}
+.outline{background:#fff;color:var(--g800);border:1px solid var(--g300)}.outline:hover{border-color:var(--blue);color:var(--blue)}
+.announcement{background:var(--navy);color:#fff;font-size:11px}
+.announcement .container{min-height:34px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.announcement-left,.announcement-right{display:flex;gap:16px;align-items:center}.announcement a:hover{color:#9DD0FF}
+.header{position:sticky;top:0;z-index:70;background:#fff;box-shadow:0 2px 12px rgba(7,26,51,.08)}
+.desktop-main{min-height:78px;display:grid;grid-template-columns:240px minmax(300px,1fr) auto;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px}.logo-icon{width:42px;height:42px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.logo-main{display:block;font-size:24px;line-height:1;font-weight:900;letter-spacing:-.8px;color:var(--navy)}
+.logo-sub{display:block;color:var(--blue);font-size:8px;font-weight:900;letter-spacing:1.8px;margin-top:3px}
+.search-wrap{position:relative}.search{display:flex;min-height:48px;background:var(--g50);border:2px solid var(--g200);border-radius:11px;overflow:hidden}
+.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,87,184,.08)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0 12px;font-size:13px}
+.search .icon{padding-left:14px;color:var(--g500);display:grid;place-items:center}
+.ai-search{border:0;border-left:1px solid var(--g200);background:#fff;color:var(--blue);font-size:11px;font-weight:900;padding:0 11px}
+.search-submit{border:0;background:var(--blue);color:#fff;padding:0 20px;font-weight:900}
+.suggestions{display:none;position:absolute;left:0;right:0;top:55px;background:#fff;border:1px solid var(--g200);border-radius:12px;box-shadow:var(--shadow2);z-index:90;overflow:hidden}
+.suggestions.show{display:block}.suggestion{padding:11px 14px;border-bottom:1px solid var(--g100);font-size:11px;display:flex;gap:9px;cursor:pointer}
+.suggestion:hover{background:var(--g50);color:var(--blue)}
+.header-actions{display:flex;gap:17px;align-items:center}.header-action{display:flex;align-items:center;gap:8px;font-size:11px}
+.header-action-icon{position:relative;font-size:18px;color:var(--navy)}.header-action-label span{display:block;color:var(--g500);font-size:10px}
+.header-action-label strong{font-size:12px}.count{position:absolute;top:-9px;right:-10px;min-width:18px;height:18px;border-radius:var(--pill);background:var(--red);color:#fff;border:2px solid #fff;display:grid;place-items:center;font-size:9px;font-weight:900}
+.nav{background:var(--navy);color:#fff}.nav .container{display:flex;overflow:auto}
+.nav a{display:inline-flex;align-items:center;gap:8px;padding:12px 15px;font-size:11px;font-weight:800;white-space:nowrap;border-bottom:3px solid transparent}
+.nav a:hover,.nav a.active{background:#102B4C;border-bottom-color:var(--red)}
+.mobile-header{display:none}
+.breadcrumb{padding:15px 0 7px;color:var(--g500);font-size:11px}.breadcrumb a:hover{color:var(--blue)}
+.intro{padding:8px 0 17px}.intro-grid{display:grid;grid-template-columns:1fr minmax(320px,460px);gap:20px;align-items:end}
+.eyebrow{font-size:10px;color:var(--red);font-weight:900;letter-spacing:1.5px}.intro h1{font-size:clamp(30px,4vw,52px);line-height:1.03;color:var(--navy);margin:7px 0}
+.lead{font-size:14px;color:var(--g600);max-width:780px}
+.cat-search{background:#fff;border:1px solid var(--g200);border-radius:14px;padding:10px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.cat-search-row{display:flex;gap:7px}.cat-search input{flex:1;min-width:0;border:0;background:var(--g50);padding:12px;border-radius:8px;outline:0;font-size:12px}
+.cat-search button{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:0 15px}
+.cat-results{display:none;max-height:240px;overflow:auto;margin-top:7px}.cat-results.show{display:block}
+.cat-result{display:flex;justify-content:space-between;padding:9px;border-bottom:1px solid var(--g100);font-size:10px}
+.toolbar{position:sticky;top:78px;z-index:40;background:#fff;border:1px solid var(--g200);border-radius:11px;padding:9px;display:flex;justify-content:space-between;gap:10px;align-items:center;margin:8px 0 13px}
+.toolbar-left,.toolbar-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.chip{background:var(--g100);color:var(--g600);padding:7px 10px;border-radius:var(--pill);font-size:10px;font-weight:800}
+.toolbar select{border:1px solid var(--g300);border-radius:8px;padding:8px;font-size:10px;font-weight:800;background:#fff}
+.hero{min-height:240px;border-radius:16px;overflow:hidden;background:linear-gradient(105deg,var(--navy),#0B3564 62%,var(--blue));color:#fff;display:grid;grid-template-columns:1.15fr .85fr;box-shadow:var(--shadow);margin-bottom:12px}
+.hero-copy{padding:28px;position:relative;z-index:2}.hero-kicker{font-size:10px;color:#9DD0FF;font-weight:900;letter-spacing:1.5px}
+.hero h2{font-size:clamp(28px,4vw,45px);line-height:1.03;margin:7px 0}.hero p{font-size:12px;color:#DCEBFA;max-width:700px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.hero-art{display:grid;place-items:center}
+.hero-art-card{width:250px;aspect-ratio:1.15;border:1px solid rgba(255,255,255,.2);border-radius:24px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:75px;transform:rotate(4deg)}
+.subnav{display:flex;gap:7px;overflow:auto;padding:1px 1px 10px}.subnav a{white-space:nowrap;background:#fff;border:1px solid var(--g200);border-radius:var(--pill);padding:7px 10px;font-size:9px;font-weight:800}
+.subnav a:hover{border-color:var(--blue);color:var(--blue)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}.section-head h2{font-size:18px;color:var(--navy)}.section-head p{font-size:10px;color:var(--g500)}
+.category-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:17px}
+.cat-card{background:#fff;border:1px solid var(--g200);border-radius:12px;overflow:hidden;transition:var(--ease);min-height:145px}
+.cat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#B8D4F4}
+.cat-visual{height:74px;background:linear-gradient(135deg,#EFF6FF,#F8FAFC);display:grid;place-items:center}.cat-visual i{font-size:26px;color:var(--blue)}
+.cat-card:nth-child(3n) .cat-visual i{color:var(--red)}.cat-card:nth-child(4n) .cat-visual i{color:var(--navy)}
+.cat-body{padding:9px}.cat-name{font-size:10px;font-weight:900;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-desc{font-size:8px;color:var(--g500);line-height:1.35;min-height:24px;margin-top:3px}.cat-meta{display:flex;justify-content:space-between;gap:5px;font-size:8px;color:var(--g400);margin-top:6px}.cat-cta{color:var(--blue);font-weight:900}
+.market{display:grid;grid-template-columns:240px minmax(0,1fr);gap:15px}
+.sidebar{background:#fff;border:1px solid var(--g200);border-radius:13px;height:max-content;position:sticky;top:134px;overflow:hidden}
+.sidebar-title{background:var(--navy);color:#fff;padding:14px;font-size:12px;font-weight:900}.side-list a{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--g100);font-size:10px;color:var(--g700)}
+.side-list a.active,.side-list a:hover{background:#EFF6FF;color:var(--blue);border-left:3px solid var(--blue);font-weight:900}.side-count{font-size:8px;color:var(--g400)}
+.filter{padding:12px;border-top:1px solid var(--g200)}.filter h3{font-size:10px;color:var(--navy);margin-bottom:7px}.filter label{display:flex;gap:6px;font-size:9px;color:var(--g600);margin:6px 0;align-items:center}
+.filter input[type=checkbox]{accent-color:var(--blue)}.price-inputs{display:grid;grid-template-columns:1fr 1fr;gap:5px}.price-inputs input{width:100%;padding:7px;border:1px solid var(--g300);border-radius:7px;font-size:9px}
+.content-block{background:#fff;border:1px solid var(--g200);border-radius:13px;padding:13px;margin-bottom:12px}.see-all{font-size:10px;color:var(--blue);font-weight:900}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.product-card{background:#fff;border:1px solid var(--g200);border-radius:10px;overflow:hidden;transition:var(--ease);min-width:0}
+.product-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#BBD5F2}.product-image{height:185px;position:relative;overflow:hidden;background:var(--g50)}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.45s}.product-card:hover .product-image img{transform:scale(1.045)}
+.badge{position:absolute;left:7px;top:7px;background:var(--red);color:#fff;border-radius:5px;padding:4px 6px;font-size:8px;font-weight:900}
+.wish{position:absolute;right:7px;top:7px;width:31px;height:31px;border-radius:50%;border:1px solid var(--g200);background:#fff;display:grid;place-items:center;color:var(--g600)}
+.wish.active{color:var(--red);background:#FFF2F2}.product-body{padding:9px}.brand{font-size:8px;color:var(--g400);font-weight:900;text-transform:uppercase}
+.product-name{display:block;font-size:10px;line-height:1.35;font-weight:800;color:var(--g800);min-height:28px;margin:4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rating{font-size:8px;display:flex;gap:4px;align-items:center}.stars{color:#F59E0B;letter-spacing:-2px}.muted{color:var(--g400)}
+.price-row{display:flex;gap:5px;align-items:baseline;flex-wrap:wrap;margin-top:6px}.price{font-size:14px;font-weight:900;color:var(--navy)}.old{font-size:8px;text-decoration:line-through;color:var(--g400)}
+.discount{font-size:8px;color:var(--red);font-weight:900;background:#FFF0F0;padding:3px 4px;border-radius:4px}
+.stock{font-size:8px;color:var(--g500);margin-top:4px}.stock.low{color:var(--red);font-weight:900}
+.actions{display:grid;grid-template-columns:1fr 35px;gap:5px;margin-top:8px}.add{border:0;background:var(--blue);color:#fff;border-radius:7px;font-size:8px;font-weight:900}.quick{border:1px solid var(--g300);background:#fff;border-radius:7px;color:var(--navy)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:9px;overflow:auto;padding-bottom:4px;scroll-behavior:smooth}
+.rail-controls{display:flex;gap:5px}.rail-controls button{width:30px;height:30px;border:1px solid var(--g300);border-radius:7px;background:#fff}
+.promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.promo{min-height:145px;border-radius:12px;padding:18px;color:#fff;background:linear-gradient(135deg,var(--blue),#0D2F5B);overflow:hidden}
+.promo:nth-child(2){background:linear-gradient(135deg,var(--navy),#154B80)}.promo:nth-child(3){background:linear-gradient(135deg,var(--red),#8F0D14)}
+.promo span{font-size:8px;font-weight:900;letter-spacing:1px}.promo h3{font-size:19px;line-height:1.05;margin:6px 0}.promo p{font-size:9px;color:rgba(255,255,255,.85)}.promo a{display:inline-flex;margin-top:11px;background:#fff;color:var(--navy);padding:6px 9px;border-radius:7px;font-size:8px;font-weight:900}
+.brands{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.brand-chip{background:var(--g50);border:1px solid var(--g200);padding:11px 6px;text-align:center;border-radius:8px;font-size:9px;font-weight:900;color:var(--g700)}
+.brand-chip:hover{border-color:var(--blue);color:var(--blue);background:#fff}
+.empty{padding:45px 20px;text-align:center;border:1px dashed var(--g300);border-radius:12px}.empty i{font-size:34px;color:var(--g400)}.empty h3{color:var(--navy);margin:8px}.empty p{font-size:11px;color:var(--g500);margin-bottom:12px}
+.toast-wrap{position:fixed;right:18px;bottom:20px;z-index:160;display:grid;gap:8px}.toast{min-width:240px;background:var(--navy);color:#fff;border-left:4px solid var(--blue);border-radius:8px;padding:10px 12px;box-shadow:var(--shadow2);font-size:10px;font-weight:800;display:flex;gap:8px;animation:toast .25s ease}
+.toast.error{border-left-color:var(--red)}@keyframes toast{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+.modal-bg,.drawer-bg{position:fixed;inset:0;background:rgba(7,26,51,.65);z-index:120;display:none}.modal-bg.show,.drawer-bg.show{display:flex}
+.modal-bg{align-items:center;justify-content:center;padding:18px}.modal{width:min(880px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:15px;position:relative}
+.close{position:absolute;right:10px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:#fff;box-shadow:var(--shadow);z-index:2}
+.quick-grid{display:grid;grid-template-columns:.9fr 1.1fr}.quick-image{min-height:430px;background:var(--g50);padding:20px;display:grid;place-items:center}.quick-image img{width:100%;height:100%;max-height:430px;object-fit:contain}
+.quick-info{padding:28px}.quick-info h2{font-size:26px;color:var(--navy);line-height:1.15}.quick-brand{font-size:9px;color:var(--g500);font-weight:900;margin-bottom:5px}.quick-price{font-size:27px;color:var(--blue);font-weight:900;margin:11px 0}
+.qty{display:flex;border:1px solid var(--g300);width:max-content;border-radius:7px;overflow:hidden;margin:12px 0}.qty button{border:0;width:34px;background:var(--g100)}.qty input{border:0;width:44px;text-align:center;outline:0}
+.quick-actions{display:flex;gap:7px;flex-wrap:wrap}.drawer{position:fixed;left:0;top:0;bottom:0;width:min(360px,92vw);background:#fff;z-index:121;transform:translateX(-100%);transition:.25s;overflow:auto}.drawer.show{transform:none}
+.drawer-head{background:var(--navy);color:#fff;padding:15px;display:flex;justify-content:space-between}.drawer-body{padding:15px}
+.ai-fab{position:fixed;right:19px;bottom:82px;width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:var(--blue);color:#fff;box-shadow:0 12px 30px rgba(0,87,184,.3);z-index:80;font-size:10px;font-weight:900}.ai-fab span{display:block;font-size:7px}
+.ai-panel{position:fixed;right:19px;bottom:150px;width:min(380px,calc(100vw - 30px));height:535px;background:#fff;border:1px solid var(--g200);border-radius:15px;box-shadow:0 25px 70px rgba(7,26,51,.25);z-index:100;display:none;overflow:hidden}.ai-panel.show{display:flex;flex-direction:column}
+.ai-head{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:13px;display:flex;justify-content:space-between}.ai-head strong{font-size:13px}.ai-head small{display:block;font-size:8px;color:#CBE2F9}.ai-close{border:0;background:transparent;color:#fff;font-size:18px}
+.ai-messages{flex:1;overflow:auto;background:var(--g50);padding:12px;display:grid;align-content:start;gap:7px}.ai-msg{max-width:86%;font-size:10px;padding:9px 11px;border-radius:10px;line-height:1.5}.ai-msg.bot{background:#fff;border:1px solid var(--g200)}.ai-msg.user{background:var(--blue);color:#fff;justify-self:end}
+.ai-prompts{display:flex;gap:5px;overflow:auto;padding:7px;border-top:1px solid var(--g200)}.ai-prompt{white-space:nowrap;border:1px solid var(--g300);background:#fff;border-radius:var(--pill);padding:6px 8px;font-size:8px;font-weight:800}
+.ai-form{display:flex;border-top:1px solid var(--g200)}.ai-form input{flex:1;border:0;outline:0;padding:11px;font-size:10px}.ai-form button{width:48px;border:0;background:var(--blue);color:#fff}
+.footer{margin-top:30px;background:var(--navy);color:#fff}.footer-main{padding:34px 0;display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:23px}
+.footer h3{font-size:11px;margin-bottom:9px}.footer p,.footer a{font-size:9px;color:#AFC2D9}.footer li{margin:6px 0}.footer a:hover{color:#fff}.footer-brand p{max-width:330px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:12px 0;display:flex;justify-content:space-between;gap:12px;font-size:8px;color:#91A7C0}
+.bottom-nav{display:none}
+@media(max-width:1200px){.category-grid{grid-template-columns:repeat(5,1fr)}.product-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:992px){.desktop-main{grid-template-columns:200px 1fr}.header-actions{display:none}.category-grid{grid-template-columns:repeat(4,1fr)}.market{grid-template-columns:205px 1fr}.product-grid{grid-template-columns:repeat(3,1fr)}.footer-main{grid-template-columns:1.5fr repeat(2,1fr)}}
+@media(max-width:768px){
+ .container{width:calc(100% - 24px)}.desktop-header{display:none}.mobile-header{display:block}.mobile-top{min-height:59px;display:flex;align-items:center;justify-content:space-between;gap:9px}.mobile-menu-button{border:1px solid var(--g300);background:#fff;border-radius:8px;width:38px;height:38px;color:var(--navy)}
+ .mobile-actions{display:flex;gap:14px}.mobile-action{position:relative;font-size:18px;color:var(--navy)}.mobile-search{padding-bottom:10px}.mobile-search .search{min-height:43px}
+ .mobile-menu{position:fixed;inset:0;background:rgba(7,26,51,.6);z-index:100;display:none}.mobile-menu.show{display:block}.mobile-panel{width:min(350px,88vw);height:100%;background:var(--navy);color:#fff;padding:18px;overflow:auto}.mobile-panel a{display:flex;gap:10px;padding:12px 3px;border-bottom:1px solid rgba(255,255,255,.08);font-size:11px;font-weight:800}
+ .intro-grid{grid-template-columns:1fr}.toolbar{top:103px;flex-wrap:wrap}.market{display:block}.sidebar{display:none}.hero{grid-template-columns:1fr;min-height:255px}.hero-art{display:none}.category-grid{grid-template-columns:repeat(3,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}.product-image{height:160px}.promo-grid{grid-template-columns:1fr}.brands{grid-template-columns:repeat(3,1fr)}
+ .bottom-nav{position:fixed;display:grid;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid var(--g200);grid-template-columns:repeat(5,1fr);z-index:75;box-shadow:0 -6px 20px rgba(0,0,0,.08)}.bottom-nav a{display:grid;place-items:center;align-content:center;gap:2px;color:var(--g500);font-size:8px;font-weight:900}.bottom-nav a i{font-size:16px}.bottom-nav a.active{color:var(--blue)}body{padding-bottom:64px}
+ .ai-fab{right:13px;bottom:78px}.ai-panel{right:10px;bottom:140px}.quick-grid{grid-template-columns:1fr}.quick-image{min-height:270px;max-height:300px}.quick-info{padding:20px}
+}
+@media(max-width:576px){.container{width:calc(100% - 18px)}.category-grid{grid-template-columns:repeat(2,1fr);gap:7px}.product-grid{gap:7px}.product-image{height:145px}.product-body{padding:8px}.product-name{font-size:9px}.price{font-size:12px}.actions{grid-template-columns:1fr 33px}.promo{min-height:135px}.brands{grid-template-columns:repeat(2,1fr)}.footer-main{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}.footer-bottom{flex-direction:column}}
+</style>
+</head>
+
+<body>
+<div class="announcement">
+  <div class="container">
+    <div class="announcement-left"><i class="fa-solid fa-bolt"></i><span>Welcome to <strong>KABINI GLOBAL MARKETPLACE</strong> — Shop smarter, live better.</span></div>
+    <div class="announcement-right"><a href="#deals">Hot Deals</a><a href="categories.html">Shop Categories</a></div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="desktop-header">
+    <div class="container desktop-main">
+      <a href="index.html" class="logo" aria-label="KABINI Home"><span class="logo-icon"><i class="fa-solid fa-bag-shopping"></i></span><span><span class="logo-main">KABINI</span><span class="logo-sub">GLOBAL MARKETPLACE</span></span></a>
+      <div class="search-wrap">
+        <form class="search" id="desktopSearchForm" role="search">
+          <span class="icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input id="desktopSearchInput" type="search" placeholder="Search products, brands and categories..." autocomplete="off" aria-label="Search KABINI">
+          <button type="button" class="ai-search" id="desktopAiButton">AI</button>
+          <button type="submit" class="search-submit">Search</button>
+        </form>
+        <div class="suggestions" id="desktopSuggestions"></div>
+      </div>
+      <div class="header-actions">
+        <a class="header-action" href="account.html"><span class="header-action-icon"><i class="fa-regular fa-user"></i></span><span class="header-action-label"><span>Hello, Guest</span><strong>Account</strong></span></a>
+        <a class="header-action" href="wishlist.html"><span class="header-action-icon"><i class="fa-regular fa-heart"></i><span class="count" id="wishlistCount">0</span></span><span class="header-action-label"><span>My</span><strong>Wishlist</strong></span></a>
+        <a class="header-action" href="cart.html"><span class="header-action-icon"><i class="fa-solid fa-cart-shopping"></i><span class="count" id="cartCount">0</span></span><span class="header-action-label"><span>My</span><strong>Cart</strong></span></a>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="container">
+        <a class="active" href="categories.html"><i class="fa-solid fa-layer-group"></i> All Categories</a>
+        <a href="categories.html?category=power"><i class="fa-solid fa-bolt"></i> Power & Solar</a>
+        <a href="categories.html?category=starlink"><i class="fa-solid fa-satellite"></i> Starlink</a>
+        <a href="categories.html?category=phones"><i class="fa-solid fa-mobile-screen"></i> Phones & Tablets</a>
+        <a href="categories.html?category=computing"><i class="fa-solid fa-laptop"></i> Computing</a>
+        <a href="categories.html?category=electronics"><i class="fa-solid fa-plug"></i> Electronics</a>
+        <a href="categories.html?category=fashion"><i class="fa-solid fa-shirt"></i> Fashion</a>
+        <a href="categories.html?category=supermarket"><i class="fa-solid fa-basket-shopping"></i> Supermarket</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="mobile-header">
+    <div class="container">
+      <div class="mobile-top">
+        <button class="mobile-menu-button" id="mobileMenuOpen" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+        <a href="index.html" class="logo"><span class="logo-icon"><i class="fa-solid fa-bag-shopping"></i></span><span><span class="logo-main" style="font-size:21px">KABINI</span><span class="logo-sub" style="font-size:7px">GLOBAL MARKETPLACE</span></span></a>
+        <div class="mobile-actions">
+          <a class="mobile-action" href="wishlist.html" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="count" id="mobileWishlistCount">0</span></a>
+          <a class="mobile-action" href="cart.html" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i><span class="count" id="mobileCartCount">0</span></a>
+        </div>
+      </div>
+      <div class="mobile-search">
+        <form class="search" id="mobileSearchForm" role="search">
+          <span class="icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input id="mobileSearchInput" type="search" placeholder="Search KABINI products..." autocomplete="off">
+          <button type="button" class="ai-search" id="mobileAiButton">AI</button>
+          <button class="search-submit" type="submit" aria-label="Search"><i class="fa-solid fa-search"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-panel" role="dialog" aria-label="KABINI navigation">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:17px">
+      <a href="index.html" class="logo"><span class="logo-icon" style="background:#fff;color:var(--blue)"><i class="fa-solid fa-bag-shopping"></i></span><span><span class="logo-main" style="color:#fff;font-size:22px">KABINI</span><span class="logo-sub" style="color:#9DD0FF">GLOBAL MARKETPLACE</span></span></a>
+      <button class="btn outline" id="mobileMenuClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="categories.html"><i class="fa-solid fa-layer-group"></i> All Categories</a>
+    <a href="categories.html?category=electronics"><i class="fa-solid fa-plug"></i> Electronics</a>
+    <a href="categories.html?category=phones"><i class="fa-solid fa-mobile-screen"></i> Phones & Tablets</a>
+    <a href="categories.html?category=computing"><i class="fa-solid fa-laptop"></i> Computing</a>
+    <a href="categories.html?category=power"><i class="fa-solid fa-bolt"></i> Power & Solar</a>
+    <a href="categories.html?category=starlink"><i class="fa-solid fa-satellite"></i> Starlink & Internet</a>
+    <a href="categories.html?category=gaming"><i class="fa-solid fa-gamepad"></i> Gaming</a>
+    <a href="categories.html?category=fitness"><i class="fa-solid fa-dumbbell"></i> Sports & Fitness</a>
+    <a href="account.html"><i class="fa-regular fa-user"></i> Account</a>
+  </div>
+</div>
+
+<main>
+<div class="container">
+  <div class="breadcrumb" id="breadcrumb"><a href="index.html">Home</a> › <a href="categories.html">Categories</a></div>
+
+  <section class="intro">
+    <div class="intro-grid">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-layer-group"></i> KABINI MARKETPLACE</span>
+        <h1 id="pageHeading">KABINI CATEGORIES</h1>
+        <p class="lead" id="pageDescription">Explore electronics, phones, computing, power solutions, home appliances, Starlink, gaming, fashion and everyday essentials in one marketplace.</p>
+      </div>
+      <div class="cat-search">
+        <div class="cat-search-row">
+          <input id="categorySearchInput" type="search" placeholder="Search categories, products or brands..." aria-label="Search categories">
+          <button id="categorySearchButton" type="button" aria-label="Search"><i class="fa-solid fa-search"></i></button>
+        </div>
+        <div class="cat-results" id="catResults"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <span class="chip" id="resultCount">30 products</span>
+      <span class="chip" id="activeChip">All Categories</span>
+      <button class="btn outline" id="filterOpen"><i class="fa-solid fa-sliders"></i> Filters</button>
+    </div>
+    <div class="toolbar-right">
+      <label class="sr" for="sortSelect">Sort products</label>
+      <select id="sortSelect">
+        <option value="featured">Featured</option><option value="newest">Newest</option>
+        <option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option>
+        <option value="rating">Highest Rated</option><option value="popular">Most Popular</option>
+        <option value="discount">Biggest Discount</option><option value="stock">Best Availability</option>
+      </select>
+    </div>
+  </div>
+
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <span class="hero-kicker" id="heroKicker">KABINI GLOBAL MARKETPLACE</span>
+      <h2 id="heroTitle">Discover Everything in One Marketplace</h2>
+      <p id="heroText">From everyday essentials to premium technology, power and connectivity — browse by category and move from discovery to checkout.</p>
+      <div class="hero-actions">
+        <a class="btn red" href="#products" id="heroShop">Shop Featured Products <i class="fa-solid fa-arrow-right"></i></a>
+        <a class="btn outline" href="index.html" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3)"><i class="fa-solid fa-house"></i> Back to KABINI Home</a>
+      </div>
+    </div>
+    <div class="hero-art"><div class="hero-art-card"><i id="heroIcon" class="fa-solid fa-layer-group"></i></div></div>
+  </section>
+
+  <div class="subnav" id="subnav"></div>
+
+  <div class="section-head">
+    <div><h2>Explore Categories</h2><p>Browse the marketplace by department and shopping intent.</p></div>
+    <span class="chip" id="categoryCount">30 categories</span>
+  </div>
+  <div class="category-grid" id="categoryGrid"></div>
+
+  <div class="market" id="products">
+    <aside class="sidebar">
+      <div class="sidebar-title"><i class="fa-solid fa-bars-staggered"></i> Shop Categories</div>
+      <div class="side-list" id="sideList"></div>
+      <div class="filter"><h3>Brand</h3><div id="brandFilters"></div></div>
+      <div class="filter"><h3>Rating</h3><label><input type="checkbox" data-rating="4"> 4★ & above</label><label><input type="checkbox" data-rating="4.5"> 4.5★ & above</label></div>
+      <div class="filter"><h3>Availability</h3><label><input id="stockOnly" type="checkbox"> In stock</label><label><input id="lowStockOnly" type="checkbox"> Limited stock</label></div>
+      <div class="filter"><h3>Deals</h3><label><input id="featuredOnly" type="checkbox"> Featured</label><label><input id="bestsellerOnly" type="checkbox"> Best sellers</label><label><input id="dealOnly" type="checkbox"> On deal</label></div>
+      <div class="filter"><h3>Price range</h3><div class="price-inputs"><input id="minPrice" type="number" placeholder="Min ₦"><input id="maxPrice" type="number" placeholder="Max ₦"></div><button class="btn blue" id="applyPrice" style="width:100%;margin-top:6px">Apply Price</button></div>
+      <div class="filter"><button class="btn outline" id="clearFilters" style="width:100%">Clear Filters</button></div>
+    </aside>
+
+    <section aria-live="polite">
+      <div class="content-block">
+        <div class="section-head"><div><h2 id="productHeading">Featured Marketplace Products</h2><p id="productSubheading">Browse products across KABINI's marketplace.</p></div><a class="see-all" href="products.html">See All Products →</a></div>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty" id="emptyState" style="display:none"><i class="fa-solid fa-box-open"></i><h3>No products found</h3><p>Try changing your filters or search.</p><button class="btn blue" id="emptyClear">Clear Filters</button> <a class="btn outline" href="categories.html">Browse Categories</a></div>
+      </div>
+
+      <section class="content-block" id="deals">
+        <div class="section-head"><div><h2 id="dealHeading">KABINI Deals</h2><p>High-density product shelves for quick comparison.</p></div><div class="rail-controls"><button data-prev="dealRail" aria-label="Previous deals"><i class="fa-solid fa-chevron-left"></i></button><button data-next="dealRail" aria-label="Next deals"><i class="fa-solid fa-chevron-right"></i></button></div></div>
+        <div class="rail" id="dealRail"></div>
+      </section>
+
+      <section class="content-block">
+        <div class="section-head"><div><h2>Promotional Collections</h2><p>Category-aware banners designed for marketplace discovery.</p></div></div>
+        <div class="promo-grid" id="promoGrid"></div>
+      </section>
+
+      <section class="content-block">
+        <div class="section-head"><div><h2>Popular Brands</h2><p>Marketplace discovery labels — not partnership claims.</p></div></div>
+        <div class="brands" id="brandRow"></div>
+      </section>
+
+      <section class="content-block">
+        <div class="section-head"><div><h2>Recommended for You</h2><p>Lightweight client-side recommendations based on category relevance.</p></div></div>
+        <div class="rail" id="recommendRail"></div>
+      </section>
+
+      <section class="content-block" id="recentBlock" style="display:none">
+        <div class="section-head"><div><h2>Recently Viewed</h2><p>Stored locally in this browser.</p></div></div>
+        <div class="rail" id="recentRail"></div>
+      </section>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><span class="logo-icon"><i class="fa-solid fa-bag-shopping"></i></span><span><span class="logo-main" style="color:#fff">KABINI</span><span class="logo-sub" style="color:#9DD0FF">GLOBAL MARKETPLACE</span></span></a>
+      <p style="margin-top:10px">A category-first marketplace experience for technology, power solutions, home essentials, lifestyle products and more.</p>
+      <p style="margin-top:8px">Payment options: TRANSFER · CARD · PAY ON DELIVERY*</p>
+    </div>
+    <div><h3>Shop</h3><ul><li><a href="products.html">All Products</a></li><li><a href="categories.html">Categories</a></li><li><a href="categories.html?category=power">Power & Solar</a></li><li><a href="categories.html?category=starlink">Starlink & Internet</a></li><li><a href="categories.html?category=phones">Phones & Tablets</a></li></ul></div>
+    <div><h3>Customer Service</h3><ul><li><a href="contact.html">Contact</a></li><li><a href="faq.html">FAQ</a></li><li><a href="about.html">About KABINI</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+    <div><h3>Your Account</h3><ul><li><a href="account.html">Account</a></li><li><a href="wishlist.html">Wishlist</a></li><li><a href="cart.html">Cart</a></li><li><a href="checkout.html">Checkout</a></li></ul></div>
+    <div><h3>Connect</h3><ul><li><a id="whatsappFooter" target="_blank" rel="noopener">WhatsApp Shopping</a></li><li><a id="instagramFooter" target="_blank" rel="noopener">Instagram</a></li><li><a href="contact.html">Support</a></li></ul></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="footerYear"></span> KABINI GLOBAL MARKETPLACE. All rights reserved.</span><span>Scalable marketplace category engine.</span></div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <a href="index.html"><i class="fa-solid fa-house"></i><span>HOME</span></a>
+  <a class="active" href="categories.html"><i class="fa-solid fa-layer-group"></i><span>CATEGORIES</span></a>
+  <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i><span>SEARCH</span></a>
+  <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i><span>CART <b id="bottomCartCount">0</b></span></a>
+  <a href="account.html"><i class="fa-regular fa-user"></i><span>ACCOUNT</span></a>
+</nav>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<div class="modal-bg" id="quickBg" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="quickTitle">
+    <button class="close" id="quickClose" aria-label="Close quick view"><i class="fa-solid fa-xmark"></i></button>
+    <div class="quick-grid">
+      <div class="quick-image"><img id="quickImage" alt=""></div>
+      <div class="quick-info">
+        <div class="quick-brand" id="quickBrand"></div>
+        <h2 id="quickTitle"></h2>
+        <div id="quickRating"></div>
+        <div><span class="quick-price" id="quickPrice"></span> <span id="quickOld" style="font-size:11px;color:var(--g400);text-decoration:line-through"></span></div>
+        <div id="quickDiscount" style="font-size:10px;color:var(--red);font-weight:900"></div>
+        <p id="quickDescription" style="font-size:11px;color:var(--g600);margin-top:8px"></p>
+        <p id="quickStock" style="font-size:10px;color:var(--g600);margin-top:8px"></p>
+        <div class="qty"><button id="qtyMinus" type="button">−</button><input id="quickQty" type="number" min="1" value="1" aria-label="Quantity"><button id="qtyPlus" type="button">+</button></div>
+        <div class="quick-actions"><button class="btn blue" id="quickAdd"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button><button class="btn outline" id="quickWish"><i class="fa-regular fa-heart"></i> Wishlist</button><a class="btn red" id="quickDetails" href="#">View Full Details</a></div>
+        <button class="btn outline" id="quickWhatsApp" style="margin-top:8px"><i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="filterDrawer" aria-label="Mobile filters">
+  <div class="drawer-head"><strong>Filters</strong><button class="btn outline" id="drawerClose" aria-label="Close filters"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="drawer-body">
+    <div class="filter"><h3>Brand</h3><div id="mobileBrands"></div></div>
+    <div class="filter"><h3>Rating</h3><label><input type="checkbox" data-mobile-rating="4"> 4★ & above</label><label><input type="checkbox" data-mobile-rating="4.5"> 4.5★ & above</label></div>
+    <div class="filter"><h3>Availability</h3><label><input id="mobileStock" type="checkbox"> In stock</label><label><input id="mobileLowStock" type="checkbox"> Limited stock</label></div>
+    <div class="filter"><h3>Deals</h3><label><input id="mobileDeal" type="checkbox"> On deal</label><label><input id="mobileFeatured" type="checkbox"> Featured</label></div>
+    <div class="filter"><button class="btn blue" id="mobileApply" style="width:100%">Apply Filters</button><button class="btn outline" id="mobileClear" style="width:100%;margin-top:7px">Clear Filters</button></div>
+  </div>
+</aside>
+
+<button class="ai-fab" id="aiFab" aria-label="Open KABINI AI"><i class="fa-solid fa-sparkles"></i><span>KABINI AI</span></button>
+<section class="ai-panel" id="aiPanel" aria-label="KABINI AI shopping assistant">
+  <header class="ai-head"><div><strong>KABINI AI</strong><small>Demo shopping assistant · future API ready</small></div><button class="ai-close" id="aiClose" aria-label="Close AI"><i class="fa-solid fa-xmark"></i></button></header>
+  <div class="ai-messages" id="aiMessages"><div class="ai-msg bot">Hi. I can help you discover categories and products. Try “laptop under ₦500,000”, “solar”, “Starlink setup” or “gym equipment”.</div></div>
+  <div class="ai-prompts"><button class="ai-prompt" data-ai="Find me a laptop">Find a laptop</button><button class="ai-prompt" data-ai="Show me solar products">Show solar</button><button class="ai-prompt" data-ai="I need a Starlink setup">Starlink setup</button><button class="ai-prompt" data-ai="Show me gym equipment">Gym equipment</button></div>
+  <form class="ai-form" id="aiForm"><input id="aiInput" placeholder="Ask KABINI AI..." autocomplete="off" aria-label="Ask KABINI AI"><button aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button></form>
+</section>
+
+<script>
+"use strict";
+
+/* ==========================================================
+   KABINI CATEGORY ENGINE
+   Reuses the homepage storage architecture:
+   kabini_cart
+   kabini_wishlist
+   kabini_recently_viewed
+   Numeric product IDs
+========================================================== */
+
+const KABINI_CONFIG={
+  cartKey:"kabini_cart",
+  wishlistKey:"kabini_wishlist",
+  recentKey:"kabini_recently_viewed",
+  recentLimit:8,
+  whatsappNumber:"234XXXXXXXXXX",
+  instagramUrl:"https://instagram.com/YOUR_KABINI_USERNAME",
+  imageFallback:"data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="700" height="500"><rect width="100%" height="100%" fill="#F1F5F9"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Arial" font-size="30" fill="#0057B8">KABINI</text></svg>')
+};
+
+const KABINI_PRODUCTS=[
+  {
+    "id": 1,
+    "name": "Premium Wireless Headphones",
+    "brand": "Kabini Audio",
+    "category": "Electronics",
+    "price": 45000,
+    "oldPrice": 60000,
+    "rating": 4.8,
+    "reviews": 24,
+    "stock": 20,
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85",
+    "description": "Premium wireless audio experience."
+  },
+  {
+    "id": 2,
+    "name": "Smart Lifestyle Wristwatch",
+    "brand": "Kabini Wear",
+    "category": "Electronics",
+    "price": 35000,
+    "oldPrice": 50000,
+    "rating": 4.7,
+    "reviews": 18,
+    "stock": 15,
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85",
+    "description": "Stylish modern wristwatch."
+  },
+  {
+    "id": 3,
+    "name": "Sport Lifestyle Sneakers",
+    "brand": "Kabini Fashion",
+    "category": "Fashion",
+    "price": 52000,
+    "oldPrice": 65000,
+    "rating": 4.5,
+    "reviews": 32,
+    "stock": 25,
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85",
+    "description": "Comfortable everyday sports footwear."
+  },
+  {
+    "id": 4,
+    "name": "Compact Digital Camera",
+    "brand": "Kabini Tech",
+    "category": "Electronics",
+    "price": 170000,
+    "oldPrice": 200000,
+    "rating": 4.8,
+    "reviews": 16,
+    "stock": 8,
+    "image": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99e?auto=format&fit=crop&w=700&q=85",
+    "description": "Compact camera for photography."
+  },
+  {
+    "id": 5,
+    "name": "Modern Smartphone",
+    "brand": "Kabini Mobile",
+    "category": "Phones & Tablets",
+    "price": 245000,
+    "oldPrice": 299000,
+    "rating": 4.6,
+    "reviews": 45,
+    "stock": 12,
+    "image": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=700&q=85",
+    "description": "Modern smartphone with premium features."
+  },
+  {
+    "id": 6,
+    "name": "Laptop Computer Setup",
+    "brand": "Kabini Computing",
+    "category": "Computing",
+    "price": 850000,
+    "oldPrice": 950000,
+    "rating": 4.9,
+    "reviews": 21,
+    "stock": 7,
+    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=85",
+    "description": "Computer setup for work and productivity."
+  },
+  {
+    "id": 7,
+    "name": "Solar Panel System",
+    "brand": "Kabini Energy",
+    "category": "Power & Solar",
+    "price": 450000,
+    "oldPrice": 550000,
+    "rating": 4.8,
+    "reviews": 14,
+    "stock": 10,
+    "image": "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=85",
+    "description": "Solar power equipment."
+  },
+  {
+    "id": 8,
+    "name": "Solar Inverter",
+    "brand": "Kabini Energy",
+    "category": "Power & Solar",
+    "price": 275000,
+    "oldPrice": 320000,
+    "rating": 4.7,
+    "reviews": 19,
+    "stock": 12,
+    "image": "https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=700&q=85",
+    "description": "Power conversion equipment."
+  },
+  {
+    "id": 9,
+    "name": "Rechargeable Solar Lamp",
+    "brand": "Kabini Energy",
+    "category": "Power & Solar",
+    "price": 18000,
+    "oldPrice": 25000,
+    "rating": 4.5,
+    "reviews": 36,
+    "stock": 30,
+    "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=85",
+    "description": "Portable lighting solution."
+  },
+  {
+    "id": 10,
+    "name": "Solar Battery",
+    "brand": "Kabini Energy",
+    "category": "Power & Solar",
+    "price": 320000,
+    "oldPrice": 370000,
+    "rating": 4.7,
+    "reviews": 11,
+    "stock": 9,
+    "image": "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=700&q=85",
+    "description": "Energy storage battery."
+  },
+  {
+    "id": 11,
+    "name": "Satellite Internet Kit",
+    "brand": "Kabini Connect",
+    "category": "Starlink & Networking",
+    "price": 850000,
+    "oldPrice": 920000,
+    "rating": 4.9,
+    "reviews": 27,
+    "stock": 6,
+    "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=85",
+    "description": "Satellite internet equipment."
+  },
+  {
+    "id": 12,
+    "name": "Wi-Fi Router",
+    "brand": "Kabini Connect",
+    "category": "Starlink & Networking",
+    "price": 45000,
+    "oldPrice": 60000,
+    "rating": 4.6,
+    "reviews": 35,
+    "stock": 18,
+    "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=700&q=85",
+    "description": "Wireless network router."
+  },
+  {
+    "id": 13,
+    "name": "Networking Cable Kit",
+    "brand": "Kabini Connect",
+    "category": "Starlink & Networking",
+    "price": 15000,
+    "oldPrice": 20000,
+    "rating": 4.5,
+    "reviews": 20,
+    "stock": 25,
+    "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=85",
+    "description": "Networking cables and accessories."
+  },
+  {
+    "id": 14,
+    "name": "Wireless Smartphone",
+    "brand": "Kabini Mobile",
+    "category": "Phones & Tablets",
+    "price": 220000,
+    "oldPrice": 260000,
+    "rating": 4.7,
+    "reviews": 42,
+    "stock": 15,
+    "image": "https://images.unsplash.com/photo-151170-1595e6a6f4f9?auto=format&fit=crop&w=700&q=85",
+    "description": "Smartphone with modern design."
+  },
+  {
+    "id": 15,
+    "name": "Tablet Device",
+    "brand": "Kabini Mobile",
+    "category": "Phones & Tablets",
+    "price": 180000,
+    "oldPrice": 220000,
+    "rating": 4.6,
+    "reviews": 17,
+    "stock": 10,
+    "image": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=700&q=85",
+    "description": "Portable tablet device."
+  },
+  {
+    "id": 16,
+    "name": "Laptop Computer",
+    "brand": "Kabini Computing",
+    "category": "Computing",
+    "price": 750000,
+    "oldPrice": 890000,
+    "rating": 4.8,
+    "reviews": 28,
+    "stock": 8,
+    "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=700&q=85",
+    "description": "Portable laptop computer."
+  },
+  {
+    "id": 17,
+    "name": "Wireless Keyboard",
+    "brand": "Kabini Computing",
+    "category": "Computing",
+    "price": 25000,
+    "oldPrice": 35000,
+    "rating": 4.5,
+    "reviews": 33,
+    "stock": 20,
+    "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=85",
+    "description": "Wireless keyboard accessory."
+  },
+  {
+    "id": 18,
+    "name": "Wireless Mouse",
+    "brand": "Kabini Computing",
+    "category": "Computing",
+    "price": 18000,
+    "oldPrice": 25000,
+    "rating": 4.6,
+    "reviews": 29,
+    "stock": 30,
+    "image": "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=700&q=85",
+    "description": "Wireless mouse for productivity."
+  },
+  {
+    "id": 19,
+    "name": "Smart Television",
+    "brand": "Kabini Electronics",
+    "category": "Electronics",
+    "price": 420000,
+    "oldPrice": 500000,
+    "rating": 4.8,
+    "reviews": 26,
+    "stock": 9,
+    "image": "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=700&q=85",
+    "description": "Smart television."
+  },
+  {
+    "id": 20,
+    "name": "Bluetooth Speaker",
+    "brand": "Kabini Audio",
+    "category": "Electronics",
+    "price": 32000,
+    "oldPrice": 45000,
+    "rating": 4.6,
+    "reviews": 31,
+    "stock": 21,
+    "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=85",
+    "description": "Portable Bluetooth audio speaker."
+  },
+  {
+    "id": 21,
+    "name": "Fashion Backpack",
+    "brand": "Kabini Fashion",
+    "category": "Fashion",
+    "price": 28000,
+    "oldPrice": 40000,
+    "rating": 4.5,
+    "reviews": 25,
+    "stock": 20,
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85",
+    "description": "Everyday backpack."
+  },
+  {
+    "id": 22,
+    "name": "Classic Fashion Watch",
+    "brand": "Kabini Fashion",
+    "category": "Fashion",
+    "price": 42000,
+    "oldPrice": 55000,
+    "rating": 4.7,
+    "reviews": 19,
+    "stock": 14,
+    "image": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=85",
+    "description": "Classic wristwatch."
+  },
+  {
+    "id": 23,
+    "name": "Casual Shirt",
+    "brand": "Kabini Fashion",
+    "category": "Fashion",
+    "price": 22000,
+    "oldPrice": 30000,
+    "rating": 4.4,
+    "reviews": 23,
+    "stock": 35,
+    "image": "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=85",
+    "description": "Casual clothing."
+  },
+  {
+    "id": 24,
+    "name": "Living Room Furniture",
+    "brand": "Kabini Home",
+    "category": "Home & Appliances",
+    "price": 650000,
+    "oldPrice": 750000,
+    "rating": 4.8,
+    "reviews": 13,
+    "stock": 4,
+    "image": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=85",
+    "description": "Modern furniture."
+  },
+  {
+    "id": 25,
+    "name": "Kitchen Appliance",
+    "brand": "Kabini Home",
+    "category": "Home & Appliances",
+    "price": 95000,
+    "oldPrice": 120000,
+    "rating": 4.6,
+    "reviews": 20,
+    "stock": 13,
+    "image": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=85",
+    "description": "Kitchen appliance."
+  },
+  {
+    "id": 26,
+    "name": "Home Decor Set",
+    "brand": "Kabini Home",
+    "category": "Home & Appliances",
+    "price": 35000,
+    "oldPrice": 45000,
+    "rating": 4.5,
+    "reviews": 18,
+    "stock": 22,
+    "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85",
+    "description": "Decorative home accessories."
+  },
+  {
+    "id": 27,
+    "name": "Beauty Essentials",
+    "brand": "Kabini Beauty",
+    "category": "Beauty & Health",
+    "price": 18000,
+    "oldPrice": 25000,
+    "rating": 4.5,
+    "reviews": 30,
+    "stock": 28,
+    "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=85",
+    "description": "Beauty and personal care essentials."
+  },
+  {
+    "id": 28,
+    "name": "Gaming Controller",
+    "brand": "Kabini Gaming",
+    "category": "Gaming",
+    "price": 55000,
+    "oldPrice": 70000,
+    "rating": 4.7,
+    "reviews": 34,
+    "stock": 16,
+    "image": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=85",
+    "description": "Gaming controller."
+  },
+  {
+    "id": 29,
+    "name": "Sports Fitness Equipment",
+    "brand": "Kabini Sports",
+    "category": "Sports & Outdoors",
+    "price": 28000,
+    "oldPrice": 38000,
+    "rating": 4.6,
+    "reviews": 20,
+    "stock": 18,
+    "image": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85",
+    "description": "Fitness and exercise equipment."
+  },
+  {
+    "id": 30,
+    "name": "Grocery Essentials",
+    "brand": "Kabini Market",
+    "category": "Supermarket",
+    "price": 12000,
+    "oldPrice": 15000,
+    "rating": 4.5,
+    "reviews": 40,
+    "stock": 50,
+    "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=85",
+    "description": "Everyday grocery products."
+  }
+];
+
+const KABINI_CATEGORIES=[
+ {slug:"electronics",name:"Electronics",icon:"fa-plug",description:"TVs, audio, cameras, smart devices and accessories.",hero:"Upgrade your world with smarter technology.",subs:["Televisions","Audio","Cameras","Smart Devices","Speakers","Headphones","Accessories"],brands:["Samsung","LG","Sony","Hisense","Oraimo","JBL"]},
+ {slug:"phones",name:"Phones & Tablets",icon:"fa-mobile-screen",description:"Smartphones, tablets, wearables and mobile accessories.",hero:"Find the right mobile technology for everyday life.",subs:["Smartphones","Tablets","Smartwatches","Feature Phones","Cases","Chargers","Power Banks","Earbuds"],brands:["Apple","Samsung","Tecno","Infinix","Xiaomi","itel"]},
+ {slug:"computing",name:"Computing",icon:"fa-laptop",description:"Laptops, desktops, gaming PCs, monitors and accessories.",hero:"Build a faster, smarter and more productive setup.",subs:["Laptops","Desktops","Gaming PCs","Monitors","Keyboards","Mice","SSD","HDD","RAM","Printers"],brands:["HP","Dell","Lenovo","ASUS","Acer","Apple"]},
+ {slug:"home-appliances",name:"Home Appliances",icon:"fa-blender",description:"Kitchen, cooling, cleaning and household appliances.",hero:"Transform your home with practical everyday appliances.",subs:["Refrigerators","Freezers","Air Conditioners","Fans","Microwaves","Blenders","Cookers","Air Fryers","Kettles","Washing Machines"],brands:["LG","Samsung","Hisense","Haier Thermocool","Binatone"]},
+ {slug:"home-office",name:"Home & Office",icon:"fa-house",description:"Furniture, décor, office essentials and work-from-home gear.",hero:"Make your home and workspace work better for you.",subs:["Furniture","Home Décor","Office Furniture","Lighting","Storage","Desk Accessories"],brands:["Kabini Home","IKEA","HP","Logitech"]},
+ {slug:"power",name:"Power & Electricity",icon:"fa-bolt",description:"Inverters, batteries, UPS, stabilizers and power accessories.",hero:"Power your home, business and essential devices.",subs:["Inverters","Batteries","UPS","Stabilizers","Power Stations","Cables","DC Appliances"],brands:["EcoFlow","Bluetti","Jackery","Growatt","Deye"]},
+ {slug:"solar",name:"Solar",icon:"fa-solar-panel",description:"Panels, charge controllers, solar generators and accessories.",hero:"Build dependable energy solutions with solar technology.",subs:["Solar Panels","Solar Inverters","Solar Batteries","Solar Generators","Charge Controllers","Cables"],brands:["Growatt","Deye","EcoFlow","Bluetti","Jackery"]},
+ {slug:"inverters",name:"Inverters",icon:"fa-gauge-high",description:"Power conversion equipment for home and business energy.",hero:"Choose smarter power conversion for your energy needs.",subs:["Home Inverters","Hybrid Inverters","Off-Grid","On-Grid","Accessories"],brands:["Deye","Growatt","Victron","Must"]},
+ {slug:"batteries",name:"Batteries",icon:"fa-car-battery",description:"Energy storage options for backup and solar systems.",hero:"Store energy and keep critical devices running.",subs:["Lithium Batteries","Gel Batteries","AGM Batteries","Deep Cycle","Accessories"],brands:["EcoFlow","Bluetti","Deye","Growatt"]},
+ {slug:"starlink",name:"Starlink & Internet",icon:"fa-satellite",description:"Satellite internet equipment, routers and connectivity accessories.",hero:"Stay connected with reliable internet and networking equipment.",subs:["Starlink Kits","Starlink Accessories","Routers","Wi-Fi Equipment","Mounts","Cables","Power Accessories"],brands:["Starlink","TP-Link","Ubiquiti","MikroTik"]},
+ {slug:"networking",name:"Networking",icon:"fa-network-wired",description:"Routers, switches, cables, Wi-Fi and network equipment.",hero:"Connect homes, offices and businesses with better networking.",subs:["Routers","Switches","Access Points","Cables","Wi-Fi","Network Racks"],brands:["TP-Link","Ubiquiti","MikroTik","D-Link"]},
+ {slug:"gaming",name:"Gaming",icon:"fa-gamepad",description:"Gaming consoles, controllers, PCs, displays and accessories.",hero:"Upgrade your gaming setup and play your way.",subs:["Consoles","Controllers","Gaming PCs","Monitors","Headsets","Accessories"],brands:["PlayStation","Xbox","Nintendo","Logitech","Razer"]},
+ {slug:"accessories",name:"Accessories",icon:"fa-headphones",description:"Chargers, cables, cases, bags, keyboards and everyday tech add-ons.",hero:"Complete your setup with the accessories you actually need.",subs:["Chargers","Cables","Cases","Bags","Keyboards","Mice","Adapters"],brands:["Oraimo","JBL","Logitech","Anker"]},
+ {slug:"fashion",name:"Fashion",icon:"fa-shirt",description:"Clothing, footwear, bags, watches and lifestyle accessories.",hero:"Refresh your everyday look with marketplace fashion finds.",subs:["Clothing","Shoes","Bags","Watches","Accessories"],brands:["Kabini Fashion","Nike","Adidas","Puma"]},
+ {slug:"beauty",name:"Beauty",icon:"fa-spray-can-sparkles",description:"Beauty, personal care and grooming essentials.",hero:"Discover everyday beauty and personal care essentials.",subs:["Skincare","Haircare","Makeup","Fragrance","Grooming"],brands:["Kabini Beauty","Nivea","Dove","Maybelline"]},
+ {slug:"health",name:"Health",icon:"fa-heart-pulse",description:"Wellness, personal care and everyday health products.",hero:"Explore practical health and wellness essentials.",subs:["Wellness","Personal Care","Fitness Recovery","Health Accessories"],brands:["Kabini Health"]},
+ {slug:"supermarket",name:"Supermarket",icon:"fa-basket-shopping",description:"Groceries, household essentials and everyday shopping.",hero:"Stock up on everyday essentials without the extra searching.",subs:["Groceries","Beverages","Pantry","Household Essentials","Cleaning"],brands:["Kabini Market"]},
+ {slug:"groceries",name:"Groceries",icon:"fa-cart-flatbed",description:"Pantry staples, food items and household grocery needs.",hero:"Find everyday grocery essentials in one place.",subs:["Pantry","Fresh Foods","Snacks","Beverages","Household"]},
+ {slug:"baby",name:"Baby Products",icon:"fa-baby",description:"Baby care, feeding, clothing and nursery essentials.",hero:"Shop practical essentials for growing families.",subs:["Baby Care","Feeding","Clothing","Nursery","Toys"]},
+ {slug:"fitness",name:"Sports & Fitness",icon:"fa-dumbbell",description:"Gym equipment, exercise gear, sports accessories and wearables.",hero:"Train smarter with equipment for home and gym workouts.",subs:["Treadmills","Dumbbells","Weight Plates","Resistance Bands","Exercise Bikes","Benches","Yoga","Gym Accessories"],brands:["Kabini Sports","Nike","Adidas","Puma"]},
+ {slug:"automotive",name:"Automotive",icon:"fa-car",description:"Vehicle accessories, tools, maintenance and car essentials.",hero:"Find practical automotive accessories and equipment.",subs:["Car Accessories","Tools","Lighting","Audio","Maintenance"]},
+ {slug:"tools",name:"Tools & Hardware",icon:"fa-screwdriver-wrench",description:"Hand tools, power tools, hardware and workshop essentials.",hero:"Equip your workshop, site or home project.",subs:["Hand Tools","Power Tools","Hardware","Safety Gear","Workshop"]},
+ {slug:"cctv",name:"CCTV & Security",icon:"fa-camera",description:"Cameras, recorders, access control and security accessories.",hero:"Build smarter security coverage for home or business.",subs:["CCTV Cameras","DVR/NVR","Access Control","Alarms","Accessories"]},
+ {slug:"smart-home",name:"Smart Home",icon:"fa-house-signal",description:"Connected devices, smart lighting, sensors and home automation.",hero:"Bring smarter control and convenience into your space.",subs:["Smart Lighting","Sensors","Smart Plugs","Cameras","Home Automation"]},
+ {slug:"audio",name:"Audio",icon:"fa-volume-high",description:"Headphones, speakers, earbuds, microphones and audio accessories.",hero:"Hear more from your music, calls and entertainment.",subs:["Headphones","Speakers","Earbuds","Microphones","Audio Accessories"]},
+ {slug:"televisions",name:"Televisions",icon:"fa-tv",description:"Smart TVs, displays, mounts and home entertainment accessories.",hero:"Upgrade your home entertainment setup.",subs:["Smart TVs","4K TVs","TV Mounts","Streaming","Accessories"]},
+ {slug:"cameras",name:"Cameras",icon:"fa-camera-retro",description:"Cameras, lenses, tripods, bags and photography accessories.",hero:"Capture more with photography and video equipment.",subs:["Digital Cameras","Lenses","Tripods","Camera Bags","Accessories"]},
+ {slug:"printers",name:"Printers & Office Equipment",icon:"fa-print",description:"Printers, scanners, office machines and consumables.",hero:"Build a more productive office setup.",subs:["Printers","Scanners","Projectors","Shredders","Ink & Toner"]},
+ {slug:"storage",name:"Storage Devices",icon:"fa-hard-drive",description:"SSD, HDD, USB drives, memory cards and storage accessories.",hero:"Keep your files fast, portable and organized.",subs:["SSD","HDD","USB Drives","Memory Cards","Enclosures"]},
+ {slug:"wearables",name:"Wearables",icon:"fa-watch-smart",description:"Smartwatches, fitness trackers and wearable accessories.",hero:"Stay connected and informed at a glance.",subs:["Smartwatches","Fitness Trackers","Wearable Accessories"]}
+];
+
+const CATEGORY_ALIASES={
+ electronics:"Electronics",phones:"Phones & Tablets",computing:"Computing",
+ "home-appliances":"Home & Appliances","home-office":"Home & Appliances",
+ power:"Power & Solar",solar:"Power & Solar",inverters:"Power & Solar",batteries:"Power & Solar",
+ starlink:"Starlink & Networking",networking:"Starlink & Networking",
+ gaming:"Gaming",accessories:"Electronics",fashion:"Fashion",
+ beauty:"Beauty & Health",health:"Beauty & Health",supermarket:"Supermarket",
+ groceries:"Supermarket",fitness:"Sports & Outdoors"
+};
+const CATEGORY_BY_SLUG=Object.fromEntries(KABINI_CATEGORIES.map(c=>[c.slug,c]));
+const state={
+ category:"all",search:"",sort:"featured",
+ filters:{brands:new Set(),minPrice:"",maxPrice:"",rating:0,stockOnly:false,lowStockOnly:false,featured:false,bestseller:false,deal:false}
+};
+
+function formatCurrency(v){return new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(v)}
+function readStorage(k,f){try{const x=localStorage.getItem(k);return x?JSON.parse(x):f}catch(e){return f}}
+function writeStorage(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+let cart=readStorage(KABINI_CONFIG.cartKey,[]);
+let wishlist=readStorage(KABINI_CONFIG.wishlistKey,[]);
+let recentlyViewed=readStorage(KABINI_CONFIG.recentKey,[]);
+
+function trackCategoryView(){/* Future analytics integration point. */}
+function trackProductClick(){/* Future analytics integration point. */}
+function trackAddToCart(){/* Future analytics integration point. */}
+function trackWishlist(){/* Future analytics integration point. */}
+function trackSearch(){/* Future analytics integration point. */}
+function trackFilter(){/* Future analytics integration point. */}
+
+function toast(message,type="success"){
+ const el=document.createElement("div");el.className="toast "+type;
+ const icon=type==="error"?"fa-circle-exclamation":type==="info"?"fa-circle-info":"fa-circle-check";
+ el.innerHTML='<i class="fa-solid '+icon+'"></i><span></span>';el.querySelector("span").textContent=message;
+ document.getElementById("toastWrap").appendChild(el);
+ setTimeout(()=>{el.style.opacity="0";el.style.transform="translateX(20px)";setTimeout(()=>el.remove(),250)},2800);
+}
+function getProduct(id){return KABINI_PRODUCTS.find(p=>Number(p.id)===Number(id))}
+function discountOf(p){return p.oldPrice>p.price?Math.round((p.oldPrice-p.price)/p.oldPrice*100):0}
+function stars(r){return "★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r))}
+function imageFallback(img){img.onerror=null;img.src=KABINI_CONFIG.imageFallback}
+function isWishlisted(id){return wishlist.some(x=>Number(x)===Number(id))}
+function updateCounters(){
+ const c=cart.reduce((s,i)=>s+(Number(i.quantity)||0),0),w=wishlist.length;
+ ["cartCount","mobileCartCount","bottomCartCount"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=c});
+ ["wishlistCount","mobileWishlistCount"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=w});
+}
+function addToCart(id,qty=1){
+ const p=getProduct(id);if(!p)return toast("Product could not be found.","error");
+ if(p.stock<=0)return toast("Product unavailable.","error");
+ const item=cart.find(i=>Number(i.id)===Number(id));
+ if(item)item.quantity=Math.min(Number(item.quantity)+qty,p.stock);else cart.push({id:Number(id),quantity:Math.min(qty,p.stock)});
+ writeStorage(KABINI_CONFIG.cartKey,cart);updateCounters();trackAddToCart(p,qty);toast(p.name+" added to cart.");
+}
+function toggleWishlist(id){
+ const p=getProduct(id);if(!p)return;
+ const n=Number(id),idx=wishlist.findIndex(x=>Number(x)===n);
+ if(idx>-1){wishlist.splice(idx,1);toast("Removed from wishlist.","info");trackWishlist(p,"remove")}
+ else{wishlist.push(n);toast("Added to wishlist.");trackWishlist(p,"add")}
+ writeStorage(KABINI_CONFIG.wishlistKey,wishlist);updateCounters();renderProducts();renderRails();
+}
+function rememberProduct(id){
+ recentlyViewed=[Number(id),...recentlyViewed.filter(x=>Number(x)!==Number(id))].slice(0,KABINI_CONFIG.recentLimit);
+ writeStorage(KABINI_CONFIG.recentKey,recentlyViewed);
+}
+function categoryProducts(slug){
+ if(slug==="all")return KABINI_PRODUCTS;
+ const wanted=CATEGORY_ALIASES[slug]||CATEGORY_BY_SLUG[slug]?.name;
+ return KABINI_PRODUCTS.filter(p=>p.category===wanted);
+}
+function searchMatch(p,q){if(!q)return true;return [p.name,p.brand,p.category,p.description].join(" ").toLowerCase().includes(q.toLowerCase())}
+function filteredProducts(){
+ let list=categoryProducts(state.category).filter(p=>searchMatch(p,state.search));
+ if(state.filters.brands.size)list=list.filter(p=>state.filters.brands.has(p.brand));
+ if(state.filters.minPrice!=="")list=list.filter(p=>p.price>=Number(state.filters.minPrice));
+ if(state.filters.maxPrice!=="")list=list.filter(p=>p.price<=Number(state.filters.maxPrice));
+ if(state.filters.rating)list=list.filter(p=>p.rating>=state.filters.rating);
+ if(state.filters.stockOnly)list=list.filter(p=>p.stock>0);
+ if(state.filters.lowStockOnly)list=list.filter(p=>p.stock>0&&p.stock<=10);
+ if(state.filters.featured)list=list.filter(p=>p.rating>=4.8);
+ if(state.filters.bestseller)list=list.filter(p=>p.reviews>=25);
+ if(state.filters.deal)list=list.filter(p=>p.oldPrice>p.price);
+ switch(state.sort){
+  case"price-low":list.sort((a,b)=>a.price-b.price);break;
+  case"price-high":list.sort((a,b)=>b.price-a.price);break;
+  case"rating":list.sort((a,b)=>b.rating-a.rating);break;
+  case"popular":list.sort((a,b)=>b.reviews-a.reviews);break;
+  case"discount":list.sort((a,b)=>discountOf(b)-discountOf(a));break;
+  case"stock":list.sort((a,b)=>b.stock-a.stock);break;
+  case"newest":list.sort((a,b)=>b.id-a.id);break;
+  default:list.sort((a,b)=>(b.rating+b.reviews/100)-(a.rating+a.reviews/100));
+ }
+ return list;
+}
+function createProductCard(p){
+ const d=discountOf(p),wish=isWishlisted(p.id),article=document.createElement("article");
+ article.className="product-card";article.dataset.productId=p.id;
+ const image=document.createElement("div");image.className="product-image";
+ const img=document.createElement("img");img.src=p.image;img.alt=p.name;img.loading="lazy";img.onerror=()=>imageFallback(img);image.appendChild(img);
+ if(d){const b=document.createElement("span");b.className="badge";b.textContent="-"+d+"%";image.appendChild(b)}
+ const wb=document.createElement("button");wb.className="wish"+(wish?" active":"");wb.type="button";wb.dataset.wishlistId=p.id;wb.setAttribute("aria-label",(wish?"Remove ":"Add ")+p.name+" from wishlist");wb.innerHTML='<i class="'+(wish?"fa-solid":"fa-regular")+' fa-heart"></i>';image.appendChild(wb);
+ const body=document.createElement("div");body.className="product-body";
+ const brand=document.createElement("div");brand.className="brand";brand.textContent=p.brand;
+ const name=document.createElement("a");name.className="product-name";name.href="product-details.html?id="+encodeURIComponent(p.id);name.textContent=p.name;
+ name.addEventListener("click",()=>{rememberProduct(p.id);trackProductClick(p)});
+ const rating=document.createElement("div");rating.className="rating";rating.innerHTML='<span class="stars">'+stars(p.rating)+'</span><span>'+p.rating.toFixed(1)+'</span><span class="muted">('+p.reviews+')</span>';
+ const priceRow=document.createElement("div");priceRow.className="price-row";
+ const price=document.createElement("span");price.className="price";price.textContent=formatCurrency(p.price);priceRow.appendChild(price);
+ if(p.oldPrice>p.price){const old=document.createElement("span");old.className="old";old.textContent=formatCurrency(p.oldPrice);priceRow.appendChild(old);const dis=document.createElement("span");dis.className="discount";dis.textContent="-"+d+"%";priceRow.appendChild(dis)}
+ const stock=document.createElement("div");stock.className="stock"+(p.stock<=10?" low":"");stock.textContent=p.stock<=10?"Limited stock · "+p.stock+" left":"In stock · "+p.stock+" available";
+ const actions=document.createElement("div");actions.className="actions";
+ const add=document.createElement("button");add.className="add";add.type="button";add.dataset.addCart=p.id;add.innerHTML='<i class="fa-solid fa-cart-plus"></i> Add to Cart';
+ const quick=document.createElement("button");quick.className="quick";quick.type="button";quick.dataset.quick=p.id;quick.setAttribute("aria-label","Quick view "+p.name);quick.innerHTML='<i class="fa-solid fa-eye"></i>';
+ actions.append(add,quick);body.append(brand,name,rating,priceRow,stock,actions);article.append(image,body);return article;
+}
+function renderProducts(){
+ const grid=document.getElementById("productGrid");grid.textContent="";
+ const list=filteredProducts();document.getElementById("resultCount").textContent=list.length+" product"+(list.length===1?"":"s");
+ document.getElementById("productHeading").textContent=state.category==="all"?"Featured Marketplace Products":CATEGORY_BY_SLUG[state.category]?.name||"Marketplace Products";
+ document.getElementById("productSubheading").textContent=state.search?'Search results for "'+state.search+'"':"Browse products across KABINI's marketplace.";
+ list.forEach(p=>grid.appendChild(createProductCard(p)));
+ document.getElementById("emptyState").style.display=list.length?"none":"block";
+}
+function renderCategories(){
+ const grid=document.getElementById("categoryGrid");grid.textContent="";
+ KABINI_CATEGORIES.forEach(c=>{
+  const a=document.createElement("a");a.className="cat-card";a.href="categories.html?category="+c.slug;
+  a.innerHTML='<div class="cat-visual"><i class="fa-solid '+c.icon+'"></i></div><div class="cat-body"><div class="cat-name"></div><div class="cat-desc"></div><div class="cat-meta"><span></span><span class="cat-cta">Shop Now →</span></div></div>';
+  a.querySelector(".cat-name").textContent=c.name;a.querySelector(".cat-desc").textContent=c.description;
+  a.querySelector(".cat-meta span").textContent=categoryProducts(c.slug).length+" demo products";grid.appendChild(a);
+ });
+ document.getElementById("categoryCount").textContent=KABINI_CATEGORIES.length+" categories";
+}
+function renderSidebar(){
+ const wrap=document.getElementById("sideList");wrap.textContent="";
+ const all=document.createElement("a");all.href="categories.html";all.className=state.category==="all"?"active":"";all.innerHTML="<span>All Categories</span><span class='side-count'>"+KABINI_PRODUCTS.length+"</span>";wrap.appendChild(all);
+ KABINI_CATEGORIES.forEach(c=>{const a=document.createElement("a");a.href="categories.html?category="+c.slug;a.className=state.category===c.slug?"active":"";a.innerHTML="<span>"+c.name+"</span><span class='side-count'>"+categoryProducts(c.slug).length+"</span>";wrap.appendChild(a)});
+}
+function renderSubnav(){
+ const nav=document.getElementById("subnav");nav.textContent="";
+ const c=CATEGORY_BY_SLUG[state.category],items=c?c.subs:["Electronics","Phones & Tablets","Computing","Power & Solar","Starlink & Internet","Gaming","Sports & Fitness","Fashion","Supermarket"];
+ items.forEach(label=>{const a=document.createElement("a");a.href="#products";a.textContent=label;nav.appendChild(a)});
+}
+function renderHero(){
+ const c=CATEGORY_BY_SLUG[state.category];
+ document.getElementById("heroKicker").textContent=c?c.name.toUpperCase():"KABINI GLOBAL MARKETPLACE";
+ document.getElementById("heroTitle").textContent=c?c.hero:"Discover Everything in One Marketplace";
+ document.getElementById("heroText").textContent=c?c.description+" Browse products, compare prices and move from discovery to product details.":"From everyday essentials to premium technology, power and connectivity — browse by category and move from discovery to checkout.";
+ document.getElementById("heroIcon").className="fa-solid "+(c?c.icon:"fa-layer-group");
+ document.getElementById("pageHeading").textContent=c?c.name.toUpperCase():"KABINI CATEGORIES";
+ document.getElementById("pageDescription").textContent=c?c.description:"Explore electronics, phones, computing, power solutions, home appliances, Starlink, gaming, fashion and everyday essentials in one marketplace.";
+ document.getElementById("activeChip").textContent=c?c.name:"All Categories";
+}
+function renderBrands(){
+ const c=CATEGORY_BY_SLUG[state.category],brands=c?.brands||["Samsung","Apple","HP","Dell","EcoFlow","TP-Link"];
+ const wrap=document.getElementById("brandRow");wrap.textContent="";
+ brands.forEach(b=>{const a=document.createElement("a");a.className="brand-chip";a.href="search.html?q="+encodeURIComponent(b);a.textContent=b;wrap.appendChild(a)});
+}
+function renderBrandFilters(){
+ const brands=[...new Set(categoryProducts(state.category).map(p=>p.brand))],d=document.getElementById("brandFilters"),m=document.getElementById("mobileBrands");
+ d.textContent="";m.textContent="";
+ brands.forEach(b=>{
+  [d,m].forEach((root,idx)=>{const l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.value=b;i.checked=state.filters.brands.has(b);l.append(i,document.createTextNode(" "+b));i.addEventListener("change",()=>{i.checked?state.filters.brands.add(b):state.filters.brands.delete(b);trackFilter("brand",b);if(idx===0)renderProducts()});root.appendChild(l)})
+ });
+}
+function renderPromos(){
+ const c=state.category;
+ const data=(c==="power"||c==="solar"||c==="inverters"||c==="batteries")
+ ?[["POWER SOLUTIONS","Power Your Home","Shop Solar & Inverters →","categories.html?category=solar"],["HOME ENERGY","Build a resilient setup","Explore power equipment →","categories.html?category=power"],["EMERGENCY POWER","Keep essentials running","Browse batteries →","categories.html?category=batteries"]]
+ :(c==="starlink"||c==="networking")
+ ?[["STAY CONNECTED","Connectivity Essentials","Shop Starlink & Networking →","categories.html?category=starlink"],["NETWORK BETTER","Routers, Wi-Fi & cables","Explore networking →","categories.html?category=networking"],["POWER YOUR CONNECTION","Power accessories","Explore power →","categories.html?category=power"]]
+ :(c==="computing")
+ ?[["UPGRADE YOUR SETUP","Laptops & Accessories","Shop Computing →","categories.html?category=computing"],["WORK SMARTER","Build your productivity desk","Explore Computing →","categories.html?category=computing"],["LEVEL UP","Gaming-ready hardware","Explore Gaming →","categories.html?category=gaming"]]
+ :[["POWER YOUR HOME","Shop Solar & Inverters","Explore energy solutions →","categories.html?category=solar"],["STAY CONNECTED","Shop Starlink & Networking","Explore connectivity →","categories.html?category=starlink"],["UPGRADE YOUR SETUP","Shop Computing","Explore laptops & accessories →","categories.html?category=computing"]];
+ const wrap=document.getElementById("promoGrid");wrap.textContent="";
+ data.forEach(x=>{const d=document.createElement("div");d.className="promo";d.innerHTML="<span>"+x[0]+"</span><h3>"+x[1]+"</h3><p>"+x[2]+"</p><a href='"+x[3]+"'>Shop Collection</a>";wrap.appendChild(d)});
+}
+function renderRail(id,list){
+ const wrap=document.getElementById(id);wrap.textContent="";
+ list.slice(0,10).forEach(p=>wrap.appendChild(createProductCard(p)));
+}
+function renderRails(){
+ let deals=categoryProducts(state.category).filter(p=>p.oldPrice>p.price).sort((a,b)=>discountOf(b)-discountOf(a));
+ if(!deals.length)deals=KABINI_PRODUCTS.filter(p=>p.oldPrice>p.price).sort((a,b)=>discountOf(b)-discountOf(a));
+ renderRail("dealRail",deals);
+ const base=categoryProducts(state.category).slice().sort((a,b)=>(b.rating+b.reviews/50)-(a.rating+a.reviews/50));
+ renderRail("recommendRail",base.length?base:KABINI_PRODUCTS);
+ const recent=recentlyViewed.map(getProduct).filter(Boolean),block=document.getElementById("recentBlock");
+ block.style.display=recent.length?"block":"none";if(recent.length)renderRail("recentRail",recent);
+}
+function updateSEO(){
+ const c=CATEGORY_BY_SLUG[state.category],name=c?c.name:"Categories";
+ document.title=c?name+" | KABINI":"KABINI Categories | Shop Electronics, Phones, Computing, Solar & More";
+ const desc=c?"Shop "+name+" on KABINI Global Marketplace. Browse products, deals, brands and marketplace collections.":"Explore KABINI categories, products, deals and marketplace collections.";
+ document.getElementById("metaDescription").content=desc;document.getElementById("ogTitle").content=document.title;document.getElementById("ogDescription").content=desc;
+}
+function updateBreadcrumb(){
+ const el=document.getElementById("breadcrumb");el.textContent="";
+ const h=document.createElement("a");h.href="index.html";h.textContent="Home";const c=document.createElement("a");c.href="categories.html";c.textContent="Categories";el.append(h,document.createTextNode(" › "),c);
+ const cat=CATEGORY_BY_SLUG[state.category];if(cat){el.append(document.createTextNode(" › "));const a=document.createElement("a");a.href="categories.html?category="+cat.slug;a.textContent=cat.name;el.append(a)}
+ if(state.search){el.append(document.createTextNode(" › "));el.append(document.createTextNode("Search: "+state.search))}
+}
+function parseURL(){
+ const p=new URLSearchParams(location.search),raw=p.get("category")||"all";
+ state.category=CATEGORY_BY_SLUG[raw]?raw:"all";state.search=(p.get("q")||"").trim().slice(0,80);
+ const s=p.get("sort");if(["featured","newest","price-low","price-high","rating","popular","discount","stock"].includes(s))state.sort=s;
+}
+function syncURL(){
+ const p=new URLSearchParams();if(state.category!=="all")p.set("category",state.category);if(state.search)p.set("q",state.search);if(state.sort!=="featured")p.set("sort",state.sort);
+ history.pushState({}, "", "categories.html"+(p.toString()?"?"+p.toString():""));
+}
+function selectCategory(slug,push=true){
+ state.category=CATEGORY_BY_SLUG[slug]?slug:"all";state.search="";trackCategoryView(state.category);if(push)syncURL();
+ renderAll();
+}
+function resetFilters(){
+ state.filters={brands:new Set(),minPrice:"",maxPrice:"",rating:0,stockOnly:false,lowStockOnly:false,featured:false,bestseller:false,deal:false};
+ document.querySelectorAll('.filter input[type="checkbox"]').forEach(i=>i.checked=false);
+ document.getElementById("minPrice").value="";document.getElementById("maxPrice").value="";
+ renderBrandFilters();renderProducts();toast("Filters cleared.","info");
+}
+function submitSearch(q){
+ state.search=String(q||"").trim().slice(0,80);trackSearch(state.search);syncURL();renderProducts();updateBreadcrumb();updateSEO();toast(state.search?"Search complete.":"Search cleared.","info");
+}
+function openQuick(id){
+ const p=getProduct(id);if(!p)return;rememberProduct(id);trackProductClick(p);
+ document.getElementById("quickImage").src=p.image;document.getElementById("quickImage").alt=p.name;document.getElementById("quickImage").onerror=()=>imageFallback(document.getElementById("quickImage"));
+ document.getElementById("quickBrand").textContent=p.brand;document.getElementById("quickTitle").textContent=p.name;document.getElementById("quickRating").innerHTML='<span class="stars">'+stars(p.rating)+'</span> '+p.rating.toFixed(1)+' ('+p.reviews+')';
+ document.getElementById("quickPrice").textContent=formatCurrency(p.price);document.getElementById("quickOld").textContent=p.oldPrice>p.price?formatCurrency(p.oldPrice):"";
+ document.getElementById("quickDiscount").textContent=p.oldPrice>p.price?"-"+discountOf(p)+"% OFF":"";
+ document.getElementById("quickDescription").textContent=p.description;document.getElementById("quickStock").textContent=p.stock>0?(p.stock<=10?"Limited stock · "+p.stock+" left":"In stock · "+p.stock+" available"):"Out of stock";
+ document.getElementById("quickQty").value=1;document.getElementById("quickAdd").dataset.id=p.id;document.getElementById("quickWish").dataset.id=p.id;document.getElementById("quickWhatsApp").dataset.id=p.id;
+ document.getElementById("quickDetails").href="product-details.html?id="+encodeURIComponent(p.id);
+ document.getElementById("quickBg").classList.add("show");document.getElementById("quickBg").setAttribute("aria-hidden","false");document.body.classList.add("locked");document.getElementById("quickClose").focus();
+}
+function closeQuick(){document.getElementById("quickBg").classList.remove("show");document.getElementById("quickBg").setAttribute("aria-hidden","true");document.body.classList.remove("locked")}
+function closeDrawer(){document.getElementById("filterDrawer").classList.remove("show");document.getElementById("drawerBg").classList.remove("show")}
+function whatsappUrl(msg){return"https://wa.me/"+KABINI_CONFIG.whatsappNumber+"?text="+encodeURIComponent(msg)}
+function whatsappProduct(id){
+ const p=getProduct(id);if(!p)return;const url=whatsappUrl("Hello KABINI, I am interested in "+p.name+" (Product ID: "+p.id+"). Price: "+formatCurrency(p.price)+". Category: "+p.category+". Product details: product-details.html?id="+p.id);
+ window.open(url,"_blank","noopener");
+}
+
+/* ----------------------------------------------------------
+   KABINI AI — deterministic demo layer.
+   Future production AI should be called through a secure
+   backend endpoint. Never expose API keys in this page.
+---------------------------------------------------------- */
+const KABINI_AI={
+ mode:"demo",
+ apiEndpoint:"",
+ open(){document.getElementById("aiPanel").classList.add("show");document.getElementById("aiInput").focus()},
+ close(){document.getElementById("aiPanel").classList.remove("show")},
+ search(q){
+  const x=q.toLowerCase();let max=null,m=x.match(/(?:under|below|less than)\s*[₦n]?\s*([0-9,]+)/i);if(m)max=Number(m[1].replace(/,/g,""));
+  let slug="all";
+  if(/solar|inverter|battery|power|electric/.test(x))slug="power";
+  else if(/starlink|internet|router|wifi|network/.test(x))slug="starlink";
+  else if(/laptop|computer|keyboard|mouse|ssd|desktop/.test(x))slug="computing";
+  else if(/phone|smartphone|tablet|mobile/.test(x))slug="phones";
+  else if(/gym|fitness|dumbbell|treadmill|sport/.test(x))slug="fitness";
+  else if(/gaming|game|console|controller/.test(x))slug="gaming";
+  else if(/tv|television|camera|speaker|headphone|electronics/.test(x))slug="electronics";
+  const results=categoryProducts(slug).filter(p=>searchMatch(p,x)&&(!max||p.price<=max));
+  return{slug,results:results.length?results:categoryProducts(slug).filter(p=>!max||p.price<=max).slice(0,6)};
+ },
+ ask(q){
+  const r=this.search(q),cat=CATEGORY_BY_SLUG[r.slug];
+  if(r.results.length)return(cat?"I found "+cat.name+" options. ":"")+"Try: "+r.results.slice(0,4).map(p=>p.name).join(", ")+".";
+  return"I could not find a close match in the current demo catalog. Try Electronics, Computing, Phones, Power, Starlink or Fitness.";
+ }
+};
+function aiMessage(text,type){const d=document.createElement("div");d.className="ai-msg "+type;d.textContent=text;document.getElementById("aiMessages").appendChild(d);document.getElementById("aiMessages").scrollTop=99999}
+function showSuggestions(q){
+ const box=document.getElementById("desktopSuggestions");box.textContent="";q=q.trim().toLowerCase();if(!q){box.classList.remove("show");return}
+ const cats=KABINI_CATEGORIES.filter(c=>c.name.toLowerCase().includes(q)).slice(0,5),prods=KABINI_PRODUCTS.filter(p=>searchMatch(p,q)).slice(0,6);
+ [...cats.map(c=>({type:"cat",label:c.name,slug:c.slug})),...prods.map(p=>({type:"prod",label:p.name,id:p.id}))].forEach(x=>{
+  const d=document.createElement("div");d.className="suggestion";d.innerHTML='<i class="fa-solid '+(x.type==="cat"?"fa-layer-group":"fa-box")+'"></i><span></span>';d.querySelector("span").textContent=x.label;
+  d.addEventListener("click",()=>{if(x.type==="cat")selectCategory(x.slug);else{state.search=x.label;syncURL();renderAll()}box.classList.remove("show")});box.appendChild(d);
+ });box.classList.toggle("show",cats.length+prods.length>0);
+}
+function showCatSearch(q){
+ const box=document.getElementById("catResults");box.textContent="";q=q.trim().toLowerCase();if(!q){box.classList.remove("show");return}
+ const cats=KABINI_CATEGORIES.filter(c=>(c.name+" "+c.description+" "+c.subs.join(" ")).toLowerCase().includes(q)).slice(0,10),prods=KABINI_PRODUCTS.filter(p=>searchMatch(p,q)).slice(0,6);
+ [...cats.map(c=>({type:"cat",label:c.name,slug:c.slug})),...prods.map(p=>({type:"prod",label:p.name,id:p.id}))].forEach(x=>{
+  const a=document.createElement("a");a.className="cat-result";a.href=x.type==="cat"?"categories.html?category="+x.slug:"product-details.html?id="+x.id;a.innerHTML='<span></span><strong>'+ (x.type==="cat"?"Category":"Product")+'</strong>';a.querySelector("span").textContent=x.label;box.appendChild(a);
+ });box.classList.toggle("show",cats.length+prods.length>0);
+}
+function renderAll(){
+ updateSEO();updateBreadcrumb();renderHero();renderSubnav();renderCategories();renderSidebar();renderBrandFilters();renderProducts();renderRails();renderBrands();
+ document.getElementById("sortSelect").value=state.sort;document.getElementById("desktopSearchInput").value=state.search;document.getElementById("mobileSearchInput").value=state.search;document.getElementById("categorySearchInput").value=state.search;
+ updateCounters();renderPromos();
+}
+
+document.addEventListener("click",e=>{
+ const add=e.target.closest("[data-add-cart]");if(add){e.preventDefault();addToCart(add.dataset.addCart)}
+ const wish=e.target.closest("[data-wishlist-id]");if(wish){e.preventDefault();toggleWishlist(wish.dataset.wishlistId)}
+ const quick=e.target.closest("[data-quick]");if(quick){e.preventDefault();openQuick(quick.dataset.quick)}
+ const prev=e.target.closest("[data-prev]");if(prev)document.getElementById(prev.dataset.prev).scrollBy({left:-500,behavior:"smooth"});
+ const next=e.target.closest("[data-next]");if(next)document.getElementById(next.dataset.next).scrollBy({left:500,behavior:"smooth"});
+});
+document.getElementById("desktopSearchForm").addEventListener("submit",e=>{e.preventDefault();submitSearch(document.getElementById("desktopSearchInput").value)});
+document.getElementById("mobileSearchForm").addEventListener("submit",e=>{e.preventDefault();submitSearch(document.getElementById("mobileSearchInput").value)});
+document.getElementById("desktopSearchInput").addEventListener("input",e=>showSuggestions(e.target.value));
+document.getElementById("categorySearchInput").addEventListener("input",e=>showCatSearch(e.target.value));
+document.getElementById("categorySearchButton").addEventListener("click",()=>submitSearch(document.getElementById("categorySearchInput").value));
+document.getElementById("sortSelect").addEventListener("change",e=>{state.sort=e.target.value;syncURL();renderProducts()});
+document.getElementById("clearFilters").addEventListener("click",resetFilters);
+document.getElementById("emptyClear").addEventListener("click",resetFilters);
+document.getElementById("applyPrice").addEventListener("click",()=>{state.filters.minPrice=document.getElementById("minPrice").value;state.filters.maxPrice=document.getElementById("maxPrice").value;trackFilter("price");renderProducts();toast("Price filter applied.","info")});
+["stockOnly","lowStockOnly","featuredOnly","bestsellerOnly","dealOnly"].forEach(id=>document.getElementById(id).addEventListener("change",e=>{const map={stockOnly:"stockOnly",lowStockOnly:"lowStockOnly",featuredOnly:"featured",bestsellerOnly:"bestseller",dealOnly:"deal"};state.filters[map[id]]=e.target.checked;renderProducts()}));
+document.querySelectorAll("[data-rating]").forEach(i=>i.addEventListener("change",e=>{state.filters.rating=e.target.checked?Number(e.target.dataset.rating):0;renderProducts()}));
+document.getElementById("filterOpen").addEventListener("click",()=>{document.getElementById("filterDrawer").classList.add("show");document.getElementById("drawerBg").classList.add("show")});
+document.getElementById("drawerClose").addEventListener("click",closeDrawer);document.getElementById("drawerBg").addEventListener("click",closeDrawer);
+document.getElementById("mobileClear").addEventListener("click",()=>{resetFilters();closeDrawer()});
+document.getElementById("mobileApply").addEventListener("click",()=>{state.filters.stockOnly=document.getElementById("mobileStock").checked;state.filters.lowStockOnly=document.getElementById("mobileLowStock").checked;state.filters.deal=document.getElementById("mobileDeal").checked;state.filters.featured=document.getElementById("mobileFeatured").checked;renderProducts();closeDrawer();toast("Filters applied.","info")});
+document.getElementById("quickClose").addEventListener("click",closeQuick);document.getElementById("quickBg").addEventListener("click",e=>{if(e.target.id==="quickBg")closeQuick()});
+document.getElementById("qtyMinus").addEventListener("click",()=>document.getElementById("quickQty").value=Math.max(1,Number(document.getElementById("quickQty").value)-1));
+document.getElementById("qtyPlus").addEventListener("click",()=>document.getElementById("quickQty").value=Math.min(99,Number(document.getElementById("quickQty").value)+1));
+document.getElementById("quickAdd").addEventListener("click",e=>{addToCart(e.currentTarget.dataset.id,Number(document.getElementById("quickQty").value)||1);closeQuick()});
+document.getElementById("quickWish").addEventListener("click",e=>toggleWishlist(e.currentTarget.dataset.id));
+document.getElementById("quickWhatsApp").addEventListener("click",e=>whatsappProduct(e.currentTarget.dataset.id));
+document.getElementById("aiFab").addEventListener("click",KABINI_AI.open);document.getElementById("aiClose").addEventListener("click",KABINI_AI.close);
+document.getElementById("desktopAiButton").addEventListener("click",KABINI_AI.open);document.getElementById("mobileAiButton").addEventListener("click",KABINI_AI.open);
+document.getElementById("aiForm").addEventListener("submit",e=>{e.preventDefault();const q=document.getElementById("aiInput").value.trim();if(!q)return;aiMessage(q,"user");document.getElementById("aiInput").value="";setTimeout(()=>{aiMessage(KABINI_AI.ask(q));const r=KABINI_AI.search(q);if(r.slug!=="all"&&r.results.length)selectCategory(r.slug)},220)});
+document.querySelectorAll("[data-ai]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("aiInput").value=b.dataset.ai;document.getElementById("aiForm").requestSubmit()}));
+document.getElementById("mobileMenuOpen").addEventListener("click",()=>{document.getElementById("mobileMenu").classList.add("show");document.getElementById("mobileMenu").setAttribute("aria-hidden","false");document.body.classList.add("locked")});
+document.getElementById("mobileMenuClose").addEventListener("click",()=>{document.getElementById("mobileMenu").classList.remove("show");document.body.classList.remove("locked")});
+document.getElementById("mobileMenu").addEventListener("click",e=>{if(e.target.id==="mobileMenu"){document.getElementById("mobileMenu").classList.remove("show");document.body.classList.remove("locked")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeQuick();closeDrawer();KABINI_AI.close();document.getElementById("mobileMenu").classList.remove("show");document.body.classList.remove("locked")}});
+window.addEventListener("popstate",()=>{parseURL();renderAll()});
+window.addEventListener("storage",()=>{cart=readStorage(KABINI_CONFIG.cartKey,[]);wishlist=readStorage(KABINI_CONFIG.wishlistKey,[]);recentlyViewed=readStorage(KABINI_CONFIG.recentKey,[]);renderAll()});
+
+document.getElementById("footerYear").textContent=new Date().getFullYear();
+document.getElementById("whatsappFooter").href=whatsappUrl("Hello KABINI, I need shopping assistance.");
+document.getElementById("instagramFooter").href=KABINI_CONFIG.instagramUrl;
+
+parseURL();renderAll();
+</script>
+</body>
+</html>
