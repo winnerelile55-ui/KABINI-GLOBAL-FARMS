@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071A33">
+<meta name="description" content="KABINI Global Marketplace — discover electronics, computers, phones, gaming, solar, power solutions, Starlink and everyday essentials.">
+<meta name="keywords" content="KABINI, Nigeria marketplace, electronics, laptops, phones, solar, inverter, batteries, Starlink, shopping">
+<meta name="author" content="KABINI Global Marketplace">
+<meta property="og:title" content="KABINI | Global Marketplace">
+<meta property="og:description" content="Shop technology, power solutions, electronics, home essentials and more.">
+<meta property="og:type" content="website">
+<title>KABINI | Products</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+/* =========================================================
+   KABINI PRODUCTS ENGINE
+   Single-file HTML5 + CSS3 + Vanilla JavaScript
+   ========================================================= */
+:root{
+  --kabini-blue:#0057B8;
+  --kabini-blue-2:#1677E8;
+  --kabini-blue-dark:#003B80;
+  --kabini-red:#E31B23;
+  --kabini-red-dark:#B90E18;
+  --kabini-navy:#071A33;
+  --white:#fff;
+  --bg:#F4F6F8;
+  --surface:#fff;
+  --text:#172033;
+  --muted:#6B7280;
+  --line:#E4E9F0;
+  --success:#087443;
+  --warning:#B45309;
+  --danger:#B91C1C;
+  --radius-sm:6px;
+  --radius-md:10px;
+  --radius-lg:16px;
+  --radius-xl:22px;
+  --pill:999px;
+  --shadow-sm:0 3px 12px rgba(7,26,51,.07);
+  --shadow-md:0 10px 28px rgba(7,26,51,.10);
+  --shadow-lg:0 18px 55px rgba(7,26,51,.16);
+  --container:1440px;
+  --ease:180ms ease;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+  overflow-x:hidden;
+}
+body.lock-scroll{overflow:hidden}
+img{display:block;max-width:100%}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid rgba(0,87,184,.24);
+  outline-offset:2px;
+}
+.container{width:min(calc(100% - 32px),var(--container));margin:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hidden{display:none!important}
+
+/* announcement */
+.announcement{
+  min-height:36px;background:var(--kabini-navy);color:#fff;
+  display:flex;align-items:center;font-size:11px;
+}
+.announcement-inner{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.announcement strong{color:#65B6FF}
+.announcement-links{display:flex;gap:18px}
+.announcement-links a:hover{color:#65B6FF}
+
+/* header */
+.header{
+  position:sticky;top:0;z-index:1000;background:#fff;
+  box-shadow:0 1px 10px rgba(7,26,51,.08)
+}
+.header-main{min-height:76px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:9px;min-width:185px}
+.logo-mark{
+  width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--kabini-blue),#2787F0);
+  display:grid;place-items:center;color:#fff;font-weight:900
+}
+.logo-name{font-size:24px;font-weight:900;letter-spacing:-1px;color:var(--kabini-navy)}
+.logo-sub{font-size:8px;letter-spacing:2px;font-weight:800;color:var(--kabini-blue)}
+.search-wrap{position:relative;flex:1;max-width:720px}
+.search-box{
+  display:flex;align-items:center;background:#F0F3F7;border:2px solid transparent;border-radius:10px;overflow:hidden
+}
+.search-box:focus-within{background:#fff;border-color:var(--kabini-blue)}
+.search-box i{padding-left:15px;color:var(--muted)}
+.search-box input{border:0;background:transparent;outline:0;padding:13px 10px;flex:1;min-width:0;color:var(--text)}
+.search-box button{
+  height:44px;min-width:55px;border:0;background:var(--kabini-blue);color:#fff
+}
+.search-box button:hover{background:var(--kabini-blue-dark)}
+.search-suggestions{
+  position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid var(--line);
+  border-radius:12px;box-shadow:var(--shadow-lg);display:none;overflow:hidden;z-index:1200
+}
+.search-suggestions.open{display:block}
+.suggestion{padding:11px 14px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.suggestion:hover,.suggestion.active{background:#F3F7FC}
+.suggestion small{color:var(--muted);display:block}
+.header-actions{display:flex;align-items:center;gap:7px}
+.header-action{
+  position:relative;min-width:52px;height:48px;background:transparent;border:0;color:var(--text);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px
+}
+.header-action i{font-size:17px;color:var(--kabini-navy)}
+.header-action span:last-child{font-size:10px;font-weight:700}
+.counter{
+  position:absolute;top:2px;right:3px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;
+  background:var(--kabini-red);color:#fff;font-size:9px;font-weight:900;display:grid;place-items:center
+}
+.nav{background:var(--kabini-navy);color:#fff}
+.nav-inner{height:46px;display:flex;align-items:center;gap:5px}
+.nav-link,.mega-trigger{
+  border:0;background:transparent;color:#fff;padding:11px 14px;font-size:12px;font-weight:800
+}
+.nav-link:hover,.mega-trigger:hover{background:rgba(255,255,255,.09)}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;color:var(--text);box-shadow:var(--shadow-lg);display:none;border-top:3px solid var(--kabini-red)}
+.mega.open{display:block}
+.mega-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:28px 0}
+.mega h3{font-size:12px;color:var(--kabini-navy);margin-bottom:10px}
+.mega a{display:block;padding:6px 0;color:var(--muted);font-size:12px}
+.mega a:hover{color:var(--kabini-blue)}
+.mobile-tools{display:none}
+
+/* breadcrumb + hero */
+.breadcrumb{padding:16px 0 8px;color:var(--muted);font-size:11px}
+.breadcrumb a{color:var(--kabini-blue);font-weight:700}
+.hero{
+  background:linear-gradient(110deg,var(--kabini-navy),#0B2E56 62%,var(--kabini-blue));
+  border-radius:16px;color:#fff;padding:28px;position:relative;overflow:hidden
+}
+.hero:after{
+  content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-100px;top:-160px;
+  background:rgba(255,255,255,.07)
+}
+.hero-content{position:relative;z-index:2;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.hero h1{font-size:clamp(26px,4vw,42px);line-height:1.05;letter-spacing:-1px}
+.hero p{max-width:720px;color:#D9E7F7;margin-top:10px;font-size:13px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-badge{padding:7px 10px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.08);font-size:10px;font-weight:800}
+.hero-stat{min-width:210px;padding:20px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);border-radius:14px}
+.hero-stat strong{display:block;font-size:26px}.hero-stat span{font-size:10px;color:#D9E7F7}
+
+/* category rail */
+.category-rail{display:flex;gap:10px;overflow:auto;padding:17px 1px 3px;scrollbar-width:thin}
+.category-chip{
+  flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;
+  font-size:11px;font-weight:800;color:var(--text);transition:var(--ease)
+}
+.category-chip:hover,.category-chip.active{background:var(--kabini-blue);border-color:var(--kabini-blue);color:#fff}
+
+/* flash */
+.flash{
+  margin-top:18px;background:linear-gradient(110deg,#fff,#FFF4F4);border:1px solid #FFD7D9;border-radius:14px;padding:17px
+}
+.flash-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.flash-title{font-size:18px;font-weight:900;color:var(--kabini-red)}
+.timer{display:flex;gap:5px}
+.timebox{background:var(--kabini-navy);color:#fff;border-radius:7px;padding:5px 7px;text-align:center;min-width:38px}
+.timebox b{display:block;font-size:14px;line-height:1}.timebox span{font-size:7px;color:#B9C8D8}
+.flash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+
+/* catalog layout */
+.catalog{display:grid;grid-template-columns:255px minmax(0,1fr);gap:18px;margin-top:20px}
+.sidebar{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;height:max-content;
+  position:sticky;top:140px
+}
+.filter-title{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:900;margin-bottom:16px}
+.reset-btn{border:0;background:transparent;color:var(--kabini-red);font-size:10px;font-weight:800}
+.filter-group{padding:16px 0;border-top:1px solid var(--line)}
+.filter-group:first-of-type{border-top:0;padding-top:0}
+.filter-group h3{font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.filter-option{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:11px;color:var(--muted)}
+.filter-option input{accent-color:var(--kabini-blue)}
+.price-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.price-row input{width:100%;border:1px solid var(--line);border-radius:7px;padding:8px;font-size:11px}
+.price-actions{display:flex;gap:6px;margin-top:8px}.price-actions button{flex:1}
+.small-btn{padding:8px;border-radius:7px;border:1px solid var(--line);background:#fff;font-size:10px;font-weight:800}
+.small-btn.primary{background:var(--kabini-blue);color:#fff;border-color:var(--kabini-blue)}
+.rating-filter{color:#F59E0B}
+
+/* toolbar */
+.toolbar{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;flex-wrap:wrap
+}
+.result-count{font-size:12px;font-weight:800}
+.result-count span{color:var(--muted);font-weight:600}
+.toolbar-actions{display:flex;align-items:center;gap:7px}
+.select{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 11px;font-size:11px;font-weight:700;color:var(--text)}
+.view-btn{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:8px}
+.view-btn.active{background:var(--kabini-blue);color:#fff;border-color:var(--kabini-blue)}
+.mobile-filter-btn{display:none}
+
+/* chips */
+.active-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.active-chip{background:#EAF3FF;color:var(--kabini-blue);border-radius:999px;padding:6px 9px;font-size:9px;font-weight:900}
+.active-chip button{border:0;background:transparent;color:inherit;margin-left:4px}
+
+/* product grid */
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:13px}
+.product-grid.list{grid-template-columns:1fr}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;position:relative;
+  transition:transform var(--ease),box-shadow var(--ease),border-color var(--ease)
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#C8D8EA}
+.card-image{height:245px;background:#F7F9FB;position:relative;overflow:hidden}
+.card-image img{width:100%;height:100%;object-fit:contain;padding:12px;transition:transform .35s ease}
+.card:hover .card-image img{transform:scale(1.045)}
+.badges{position:absolute;left:9px;top:9px;display:flex;flex-direction:column;gap:5px;z-index:2}
+.badge{padding:5px 7px;border-radius:5px;color:#fff;background:var(--kabini-red);font-size:8px;font-weight:900}
+.badge.blue{background:var(--kabini-blue)}.badge.green{background:var(--success)}.badge.dark{background:var(--kabini-navy)}
+.card-actions{position:absolute;right:9px;top:9px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.icon-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--muted);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.icon-btn:hover,.icon-btn.active{color:var(--kabini-red);border-color:#FFD0D2}
+.card-body{padding:12px}
+.card-category{font-size:9px;color:var(--kabini-blue);font-weight:900;text-transform:uppercase}
+.card-title{font-size:12px;font-weight:800;line-height:1.35;margin-top:4px;min-height:32px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rating{display:flex;align-items:center;gap:5px;margin-top:7px;font-size:9px;color:var(--muted)}
+.stars{color:#F59E0B;letter-spacing:-1px}.reviews{color:var(--muted)}
+.price-line{display:flex;align-items:baseline;gap:6px;margin-top:9px;flex-wrap:wrap}
+.price{font-size:17px;font-weight:900;color:var(--kabini-navy)}
+.old-price{text-decoration:line-through;color:#9AA4B2;font-size:10px}
+.discount{color:var(--kabini-red);font-size:9px;font-weight:900}
+.meta{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:8px;color:var(--muted)}
+.stock-low{color:var(--warning);font-weight:800}.stock-ok{color:var(--success);font-weight:800}
+.card-buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:11px}
+.card-btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:9px 5px;font-size:9px;font-weight:900;color:var(--text)}
+.card-btn.primary{background:var(--kabini-blue);color:#fff;border-color:var(--kabini-blue)}
+.card-btn.primary:hover{background:var(--kabini-blue-dark)}
+.card-btn:hover{border-color:var(--kabini-blue);color:var(--kabini-blue)}
+.card-btn.primary:hover{color:#fff}
+.list .card{display:grid;grid-template-columns:220px 1fr}
+.list .card-image{height:220px}
+.list .card-body{display:flex;flex-direction:column;justify-content:center}
+.list .card-title{font-size:17px;min-height:auto}
+.list .card-buttons{max-width:360px}
+
+/* skeleton */
+.skeleton{background:linear-gradient(90deg,#EEF2F6 25%,#F7F9FB 37%,#EEF2F6 63%);background-size:400% 100%;animation:shimmer 1.2s infinite}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+.skeleton-card{height:390px;border-radius:13px}
+
+/* pagination */
+.pagination{display:flex;justify-content:center;align-items:center;gap:6px;margin:22px 0}
+.page-btn{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:10px;font-weight:900}
+.page-btn.active{background:var(--kabini-blue);border-color:var(--kabini-blue);color:#fff}
+.page-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* trust */
+.trust{background:var(--kabini-navy);color:#fff;border-radius:14px;padding:20px;margin:28px 0}
+.trust-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+.trust-item{display:flex;gap:10px;align-items:center}.trust-item i{color:#65B6FF;font-size:19px}.trust-item strong{display:block;font-size:10px}.trust-item span{display:block;color:#B9C8D8;font-size:8px}
+
+/* recommendation */
+.section-block{margin:28px 0}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:12px}
+.section-heading h2{font-size:19px;font-weight:900;color:var(--kabini-navy)}
+.section-heading p{font-size:10px;color:var(--muted)}
+.reco-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.mini-card{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.mini-img{height:135px;background:#F7F9FB}.mini-img img{width:100%;height:100%;object-fit:contain;padding:8px}
+.mini-body{padding:8px}.mini-title{font-size:9px;font-weight:800;line-height:1.3;height:24px;overflow:hidden}.mini-price{font-size:12px;font-weight:900;margin-top:5px;color:var(--kabini-navy)}
+
+/* footer */
+.footer{background:#071A33;color:#DCE7F3;margin-top:40px}
+.footer-main{padding:38px 0;display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:30px}
+.footer-brand p{font-size:10px;color:#AFC0D3;max-width:280px;margin-top:10px}
+.footer h3{font-size:11px;color:#fff;margin-bottom:10px}
+.footer a{display:block;font-size:9px;color:#AFC0D3;padding:4px 0}.footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:15px 0;font-size:9px;color:#AFC0D3}
+.socials{display:flex;gap:7px;margin-top:12px}.socials a{width:31px;height:31px;border:1px solid rgba(255,255,255,.15);border-radius:50%;display:grid;place-items:center;color:#fff;padding:0}
+
+/* mobile bottom */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:1500;padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
+.bottom-nav a{flex:1;text-align:center;font-size:8px;font-weight:900;color:var(--muted);position:relative}
+.bottom-nav i{display:block;font-size:16px;margin-bottom:2px}.bottom-nav a.active{color:var(--kabini-blue)}
+
+/* drawer */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1800;display:none}
+.drawer-backdrop.open{display:block}
+.filter-drawer{position:fixed;left:0;top:0;bottom:0;width:min(92%,370px);background:#fff;z-index:1900;transform:translateX(-100%);transition:transform .25s ease;overflow:auto;padding:20px}
+.filter-drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.drawer-head h2{font-size:18px}
+.close-btn{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:8px}
+
+/* modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(2,11,23,.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:2000}
+.modal-overlay.open{display:flex}
+.modal{
+  width:min(1050px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:var(--shadow-lg);position:relative
+}
+.modal-close{position:absolute;right:13px;top:13px;width:38px;height:38px;border:0;border-radius:50%;background:#F1F4F7;z-index:4}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.quick-gallery{background:#F7F9FB;padding:24px;min-height:560px;position:relative}
+.quick-main{height:420px;display:grid;place-items:center}.quick-main img{width:100%;height:100%;object-fit:contain}
+.thumb-row{display:flex;gap:7px;overflow:auto;margin-top:10px}
+.thumb{width:58px;height:58px;border:2px solid transparent;border-radius:7px;background:#fff;padding:3px;flex:0 0 auto}.thumb.active{border-color:var(--kabini-blue)}.thumb img{width:100%;height:100%;object-fit:contain}
+.gallery-nav{position:absolute;top:48%;left:18px;right:18px;display:flex;justify-content:space-between}
+.gallery-nav button{width:38px;height:38px;border-radius:50%;border:0;background:#fff;box-shadow:var(--shadow-sm)}
+.gallery-counter{position:absolute;right:25px;top:25px;background:rgba(7,26,51,.8);color:#fff;padding:5px 8px;border-radius:999px;font-size:9px;font-weight:900}
+.quick-info{padding:34px}
+.quick-info .category{font-size:10px;color:var(--kabini-blue);font-weight:900;text-transform:uppercase}
+.quick-info h2{font-size:25px;line-height:1.2;margin-top:5px}
+.quick-desc{font-size:12px;color:var(--muted);margin-top:12px}
+.quick-price{font-size:27px;font-weight:900;color:var(--kabini-navy);margin-top:16px}
+.quick-old{text-decoration:line-through;color:#9AA4B2;font-size:11px;margin-left:6px}.quick-discount{color:var(--kabini-red);font-weight:900;font-size:11px;margin-left:6px}
+.qty{display:flex;align-items:center;gap:0;margin:18px 0}.qty button{width:38px;height:38px;border:1px solid var(--line);background:#fff}.qty input{width:52px;height:38px;text-align:center;border:1px solid var(--line);border-left:0;border-right:0}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.whatsapp{background:#128C7E!important;color:#fff!important;border-color:#128C7E!important}
+.detail-link{margin-top:12px;width:100%;display:flex;justify-content:center;padding:12px;border-radius:8px;background:var(--kabini-navy);color:#fff;font-weight:900;font-size:11px}
+
+/* compare */
+.compare-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(150%);width:min(850px,calc(100% - 24px));background:#071A33;color:#fff;border-radius:14px;padding:12px;z-index:1700;transition:.25s ease;box-shadow:var(--shadow-lg)}
+.compare-bar.open{transform:translateX(-50%)}
+.compare-inner{display:flex;align-items:center;gap:12px}.compare-list{display:flex;gap:6px;flex:1;overflow:auto}.compare-pill{background:#173A62;border-radius:999px;padding:6px 9px;font-size:8px;white-space:nowrap}.compare-actions{display:flex;gap:6px}
+.compare-actions button{border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;padding:8px 10px;border-radius:7px;font-size:9px;font-weight:800}
+
+/* toast */
+.toast-stack{position:fixed;right:18px;bottom:18px;z-index:3000;display:flex;flex-direction:column;gap:8px;max-width:340px}
+.toast{background:#071A33;color:#fff;border-left:4px solid var(--kabini-blue);border-radius:9px;padding:11px 13px;box-shadow:var(--shadow-lg);font-size:10px;font-weight:800;animation:toastIn .2s ease}
+.toast.success{border-left-color:#22C55E}.toast.error{border-left-color:var(--kabini-red)}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+
+/* AI */
+.ai-button{
+  position:fixed;right:20px;bottom:84px;width:62px;height:62px;border:0;border-radius:50%;
+  background:linear-gradient(135deg,var(--kabini-blue),var(--kabini-red));color:#fff;z-index:1600;
+  box-shadow:0 12px 30px rgba(0,87,184,.3);font-weight:900;font-size:10px
+}
+.ai-panel{
+  position:fixed;right:20px;bottom:158px;width:min(380px,calc(100% - 28px));height:500px;background:#fff;
+  border-radius:16px;box-shadow:var(--shadow-lg);z-index:2100;display:none;overflow:hidden;border:1px solid var(--line)
+}
+.ai-panel.open{display:flex;flex-direction:column}
+.ai-head{background:var(--kabini-navy);color:#fff;padding:14px;display:flex;align-items:center;justify-content:space-between}
+.ai-head strong{font-size:12px}.ai-head span{font-size:8px;color:#AFC0D3}
+.ai-close{border:0;background:transparent;color:#fff}
+.ai-messages{flex:1;padding:14px;overflow:auto;background:#F6F8FA}
+.msg{max-width:82%;padding:9px 11px;border-radius:11px;margin-bottom:8px;font-size:10px}
+.msg.bot{background:#fff;border:1px solid var(--line)}.msg.user{background:var(--kabini-blue);color:#fff;margin-left:auto}
+.ai-prompts{display:flex;gap:5px;overflow:auto;padding:8px;border-top:1px solid var(--line)}
+.ai-prompt{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 8px;font-size:8px;font-weight:800}
+.ai-form{display:flex;border-top:1px solid var(--line)}.ai-form input{flex:1;border:0;padding:12px;font-size:10px}.ai-form button{width:48px;border:0;background:var(--kabini-blue);color:#fff}
+
+/* responsive */
+@media(max-width:1200px){
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .reco-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .flash-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .header-actions .label{display:none}
+}
+@media(max-width:992px){
+  .logo{min-width:auto}.logo-name{font-size:21px}.logo-sub{display:none}
+  .header-main{gap:10px}.header-action{min-width:42px}
+  .catalog{grid-template-columns:220px minmax(0,1fr)}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-main{grid-template-columns:repeat(3,1fr)}
+  .flash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-stat{display:none}
+}
+@media(max-width:768px){
+  .container{width:calc(100% - 20px)}
+  .announcement-right{display:none}
+  .header-main{min-height:64px}.logo-mark{width:36px;height:36px}.logo-name{font-size:19px}
+  .search-wrap{order:5;position:absolute;top:64px;left:10px;right:10px;max-width:none}
+  .header{padding-bottom:58px}
+  .header-actions{margin-left:auto}
+  .header-action.account{display:none}
+  .nav{display:none}
+  .mobile-tools{display:flex;align-items:center;gap:5px}
+  .mobile-menu{border:0;background:transparent;width:38px;height:38px;font-size:18px;color:var(--kabini-navy)}
+  .hero{padding:22px 18px}.hero-content{display:block}.hero h1{font-size:28px}
+  .catalog{display:block}.sidebar{display:none}
+  .mobile-filter-btn{display:inline-flex}
+  .toolbar{padding:10px}.toolbar-actions{width:100%;justify-content:space-between}
+  .toolbar-actions .select{flex:1}.view-btn{display:none}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card-image{height:190px}.card-body{padding:9px}.card-title{font-size:10px}.price{font-size:14px}
+  .card-buttons{grid-template-columns:1fr}.card-buttons .detail{display:none}
+  .trust-grid{grid-template-columns:repeat(2,1fr)}
+  .reco-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-main{grid-template-columns:repeat(2,1fr)}
+  .bottom-nav{display:flex}
+  .ai-button{bottom:76px;right:14px;width:55px;height:55px}
+  .ai-panel{right:10px;bottom:140px;height:calc(100vh - 160px)}
+  .quick-grid{grid-template-columns:1fr}.quick-gallery{min-height:390px}.quick-main{height:300px}.quick-info{padding:22px}
+  .quick-info h2{font-size:20px}
+  .list .card{grid-template-columns:145px 1fr}.list .card-image{height:190px}
+  .list .card-title{font-size:13px}
+}
+@media(max-width:480px){
+  .container{width:calc(100% - 14px)}
+  .announcement{font-size:9px}
+  .logo-name{font-size:17px}
+  .header-action{width:35px;min-width:35px}.header-action i{font-size:15px}
+  .hero{border-radius:12px}.hero h1{font-size:24px}.hero p{font-size:11px}
+  .flash-grid{grid-template-columns:repeat(2,1fr)}
+  .card-image{height:165px}.card-body{padding:8px}.card-title{min-height:28px}
+  .meta{display:block}.meta span{display:block;margin-top:3px}
+  .trust-grid{grid-template-columns:1fr 1fr}.trust-item{align-items:flex-start}
+  .footer-main{grid-template-columns:1fr 1fr;gap:18px}
+  .toast-stack{right:10px;left:10px;max-width:none;bottom:70px}
+  .compare-bar{bottom:64px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+<div class="announcement">
+  <div class="container announcement-inner">
+    <div><i class="fa-solid fa-bolt"></i> <strong>KABINI GLOBAL MARKETPLACE</strong> — Shop smarter across Nigeria.</div>
+    <div class="announcement-links">
+      <a href="faq.html">Help</a>
+      <a href="contact.html">Support</a>
+      <a href="account.html">Account</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-main">
+    <div class="mobile-tools">
+      <button class="mobile-menu" id="mobileMenuBtn" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+    </div>
+
+    <a class="logo" href="index.html" aria-label="KABINI home">
+      <div class="logo-mark">K</div>
+      <div>
+        <div class="logo-name">KABINI</div>
+        <div class="logo-sub">GLOBAL MARKETPLACE</div>
+      </div>
+    </a>
+
+    <div class="search-wrap">
+      <form class="search-box" id="searchForm" role="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="searchInput" autocomplete="off" placeholder="Search products, brands, categories..." aria-label="Search products">
+        <button type="submit" aria-label="Search"><i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+      <div class="search-suggestions" id="searchSuggestions" aria-live="polite"></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="header-action account" onclick="location.href='account.html'" aria-label="Account">
+        <i class="fa-regular fa-user"></i><span class="label">Account</span>
+      </button>
+      <button class="header-action" id="headerWishlistBtn" aria-label="Wishlist">
+        <i class="fa-regular fa-heart"></i><span class="label">Wishlist</span><b class="counter" id="wishlistCount">0</b>
+      </button>
+      <button class="header-action" id="headerCartBtn" aria-label="Cart">
+        <i class="fa-solid fa-cart-shopping"></i><span class="label">Cart</span><b class="counter" id="cartCount">0</b>
+      </button>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <button class="mega-trigger" id="megaTrigger"><i class="fa-solid fa-grid-2"></i> Categories <i class="fa-solid fa-chevron-down"></i></button>
+      <a class="nav-link" href="products.html">All Products</a>
+      <a class="nav-link" href="products.html?category=electronics">Electronics</a>
+      <a class="nav-link" href="products.html?category=phones">Phones & Tablets</a>
+      <a class="nav-link" href="products.html?category=computers">Computers</a>
+      <a class="nav-link" href="products.html?category=solar">Solar & Power</a>
+      <a class="nav-link" href="products.html?category=gaming">Gaming</a>
+      <a class="nav-link" href="products.html?category=home">Home & Office</a>
+      <a class="nav-link" href="products.html?sort=bestselling">Best Sellers</a>
+    </div>
+    <div class="mega" id="megaMenu">
+      <div class="container mega-grid">
+        <div><h3>TECHNOLOGY</h3><a href="products.html?category=electronics">Electronics</a><a href="products.html?category=phones">Phones & Tablets</a><a href="products.html?category=computers">Computers & Laptops</a><a href="products.html?category=accessories">Accessories</a></div>
+        <div><h3>POWER</h3><a href="products.html?category=solar">Solar Panels</a><a href="products.html?category=inverters">Inverters</a><a href="products.html?category=batteries">Batteries</a><a href="products.html?category=starlink">Starlink</a></div>
+        <div><h3>LIFESTYLE</h3><a href="products.html?category=home">Home & Office</a><a href="products.html?category=fashion">Fashion</a><a href="products.html?category=beauty">Beauty</a><a href="products.html?category=sports">Sports</a></div>
+        <div><h3>DISCOVER</h3><a href="products.html?sort=bestselling">Best Sellers</a><a href="products.html?sort=newest">New Arrivals</a><a href="products.html?sort=discount">Hot Deals</a><a href="contact.html">Customer Support</a></div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="container">
+    <div class="breadcrumb" id="breadcrumb"><a href="index.html">Home</a> <span>›</span> Products</div>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div>
+          <h1 id="pageTitle">Shop All Products</h1>
+          <p id="pageDescription">Discover technology, electronics, power solutions, home essentials and everyday products through the KABINI marketplace.</p>
+          <div class="hero-badges">
+            <span class="hero-badge"><i class="fa-solid fa-shield-halved"></i> Secure Shopping</span>
+            <span class="hero-badge"><i class="fa-solid fa-truck-fast"></i> Fast Delivery</span>
+            <span class="hero-badge"><i class="fa-solid fa-headset"></i> Customer Support</span>
+            <span class="hero-badge"><i class="fa-solid fa-robot"></i> KABINI AI</span>
+          </div>
+        </div>
+        <div class="hero-stat">
+          <span>CATALOGUE</span>
+          <strong id="heroProductCount">0</strong>
+          <span>products available in this catalogue</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="category-rail" id="categoryRail"></div>
+
+    <section class="flash" id="flashSection">
+      <div class="flash-head">
+        <div><div class="flash-title"><i class="fa-solid fa-bolt"></i> KABINI FLASH DEALS</div><div style="font-size:9px;color:var(--muted)">Limited-time marketplace offers.</div></div>
+        <div class="timer" id="flashTimer" aria-label="Flash sale countdown"></div>
+      </div>
+      <div class="flash-grid" id="flashGrid"></div>
+    </section>
+
+    <section class="catalog">
+      <aside class="sidebar" id="desktopFilters">
+        <div class="filter-title"><span><i class="fa-solid fa-sliders"></i> Filters</span><button class="reset-btn" id="resetFilters">Reset All</button></div>
+        <div class="filter-group">
+          <h3>Category</h3>
+          <div id="categoryFilters"></div>
+        </div>
+        <div class="filter-group">
+          <h3>Brand</h3>
+          <div id="brandFilters"></div>
+        </div>
+        <div class="filter-group">
+          <h3>Price Range</h3>
+          <div class="price-row"><input type="number" id="minPrice" placeholder="Min ₦"><input type="number" id="maxPrice" placeholder="Max ₦"></div>
+          <div class="price-actions"><button class="small-btn primary" id="applyPrice">Apply</button><button class="small-btn" id="clearPrice">Clear</button></div>
+        </div>
+        <div class="filter-group">
+          <h3>Rating</h3>
+          <label class="filter-option"><input type="radio" name="rating" value="4"> <span class="rating-filter">★★★★★</span> & above</label>
+          <label class="filter-option"><input type="radio" name="rating" value="3"> <span class="rating-filter">★★★★☆</span> & above</label>
+          <label class="filter-option"><input type="radio" name="rating" value="0"> Any rating</label>
+        </div>
+        <div class="filter-group">
+          <h3>Availability</h3>
+          <label class="filter-option"><input type="checkbox" id="inStockFilter"> In Stock</label>
+          <label class="filter-option"><input type="checkbox" id="freeDeliveryFilter"> Free Delivery</label>
+        </div>
+        <div class="filter-group">
+          <h3>Deals</h3>
+          <label class="filter-option"><input type="checkbox" id="discountFilter"> On Discount</label>
+          <label class="filter-option"><input type="checkbox" id="flashFilter"> Flash Sale</label>
+          <label class="filter-option"><input type="checkbox" id="bestFilter"> Best Seller</label>
+          <label class="filter-option"><input type="checkbox" id="newFilter"> New Arrival</label>
+        </div>
+      </aside>
+
+      <section>
+        <div class="toolbar">
+          <div class="result-count" id="resultCount">Loading products...</div>
+          <div class="toolbar-actions">
+            <button class="small-btn mobile-filter-btn" id="mobileFilterBtn"><i class="fa-solid fa-filter"></i> Filters</button>
+            <select class="select" id="sortSelect" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="newest">Newest</option>
+              <option value="bestselling">Best Selling</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="discount">Biggest Discount</option>
+              <option value="reviews">Most Reviewed</option>
+              <option value="az">A-Z</option>
+              <option value="za">Z-A</option>
+            </select>
+            <button class="view-btn active" id="gridViewBtn" aria-label="Grid view"><i class="fa-solid fa-grip"></i></button>
+            <button class="view-btn" id="listViewBtn" aria-label="List view"><i class="fa-solid fa-list"></i></button>
+          </div>
+        </div>
+        <div class="active-chips" id="activeChips"></div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        <div class="pagination" id="pagination"></div>
+      </section>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading"><div><h2>Recently Viewed</h2><p>Products you have opened recently.</p></div></div>
+      <div class="reco-grid" id="recentGrid"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading"><div><h2>You May Also Like</h2><p>Recommendations based on catalogue relevance.</p></div></div>
+      <div class="reco-grid" id="recommendGrid"></div>
+    </section>
+
+    <section class="trust">
+      <div class="trust-grid">
+        <div class="trust-item"><i class="fa-solid fa-lock"></i><div><strong>Secure Shopping</strong><span>Protected frontend checkout flow.</span></div></div>
+        <div class="trust-item"><i class="fa-solid fa-truck-fast"></i><div><strong>Fast Delivery</strong><span>Delivery information shown by product.</span></div></div>
+        <div class="trust-item"><i class="fa-solid fa-headset"></i><div><strong>Customer Support</strong><span>Get help through KABINI channels.</span></div></div>
+        <div class="trust-item"><i class="fa-brands fa-whatsapp"></i><div><strong>WhatsApp Shopping</strong><span>Ask about products directly.</span></div></div>
+        <div class="trust-item"><i class="fa-solid fa-robot"></i><div><strong>KABINI AI</strong><span>Frontend shopping assistance.</span></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="logo" href="index.html"><div class="logo-mark">K</div><div><div class="logo-name" style="color:#fff">KABINI</div><div class="logo-sub">GLOBAL MARKETPLACE</div></div></a>
+      <p>KABINI is a marketplace concept focused on technology, everyday commerce and power solutions for Nigerian and global customers.</p>
+      <div class="socials">
+        <a id="instagramLink" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a id="whatsappFooter" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div><h3>SHOP</h3><a href="products.html">All Products</a><a href="products.html?category=electronics">Electronics</a><a href="products.html?category=computers">Computers</a><a href="products.html?category=solar">Solar & Power</a></div>
+    <div><h3>HELP</h3><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="account.html">Account</a><a href="cart.html">Cart</a></div>
+    <div><h3>POLICIES</h3><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="shipping.html">Shipping</a><a href="returns.html">Returns</a></div>
+    <div><h3>KABINI</h3><a href="about.html">About KABINI</a><a href="categories.html">Categories</a><a href="wishlist.html">Wishlist</a><a href="contact.html">Customer Support</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="footerYear"></span> KABINI Global Marketplace. All rights reserved.</span></div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <a href="index.html"><i class="fa-solid fa-house"></i>HOME</a>
+  <a href="categories.html"><i class="fa-solid fa-grid-2"></i>CATEGORIES</a>
+  <a href="products.html" class="active"><i class="fa-solid fa-magnifying-glass"></i>SEARCH</a>
+  <a href="cart.html" id="bottomCart"><i class="fa-solid fa-cart-shopping"></i>CART <b class="counter" id="bottomCartCount">0</b></a>
+  <a href="account.html"><i class="fa-regular fa-user"></i>ACCOUNT</a>
+</nav>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="filter-drawer" id="filterDrawer" aria-label="Product filters">
+  <div class="drawer-head"><h2>Filters</h2><button class="close-btn" id="closeFilterDrawer" aria-label="Close filters"><i class="fa-solid fa-xmark"></i></button></div>
+  <div id="mobileFilterContent"></div>
+</aside>
+
+<div class="modal-overlay" id="quickModal" role="dialog" aria-modal="true" aria-label="Product quick view">
+  <div class="modal">
+    <button class="modal-close" id="quickClose" aria-label="Close quick view"><i class="fa-solid fa-xmark"></i></button>
+    <div class="quick-grid">
+      <div class="quick-gallery">
+        <div class="gallery-counter" id="galleryCounter">1 / 1</div>
+        <div class="quick-main"><img id="quickImage" alt=""></div>
+        <div class="gallery-nav"><button id="galleryPrev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button><button id="galleryNext" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button></div>
+        <div class="thumb-row" id="galleryThumbs"></div>
+      </div>
+      <div class="quick-info">
+        <div class="category" id="quickCategory"></div>
+        <h2 id="quickTitle"></h2>
+        <div class="rating" id="quickRating"></div>
+        <p class="quick-desc" id="quickDescription"></p>
+        <div><span class="quick-price" id="quickPrice"></span><span class="quick-old" id="quickOld"></span><span class="quick-discount" id="quickDiscount"></span></div>
+        <div class="meta"><span id="quickStock"></span><span id="quickDelivery"></span></div>
+        <div class="qty"><button id="qtyMinus">−</button><input id="qtyInput" value="1" min="1" type="number" aria-label="Quantity"><button id="qtyPlus">+</button></div>
+        <div class="quick-actions">
+          <button class="card-btn primary" id="quickAdd"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+          <button class="card-btn" id="quickWish"><i class="fa-regular fa-heart"></i> Wishlist</button>
+          <button class="card-btn" id="quickCompare"><i class="fa-solid fa-code-compare"></i> Compare</button>
+          <button class="card-btn whatsapp" id="quickWhatsApp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+        </div>
+        <a class="detail-link" id="quickDetails" href="#">View Full Product Details</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="compare-bar" id="compareBar">
+  <div class="compare-inner">
+    <div class="compare-list" id="compareList"></div>
+    <div class="compare-actions"><button id="clearCompare">Clear</button><button id="compareNow">Compare</button></div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<button class="ai-button" id="aiButton" aria-label="Open KABINI AI"><i class="fa-solid fa-robot"></i><br>KABINI AI</button>
+<section class="ai-panel" id="aiPanel" aria-label="KABINI AI shopping assistant">
+  <div class="ai-head"><div><strong>KABINI AI</strong><br><span>Frontend shopping assistant</span></div><button class="ai-close" id="aiClose" aria-label="Close AI"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="ai-messages" id="aiMessages"></div>
+  <div class="ai-prompts">
+    <button class="ai-prompt">Show me laptops</button>
+    <button class="ai-prompt">Find phones</button>
+    <button class="ai-prompt">Show solar products</button>
+    <button class="ai-prompt">What's popular?</button>
+  </div>
+  <form class="ai-form" id="aiForm"><input id="aiInput" placeholder="Ask KABINI AI..." autocomplete="off"><button aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button></form>
+</section>
+
+<script>
+"use strict";
+
+/* =========================================================
+   01. KABINI CONFIGURATION
+   ========================================================= */
+const KABINI_WHATSAPP_NUMBER = "234XXXXXXXXXX";
+const KABINI_INSTAGRAM_URL = "https://instagram.com/YOUR_KABINI_USERNAME";
+const KABINI_AI_API_URL = "";
+const CART_KEY = "kabiniCart";
+const WISHLIST_KEY = "kabiniWishlist";
+const RECENT_KEY = "kabiniRecentlyViewed";
+const SEARCH_KEY = "kabiniSearchHistory";
+const COMPARE_KEY = "kabiniCompareList";
+const VIEW_KEY = "kabiniViewMode";
+const PAGE_SIZE = 24;
+
+/* =========================================================
+   02. PRODUCT DATA
+   Supplied project data should replace/extend this array.
+   Remote images are demonstration-safe public image URLs.
+   ========================================================= */
+const KABINI_PRODUCTS = [
+  {id:"kabini-001",slug:"ultrabook-pro-14",name:"Ultrabook Pro 14 Laptop",brand:"KABINI",category:"computers",subcategory:"laptops",price:485000,oldPrice:560000,discount:13,rating:4.8,reviews:126,stock:8,availability:"in-stock",images:["https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=85"],description:"A premium everyday laptop for productivity, study, business and creative workflows.",seller:"KABINI Official Store",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:true,featured:true,bestseller:true,newArrival:true,flashSale:true,tags:["laptop","computer","office","student"],keywords:["notebook","pc","work laptop"],sku:"KABINI-001"},
+  {id:"kabini-002",slug:"nova-x-smartphone",name:"Nova X 5G Smartphone",brand:"KABINI",category:"phones",subcategory:"smartphones",price:289000,oldPrice:325000,discount:11,rating:4.7,reviews:214,stock:14,availability:"in-stock",images:["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1200&q=85"],description:"Modern 5G smartphone concept with a large display, strong battery and everyday performance.",seller:"KABINI Mobile Hub",sellerVerified:true,delivery:"2–4 business days",freeDelivery:true,featured:true,bestseller:true,newArrival:true,tags:["phone","5g","smartphone"],keywords:["android","mobile"],sku:"KABINI-002"},
+  {id:"kabini-003",slug:"pro-anc-headphones",name:"Pro ANC Wireless Headphones",brand:"KABINI Audio",category:"electronics",subcategory:"audio",price:76000,oldPrice:95000,discount:20,rating:4.6,reviews:188,stock:24,availability:"in-stock",images:["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1200&q=85"],description:"Comfortable wireless headphones designed for music, calls and focused listening.",seller:"KABINI Official Store",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:true,featured:true,flashSale:true,tags:["headphones","audio","wireless"],keywords:["anc","bluetooth"],sku:"KABINI-003"},
+  {id:"kabini-004",slug:"gaming-console-elite",name:"Gaming Console Elite Edition",brand:"KABINI Gaming",category:"gaming",subcategory:"consoles",price:695000,oldPrice:745000,discount:7,rating:4.9,reviews:93,stock:6,availability:"in-stock",images:["https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1607853202273-797f1c22a38e?auto=format&fit=crop&w=1200&q=85"],description:"Premium home gaming setup centerpiece for modern console entertainment.",seller:"KABINI Gaming Store",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:false,featured:true,bestseller:true,tags:["gaming","console","playstation"],keywords:["game","controller"],sku:"KABINI-004"},
+  {id:"kabini-005",slug:"solar-panel-550w",name:"550W High-Efficiency Solar Panel",brand:"KABINI Power",category:"solar",subcategory:"solar-panels",price:245000,oldPrice:285000,discount:14,rating:4.8,reviews:71,stock:19,availability:"in-stock",images:["https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=85"],description:"High-output solar panel designed for residential and small commercial power systems.",seller:"KABINI Power Store",sellerVerified:true,delivery:"Nationwide Delivery",freeDelivery:false,featured:true,bestseller:true,tags:["solar","panel","power"],keywords:["photovoltaic","energy"],sku:"KABINI-005"},
+  {id:"kabini-006",slug:"hybrid-inverter-5kva",name:"5KVA Hybrid Solar Inverter",brand:"KABINI Power",category:"inverters",subcategory:"power",price:625000,oldPrice:700000,discount:11,rating:4.7,reviews:64,stock:9,availability:"in-stock",images:["https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=85"],description:"Hybrid inverter concept for solar, battery and grid-assisted power management.",seller:"KABINI Power Store",sellerVerified:true,delivery:"Nationwide Delivery",freeDelivery:false,featured:true,tags:["inverter","solar","power"],keywords:["5kva","hybrid"],sku:"KABINI-006"},
+  {id:"kabini-007",slug:"lithium-battery-5kwh",name:"5.12KWh Lithium Power Battery",brand:"KABINI Power",category:"batteries",subcategory:"energy-storage",price:980000,oldPrice:1100000,discount:11,rating:4.9,reviews:43,stock:5,availability:"in-stock",images:["https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=1200&q=85"],description:"High-capacity energy storage concept for solar backup and power resilience.",seller:"KABINI Power Store",sellerVerified:true,delivery:"Nationwide Delivery",freeDelivery:false,featured:true,tags:["battery","lithium","solar"],keywords:["5kwh","energy storage"],sku:"KABINI-007"},
+  {id:"kabini-008",slug:"starlink-connect-kit",name:"Satellite Internet Connect Kit",brand:"KABINI Connect",category:"starlink",subcategory:"internet",price:735000,oldPrice:790000,discount:7,rating:4.8,reviews:118,stock:11,availability:"in-stock",images:["https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85"],description:"Satellite internet equipment concept for connectivity in locations with limited terrestrial service.",seller:"KABINI Connect",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:false,featured:true,bestseller:true,tags:["starlink","internet","wifi"],keywords:["satellite","internet"],sku:"KABINI-008"},
+  {id:"kabini-009",slug:"4k-smart-tv-55",name:"55-inch 4K Smart TV",brand:"KABINI Home",category:"electronics",subcategory:"televisions",price:520000,oldPrice:595000,discount:13,rating:4.5,reviews:87,stock:13,availability:"in-stock",images:["https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1200&q=85"],description:"Large 4K smart television concept for streaming, gaming and home entertainment.",seller:"KABINI Home",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:false,featured:true,tags:["tv","4k","smart tv"],keywords:["television","display"],sku:"KABINI-009"},
+  {id:"kabini-010",slug:"office-monitor-27",name:"27-inch Professional Monitor",brand:"KABINI Office",category:"computers",subcategory:"monitors",price:245000,oldPrice:280000,discount:13,rating:4.6,reviews:52,stock:18,availability:"in-stock",images:["https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1200&q=85"],description:"Clean professional display concept for office productivity, design and multitasking.",seller:"KABINI Office",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:true,featured:true,tags:["monitor","office","computer"],keywords:["display","screen"],sku:"KABINI-010"},
+  {id:"kabini-011",slug:"smartwatch-active",name:"Active Smartwatch",brand:"KABINI Wear",category:"electronics",subcategory:"wearables",price:69000,oldPrice:82000,discount:16,rating:4.4,reviews:145,stock:31,availability:"in-stock",images:["https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=85"],description:"Everyday smartwatch concept with notifications, activity tracking and modern styling.",seller:"KABINI Wear",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:true,newArrival:true,tags:["watch","wearable","smartwatch"],keywords:["fitness","wearable"],sku:"KABINI-011"},
+  {id:"kabini-012",slug:"wireless-speaker-max",name:"Wireless Speaker Max",brand:"KABINI Audio",category:"electronics",subcategory:"audio",price:118000,oldPrice:145000,discount:19,rating:4.6,reviews:91,stock:20,availability:"in-stock",images:["https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=1200&q=85"],description:"Portable speaker concept for home listening, outdoor use and gatherings.",seller:"KABINI Audio",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:true,flashSale:true,tags:["speaker","audio","bluetooth"],keywords:["portable speaker"],sku:"KABINI-012"},
+  {id:"kabini-013",slug:"office-chair-pro",name:"Ergonomic Office Chair Pro",brand:"KABINI Office",category:"home",subcategory:"office",price:210000,oldPrice:250000,discount:16,rating:4.5,reviews:39,stock:7,availability:"in-stock",images:["https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=1200&q=85"],description:"Ergonomic workspace chair concept for long work and study sessions.",seller:"KABINI Office",sellerVerified:true,delivery:"Scheduled Delivery",freeDelivery:false,tags:["chair","office","ergonomic"],keywords:["desk chair"],sku:"KABINI-013"},
+  {id:"kabini-014",slug:"smart-air-fryer",name:"Digital Smart Air Fryer",brand:"KABINI Home",category:"appliances",subcategory:"kitchen",price:92000,oldPrice:115000,discount:20,rating:4.6,reviews:103,stock:16,availability:"in-stock",images:["https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=1200&q=85"],description:"Compact kitchen appliance concept for convenient everyday cooking.",seller:"KABINI Home",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:true,flashSale:true,tags:["air fryer","kitchen","appliance"],keywords:["cooker","fryer"],sku:"KABINI-014"},
+  {id:"kabini-015",slug:"premium-backpack",name:"Premium Tech Backpack",brand:"KABINI Gear",category:"accessories",subcategory:"bags",price:58000,oldPrice:72000,discount:19,rating:4.5,reviews:78,stock:28,availability:"in-stock",images:["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1200&q=85"],description:"Durable backpack concept with organized compartments for laptops and accessories.",seller:"KABINI Gear",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:true,newArrival:true,tags:["backpack","laptop bag","travel"],keywords:["bag","school bag"],sku:"KABINI-015"},
+  {id:"kabini-016",slug:"gaming-keyboard-rgb",name:"Mechanical RGB Gaming Keyboard",brand:"KABINI Gaming",category:"gaming",subcategory:"accessories",price:74000,oldPrice:90000,discount:18,rating:4.7,reviews:134,stock:22,availability:"in-stock",images:["https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1200&q=85"],description:"Mechanical gaming keyboard concept with RGB lighting and responsive controls.",seller:"KABINI Gaming Store",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:true,bestseller:true,tags:["keyboard","gaming","rgb"],keywords:["mechanical keyboard"],sku:"KABINI-016"},
+  {id:"kabini-017",slug:"gaming-mouse-pro",name:"Precision Gaming Mouse Pro",brand:"KABINI Gaming",category:"gaming",subcategory:"accessories",price:39000,oldPrice:48000,discount:19,rating:4.6,reviews:119,stock:34,availability:"in-stock",images:["https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=1200&q=85"],description:"Precision gaming mouse concept for competitive and casual gaming.",seller:"KABINI Gaming Store",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:true,tags:["mouse","gaming","accessory"],keywords:["gaming mouse"],sku:"KABINI-017"},
+  {id:"kabini-018",slug:"premium-coffee-maker",name:"Premium Coffee Maker",brand:"KABINI Home",category:"appliances",subcategory:"kitchen",price:135000,oldPrice:160000,discount:16,rating:4.4,reviews:48,stock:12,availability:"in-stock",images:["https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85"],description:"Home coffee machine concept for convenient daily brewing.",seller:"KABINI Home",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:true,tags:["coffee","appliance","kitchen"],keywords:["coffee machine"],sku:"KABINI-018"},
+  {id:"kabini-019",slug:"fitness-smart-band",name:"Fitness Smart Band",brand:"KABINI Wear",category:"health",subcategory:"wearables",price:35000,oldPrice:45000,discount:22,rating:4.3,reviews:156,stock:42,availability:"in-stock",images:["https://images.unsplash.com/photo-1557935728-e6d1eaabe558?auto=format&fit=crop&w=1200&q=85"],description:"Compact wearable concept for everyday activity and notification tracking.",seller:"KABINI Wear",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:true,newArrival:true,tags:["fitness","band","wearable"],keywords:["activity tracker"],sku:"KABINI-019"},
+  {id:"kabini-020",slug:"home-security-camera",name:"Smart Home Security Camera",brand:"KABINI Secure",category:"electronics",subcategory:"security",price:56000,oldPrice:70000,discount:20,rating:4.5,reviews:81,stock:26,availability:"in-stock",images:["https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=1200&q=85"],description:"Connected camera concept for monitoring selected home and office spaces.",seller:"KABINI Secure",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:true,tags:["camera","security","smart home"],keywords:["cctv","surveillance"],sku:"KABINI-020"},
+  {id:"kabini-021",slug:"wireless-router-ax",name:"AX Wi-Fi 6 Wireless Router",brand:"KABINI Connect",category:"electronics",subcategory:"networking",price:88000,oldPrice:105000,discount:16,rating:4.6,reviews:67,stock:17,availability:"in-stock",images:["https://images.unsplash.com/photo-1647427060118-4911c9821b82?auto=format&fit=crop&w=1200&q=85"],description:"High-speed wireless router concept for connected homes and small offices.",seller:"KABINI Connect",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:true,tags:["router","wifi","network"],keywords:["wifi 6","internet"],sku:"KABINI-021"},
+  {id:"kabini-022",slug:"tablet-pro-11",name:"11-inch Tablet Pro",brand:"KABINI Mobile",category:"phones",subcategory:"tablets",price:235000,oldPrice:275000,discount:15,rating:4.5,reviews:73,stock:15,availability:"in-stock",images:["https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=85"],description:"Large-screen tablet concept for entertainment, study and productivity.",seller:"KABINI Mobile Hub",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:true,newArrival:true,tags:["tablet","mobile","android"],keywords:["ipad alternative","tablet"],sku:"KABINI-022"},
+  {id:"kabini-023",slug:"solar-power-station",name:"Portable Solar Power Station",brand:"KABINI Power",category:"solar",subcategory:"portable-power",price:420000,oldPrice:495000,discount:15,rating:4.8,reviews:58,stock:10,availability:"in-stock",images:["https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=1200&q=85"],description:"Portable battery power station concept for backup, travel and small devices.",seller:"KABINI Power Store",sellerVerified:true,delivery:"Nationwide Delivery",freeDelivery:false,featured:true,bestseller:true,tags:["power station","solar","battery"],keywords:["backup power","portable generator"],sku:"KABINI-023"},
+  {id:"kabini-024",slug:"office-laser-printer",name:"Compact Office Laser Printer",brand:"KABINI Office",category:"computers",subcategory:"printers",price:198000,oldPrice:230000,discount:14,rating:4.4,reviews:34,stock:9,availability:"in-stock",images:["https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=1200&q=85"],description:"Compact office printer concept for documents, small teams and home offices.",seller:"KABINI Office",sellerVerified:true,delivery:"Fast Delivery",freeDelivery:false,tags:["printer","office","computer"],keywords:["laser printer"],sku:"KABINI-024"}
+];
+
+/* =========================================================
+   03. STATE
+   ========================================================= */
+const state = {
+  allProducts: KABINI_PRODUCTS.slice(),
+  filteredProducts: [],
+  searchQuery:"",
+  category:"all",
+  brand:"all",
+  minPrice:null,
+  maxPrice:null,
+  rating:0,
+  inStock:false,
+  freeDelivery:false,
+  discountOnly:false,
+  flashOnly:false,
+  bestOnly:false,
+  newOnly:false,
+  sort:"featured",
+  page:1,
+  pageSize:PAGE_SIZE,
+  viewMode:readStorage(VIEW_KEY,"grid"),
+  compare:readStorage(COMPARE_KEY,[]),
+  wishlist:readStorage(WISHLIST_KEY,[]),
+  cart:readStorage(CART_KEY,[]),
+  recent:readStorage(RECENT_KEY,[])
+};
+
+/* =========================================================
+   04. UTILITIES
+   ========================================================= */
+function readStorage(key,fallback){
+  try{
+    const value=localStorage.getItem(key);
+    if(value===null)return fallback;
+    return JSON.parse(value);
+  }catch(e){return fallback}
+}
+function writeStorage(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}
+}
+function money(value){
+  return new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(Number(value)||0);
+}
+function esc(value){
+  return String(value??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+}
+function productById(id){return state.allProducts.find(p=>p.id===id)}
+function slugify(value){return String(value).toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function discountOf(p){return p.discount ?? (p.oldPrice>p.price?Math.round((1-p.price/p.oldPrice)*100):0)}
+function stars(rating){
+  const full=Math.round(Number(rating)||0);
+  return "★★★★★".slice(0,Math.min(5,full))+"☆☆☆☆☆".slice(0,Math.max(0,5-full));
+}
+function showToast(message,type=""){
+  const node=document.createElement("div");
+  node.className="toast "+type;
+  node.textContent=message;
+  document.getElementById("toastStack").appendChild(node);
+  setTimeout(()=>node.remove(),3000);
+}
+function saveState(){
+  writeStorage(CART_KEY,state.cart);
+  writeStorage(WISHLIST_KEY,state.wishlist);
+  writeStorage(COMPARE_KEY,state.compare);
+  writeStorage(RECENT_KEY,state.recent);
+  writeStorage(VIEW_KEY,state.viewMode);
+}
+
+/* =========================================================
+   05. URL STATE
+   ========================================================= */
+function applyUrlState(){
+  const q=new URLSearchParams(location.search);
+  state.searchQuery=(q.get("search")||"").trim();
+  state.category=(q.get("category")||"all").toLowerCase();
+  state.sort=q.get("sort")||"featured";
+  state.minPrice=validNumber(q.get("min"));
+  state.maxPrice=validNumber(q.get("max"));
+  state.rating=Number(q.get("rating"))||0;
+  state.page=Math.max(1,Number(q.get("page"))||1);
+  document.getElementById("searchInput").value=state.searchQuery;
+  document.getElementById("sortSelect").value=state.sort;
+}
+function validNumber(v){
+  if(v===null||v==="")return null;
+  const n=Number(v);
+  return Number.isFinite(n)&&n>=0?n:null;
+}
+function updateUrlState(){
+  const q=new URLSearchParams();
+  if(state.searchQuery)q.set("search",state.searchQuery);
+  if(state.category!=="all")q.set("category",state.category);
+  if(state.sort!=="featured")q.set("sort",state.sort);
+  if(state.minPrice!==null)q.set("min",state.minPrice);
+  if(state.maxPrice!==null)q.set("max",state.maxPrice);
+  if(state.rating)q.set("rating",state.rating);
+  if(state.page>1)q.set("page",state.page);
+  const url=location.pathname+(q.toString()?"?"+q.toString():"");
+  history.replaceState({}, "", url);
+}
+
+/* =========================================================
+   06. SEARCH
+   ========================================================= */
+function searchScore(p,query){
+  if(!query)return 0;
+  const q=query.toLowerCase();
+  const fields=[p.name,p.brand,p.category,p.subcategory,p.description,p.sku,...(p.tags||[]),...(p.keywords||[])].join(" ").toLowerCase();
+  let score=0;
+  if(p.name.toLowerCase().includes(q))score+=50;
+  if(p.brand.toLowerCase().includes(q))score+=30;
+  if(p.category.toLowerCase().includes(q))score+=25;
+  if(fields.includes(q))score+=15;
+  const words=q.split(/\s+/);
+  words.forEach(w=>{if(w.length>2&&fields.includes(w))score+=8});
+  if(typoClose(p.name,q))score+=12;
+  return score;
+}
+function typoClose(text,q){
+  const word=String(text).toLowerCase().split(/\s+/);
+  return word.some(w=>levenshtein(w,q)<=1 && q.length>=5);
+}
+function levenshtein(a,b){
+  const dp=Array.from({length:b.length+1},(_,i)=>[i]);
+  for(let j=1;j<=a.length;j++)dp[0][j]=j;
+  for(let i=1;i<=b.length;i++){
+    for(let j=1;j<=a.length;j++){
+      dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(b[i-1]===a[j-1]?0:1));
+    }
+  }
+  return dp[b.length][a.length];
+}
+function getSearchSuggestions(query){
+  if(!query)return state.allProducts.slice(0,6);
+  return state.allProducts
+    .map(p=>({p,score:searchScore(p,query)}))
+    .filter(x=>x.score>0)
+    .sort((a,b)=>b.score-a.score)
+    .slice(0,6)
+    .map(x=>x.p);
+}
+function renderSuggestions(query){
+  const box=document.getElementById("searchSuggestions");
+  const results=getSearchSuggestions(query);
+  if(!query&&!readStorage(SEARCH_KEY,[]).length){box.classList.remove("open");return}
+  box.innerHTML=results.length?results.map(p=>`<div class="suggestion" data-suggest="${esc(p.id)}"><i class="fa-solid fa-box"></i><div><strong>${esc(p.name)}</strong><small>${esc(p.category)} · ${money(p.price)}</small></div></div>`).join(""):`<div class="suggestion">No matching products found.</div>`;
+  box.classList.add("open");
+}
+
+/* =========================================================
+   07. FILTER + SORT
+   ========================================================= */
+function applyFilters(){
+  let list=state.allProducts.slice();
+  if(state.searchQuery){
+    list=list.map(p=>({p,score:searchScore(p,state.searchQuery)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.p);
+  }
+  if(state.category!=="all")list=list.filter(p=>p.category===state.category||p.subcategory===state.category);
+  if(state.brand!=="all")list=list.filter(p=>p.brand===state.brand);
+  if(state.minPrice!==null)list=list.filter(p=>p.price>=state.minPrice);
+  if(state.maxPrice!==null)list=list.filter(p=>p.price<=state.maxPrice);
+  if(state.rating)list=list.filter(p=>p.rating>=state.rating);
+  if(state.inStock)list=list.filter(p=>p.stock>0);
+  if(state.freeDelivery)list=list.filter(p=>p.freeDelivery);
+  if(state.discountOnly)list=list.filter(p=>discountOf(p)>0);
+  if(state.flashOnly)list=list.filter(p=>p.flashSale);
+  if(state.bestOnly)list=list.filter(p=>p.bestseller);
+  if(state.newOnly)list=list.filter(p=>p.newArrival);
+  switch(state.sort){
+    case"newest":list.sort((a,b)=>Number(b.newArrival)-Number(a.newArrival)||b.id.localeCompare(a.id));break;
+    case"bestselling":list.sort((a,b)=>Number(b.bestseller)-Number(a.bestseller)||b.reviews-a.reviews);break;
+    case"price-low":list.sort((a,b)=>a.price-b.price);break;
+    case"price-high":list.sort((a,b)=>b.price-a.price);break;
+    case"rating":list.sort((a,b)=>b.rating-a.rating);break;
+    case"discount":list.sort((a,b)=>discountOf(b)-discountOf(a));break;
+    case"reviews":list.sort((a,b)=>b.reviews-a.reviews);break;
+    case"az":list.sort((a,b)=>a.name.localeCompare(b.name));break;
+    case"za":list.sort((a,b)=>b.name.localeCompare(a.name));break;
+    default:list.sort((a,b)=>Number(b.featured)-Number(a.featured)||b.rating-a.rating);
+  }
+  state.filteredProducts=list;
+  const totalPages=Math.max(1,Math.ceil(list.length/state.pageSize));
+  state.page=Math.min(state.page,totalPages);
+  updateUrlState();
+}
+
+/* =========================================================
+   08. RENDERING
+   ========================================================= */
+function imageFallback(img){
+  if(img.dataset.failed)return;
+  img.dataset.failed="1";
+  img.src="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700"><rect width="100%" height="100%" fill="#f4f6f8"/><text x="50%" y="47%" text-anchor="middle" font-family="Arial" font-size="44" font-weight="700" fill="#071a33">KABINI</text><text x="50%" y="56%" text-anchor="middle" font-family="Arial" font-size="20" fill="#0057b8">PRODUCT IMAGE</text></svg>`);
+}
+function productCard(p){
+  const wished=state.wishlist.includes(p.id);
+  const compared=state.compare.includes(p.id);
+  const badge=p.flashSale?"FLASH SALE":p.bestseller?"BEST SELLER":p.newArrival?"NEW":p.discount>15?"HOT DEAL":"";
+  const badgeClass=p.flashSale?"":p.bestseller?"blue":p.newArrival?"green":"dark";
+  return `<article class="card" data-product-id="${esc(p.id)}">
+    <div class="card-image">
+      <img src="${esc(p.images?.[0]||"")}" alt="${esc(p.name)}" loading="lazy" onerror="imageFallback(this)">
+      <div class="badges">${badge?`<span class="badge ${badgeClass}">${badge}</span>`:""}${p.freeDelivery?'<span class="badge green">FREE DELIVERY</span>':""}</div>
+      <div class="card-actions">
+        <button class="icon-btn ${wished?"active":""}" data-action="wishlist" data-id="${esc(p.id)}" aria-label="Toggle wishlist"><i class="${wished?"fa-solid":"fa-regular"} fa-heart"></i></button>
+        <button class="icon-btn ${compared?"active":""}" data-action="compare" data-id="${esc(p.id)}" aria-label="Compare product"><i class="fa-solid fa-code-compare"></i></button>
+        <button class="icon-btn" data-action="quick" data-id="${esc(p.id)}" aria-label="Quick view"><i class="fa-solid fa-eye"></i></button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-category">${esc(p.category)} · ${esc(p.brand)}</div>
+      <a class="card-title" href="product-details.html?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a>
+      <div class="rating"><span class="stars">${stars(p.rating)}</span><span>${p.rating.toFixed(1)}</span><span class="reviews">(${p.reviews})</span></div>
+      <div class="price-line"><span class="price">${money(p.price)}</span>${p.oldPrice?`<span class="old-price">${money(p.oldPrice)}</span>`:""}${discountOf(p)?`<span class="discount">-${discountOf(p)}%</span>`:""}</div>
+      <div class="meta"><span class="${p.stock<6?"stock-low":"stock-ok"}">${p.stock<1?"Out of stock":p.stock<6?"Only "+p.stock+" left":"In stock"}</span><span>${esc(p.delivery)}</span></div>
+      <div class="card-buttons">
+        <button class="card-btn primary" data-action="cart" data-id="${esc(p.id)}" ${p.stock<1?"disabled":""}><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+        <button class="card-btn detail" data-action="details" data-id="${esc(p.id)}">Details</button>
+      </div>
+    </div>
+  </article>`;
+}
+function renderProducts(){
+  const grid=document.getElementById("productGrid");
+  if(!state.filteredProducts.length){
+    grid.className="product-grid";
+    grid.innerHTML=`<div style="grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:55px 20px;text-align:center">
+      <i class="fa-solid fa-magnifying-glass" style="font-size:32px;color:var(--kabini-blue)"></i>
+      <h2 style="margin-top:10px;font-size:20px">No products found</h2>
+      <p style="color:var(--muted);font-size:11px;margin:6px 0 16px">Try another search or remove some filters.</p>
+      <button class="btn btn-primary" id="emptyReset">Clear Filters</button>
+    </div>`;
+    document.getElementById("pagination").innerHTML="";
+    return;
+  }
+  const start=(state.page-1)*state.pageSize;
+  const items=state.filteredProducts.slice(start,start+state.pageSize);
+  grid.className="product-grid"+(state.viewMode==="list"?" list":"");
+  grid.innerHTML=items.map(productCard).join("");
+  renderPagination();
+}
+function renderPagination(){
+  const el=document.getElementById("pagination");
+  const pages=Math.ceil(state.filteredProducts.length/state.pageSize);
+  if(pages<=1){el.innerHTML="";return}
+  let html=`<button class="page-btn" data-page="${state.page-1}" ${state.page===1?"disabled":""}>‹</button>`;
+  const start=Math.max(1,state.page-2),end=Math.min(pages,start+4);
+  for(let i=start;i<=end;i++)html+=`<button class="page-btn ${i===state.page?"active":""}" data-page="${i}">${i}</button>`;
+  html+=`<button class="page-btn" data-page="${state.page+1}" ${state.page===pages?"disabled":""}>›</button>`;
+  el.innerHTML=html;
+}
+function renderCounts(){
+  const total=state.filteredProducts.length;
+  const start=total?((state.page-1)*state.pageSize)+1:0;
+  const end=Math.min(state.page*state.pageSize,total);
+  document.getElementById("resultCount").innerHTML=`Showing ${start}–${end} <span>of ${total} products</span>`;
+  document.getElementById("heroProductCount").textContent=total;
+}
+function renderCategories(){
+  const cats=["all","electronics","phones","computers","gaming","solar","inverters","batteries","starlink","appliances","home","accessories","health","fashion"];
+  document.getElementById("categoryRail").innerHTML=cats.map(c=>`<a class="category-chip ${state.category===c?"active":""}" href="products.html${c==="all"?"":"?category="+c}">${c==="all"?"All Products":c.replace(/-/g," ").replace(/\b\w/g,x=>x.toUpperCase())}</a>`).join("");
+  document.getElementById("categoryFilters").innerHTML=cats.slice(1,10).map(c=>`<label class="filter-option"><input type="radio" name="cat" value="${c}" ${state.category===c?"checked":""}> ${c.replace(/-/g," ").replace(/\b\w/g,x=>x.toUpperCase())}</label>`).join("");
+  const brands=[...new Set(state.allProducts.map(p=>p.brand))];
+  document.getElementById("brandFilters").innerHTML=brands.map(b=>`<label class="filter-option"><input type="radio" name="brand" value="${esc(b)}" ${state.brand===b?"checked":""}> ${esc(b)}</label>`).join("");
+}
+function renderActiveChips(){
+  const chips=[];
+  if(state.searchQuery)chips.push(["Search: "+state.searchQuery,"search"]);
+  if(state.category!=="all")chips.push([state.category,"category"]);
+  if(state.brand!=="all")chips.push([state.brand,"brand"]);
+  if(state.minPrice!==null||state.maxPrice!==null)chips.push([`${state.minPrice!==null?money(state.minPrice):"₦0"} – ${state.maxPrice!==null?money(state.maxPrice):"Any"}`,"price"]);
+  if(state.rating)chips.push([`${state.rating}★ & above`,"rating"]);
+  if(state.inStock)chips.push(["In Stock","inStock"]);
+  if(state.freeDelivery)chips.push(["Free Delivery","freeDelivery"]);
+  if(state.discountOnly)chips.push(["Discount","discount"]);
+  if(state.flashOnly)chips.push(["Flash Sale","flash"]);
+  if(state.bestOnly)chips.push(["Best Seller","best"]);
+  if(state.newOnly)chips.push(["New Arrival","new"]);
+  document.getElementById("activeChips").innerHTML=chips.map(([label,key])=>`<span class="active-chip">${esc(label)} <button data-remove-filter="${key}" aria-label="Remove ${esc(label)}">×</button></span>`).join("");
+}
+
+/* =========================================================
+   09. QUICK VIEW / GALLERY
+   ========================================================= */
+let quickProduct=null,quickIndex=0,previousFocus=null;
+function openQuick(id){
+  const p=productById(id);if(!p)return;
+  quickProduct=p;quickIndex=0;previousFocus=document.activeElement;
+  document.getElementById("quickCategory").textContent=`${p.category} · ${p.brand}`;
+  document.getElementById("quickTitle").textContent=p.name;
+  document.getElementById("quickRating").innerHTML=`<span class="stars">${stars(p.rating)}</span> ${p.rating.toFixed(1)} (${p.reviews} reviews)`;
+  document.getElementById("quickDescription").textContent=p.description;
+  document.getElementById("quickPrice").textContent=money(p.price);
+  document.getElementById("quickOld").textContent=p.oldPrice?money(p.oldPrice):"";
+  document.getElementById("quickDiscount").textContent=discountOf(p)?`-${discountOf(p)}%`:"";
+  document.getElementById("quickStock").textContent=p.stock<1?"Out of stock":p.stock<6?`Only ${p.stock} left`:"In stock";
+  document.getElementById("quickDelivery").textContent=p.delivery;
+  document.getElementById("quickDetails").href=`product-details.html?id=${encodeURIComponent(p.id)}`;
+  document.getElementById("qtyInput").value=1;
+  renderGallery();
+  document.getElementById("quickModal").classList.add("open");
+  document.body.classList.add("lock-scroll");
+  setTimeout(()=>document.getElementById("quickClose").focus(),0);
+}
+function renderGallery(){
+  if(!quickProduct)return;
+  const imgs=(quickProduct.images||[]).filter(Boolean);
+  const safeImgs=imgs.length?imgs:[""];
+  document.getElementById("quickImage").src=safeImgs[quickIndex];
+  document.getElementById("quickImage").alt=quickProduct.name;
+  document.getElementById("quickImage").onerror=function(){imageFallback(this)};
+  document.getElementById("galleryCounter").textContent=`${quickIndex+1} / ${safeImgs.length}`;
+  document.getElementById("galleryThumbs").innerHTML=safeImgs.map((src,i)=>`<button class="thumb ${i===quickIndex?"active":""}" data-gallery-index="${i}" aria-label="Image ${i+1}"><img src="${esc(src)}" alt="" onerror="imageFallback(this)"></button>`).join("");
+}
+function closeQuick(){
+  document.getElementById("quickModal").classList.remove("open");
+  document.body.classList.remove("lock-scroll");
+  if(previousFocus&&previousFocus.focus)previousFocus.focus();
+}
+function galleryMove(delta){
+  if(!quickProduct)return;
+  const n=(quickProduct.images||[]).length||1;
+  quickIndex=(quickIndex+delta+n)%n;renderGallery();
+}
+
+/* =========================================================
+   10. CART / WISHLIST / COMPARE
+   ========================================================= */
+function addToCart(id,qty=1){
+  const p=productById(id);if(!p)return;
+  if(p.stock<1){showToast("Product unavailable","error");return}
+  const existing=state.cart.find(x=>x.id===id);
+  if(existing)existing.quantity=Math.min(existing.quantity+qty,p.stock);
+  else state.cart.push({id,quantity:Math.min(qty,p.stock)});
+  saveState();updateCounters();showToast(`${p.name} added to cart`,"success");
+}
+function toggleWishlist(id){
+  const i=state.wishlist.indexOf(id);
+  if(i>=0){state.wishlist.splice(i,1);showToast("Removed from wishlist")}
+  else{state.wishlist.push(id);showToast("Added to wishlist","success")}
+  saveState();updateCounters();renderProducts();
+}
+function toggleCompare(id){
+  const i=state.compare.indexOf(id);
+  if(i>=0){state.compare.splice(i,1);showToast("Removed from comparison")}
+  else if(state.compare.length>=4){showToast("Comparison limit reached","error");return}
+  else{state.compare.push(id);showToast("Product added to comparison","success")}
+  saveState();renderProducts();renderCompare();
+}
+function updateCounters(){
+  const cartCount=state.cart.reduce((sum,x)=>sum+(Number(x.quantity)||0),0);
+  document.getElementById("cartCount").textContent=cartCount;
+  document.getElementById("bottomCartCount").textContent=cartCount;
+  document.getElementById("wishlistCount").textContent=state.wishlist.length;
+}
+function renderCompare(){
+  const bar=document.getElementById("compareBar");
+  const list=document.getElementById("compareList");
+  if(!state.compare.length){bar.classList.remove("open");return}
+  bar.classList.add("open");
+  list.innerHTML=state.compare.map(id=>{const p=productById(id);return p?`<span class="compare-pill">${esc(p.name)}</span>`:""}).join("");
+}
+function saveRecent(id){
+  state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,8);
+  saveState();renderRecommendations();
+}
+function miniCard(p){
+  return `<a class="mini-card" href="product-details.html?id=${encodeURIComponent(p.id)}">
+    <div class="mini-img"><img src="${esc(p.images?.[0]||"")}" alt="${esc(p.name)}" loading="lazy" onerror="imageFallback(this)"></div>
+    <div class="mini-body"><div class="mini-title">${esc(p.name)}</div><div class="mini-price">${money(p.price)}</div></div>
+  </a>`;
+}
+function renderRecommendations(){
+  const recentProducts=state.recent.map(productById).filter(Boolean);
+  document.getElementById("recentGrid").innerHTML=recentProducts.length?recentProducts.map(miniCard).join(""):`<div style="grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;font-size:10px;color:var(--muted)">Your recently viewed products will appear here.</div>`;
+  const base=recentProducts[0]||state.allProducts[0];
+  const rec=state.allProducts.filter(p=>p.id!==base?.id&&(p.category===base?.category||p.brand===base?.brand)).sort((a,b)=>b.rating-a.rating).slice(0,6);
+  const fallback=state.allProducts.filter(p=>!rec.includes(p)).sort((a,b)=>b.rating-a.rating).slice(0,6-rec.length);
+  document.getElementById("recommendGrid").innerHTML=[...rec,...fallback].slice(0,6).map(miniCard).join("");
+}
+
+/* =========================================================
+   11. FLASH SALE
+   ========================================================= */
+const flashEnd=Date.now()+1000*60*60*8+1000*60*17;
+function renderFlash(){
+  const products=state.allProducts.filter(p=>p.flashSale).slice(0,4);
+  document.getElementById("flashGrid").innerHTML=products.map(productCard).join("");
+  if(!products.length)document.getElementById("flashSection").classList.add("hidden");
+}
+function updateTimer(){
+  let diff=Math.max(0,flashEnd-Date.now());
+  const h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+  document.getElementById("flashTimer").innerHTML=`<div class="timebox"><b>${String(h).padStart(2,"0")}</b><span>HRS</span></div><div class="timebox"><b>${String(m).padStart(2,"0")}</b><span>MIN</span></div><div class="timebox"><b>${String(s).padStart(2,"0")}</b><span>SEC</span></div>`;
+  if(diff===0)document.getElementById("flashSection").classList.add("hidden");
+}
+
+/* =========================================================
+   12. MOBILE FILTER
+   ========================================================= */
+function syncMobileFilters(){
+  const source=document.getElementById("desktopFilters");
+  const target=document.getElementById("mobileFilterContent");
+  target.innerHTML=source.innerHTML;
+  target.querySelector("#resetFilters")?.addEventListener("click",resetFilters);
+  target.querySelector("#applyPrice")?.addEventListener("click",()=>{
+    state.minPrice=validNumber(target.querySelector("#minPrice")?.value);
+    state.maxPrice=validNumber(target.querySelector("#maxPrice")?.value);
+    state.page=1;applyFilters();renderAll();closeFilterDrawer();
+  });
+  target.querySelector("#clearPrice")?.addEventListener("click",()=>{
+    state.minPrice=null;state.maxPrice=null;applyFilters();renderAll();
+  });
+  target.querySelectorAll('input[name="cat"]').forEach(el=>el.addEventListener("change",()=>{state.category=el.value;state.page=1;applyFilters();renderAll();}));
+  target.querySelectorAll('input[name="brand"]').forEach(el=>el.addEventListener("change",()=>{state.brand=el.value;state.page=1;applyFilters();renderAll();}));
+  target.querySelectorAll('input[name="rating"]').forEach(el=>el.addEventListener("change",()=>{state.rating=Number(el.value);state.page=1;applyFilters();renderAll();}));
+  ["inStockFilter","freeDeliveryFilter","discountFilter","flashFilter","bestFilter","newFilter"].forEach(id=>{
+    const el=target.querySelector("#"+id);
+    if(!el)return;
+    el.checked=state[id.replace("Filter","")]??false;
+    el.addEventListener("change",()=>{state[id.replace("Filter","")]=el.checked;state.page=1;applyFilters();renderAll();});
+  });
+}
+function openFilterDrawer(){syncMobileFilters();document.getElementById("filterDrawer").classList.add("open");document.getElementById("drawerBackdrop").classList.add("open");document.body.classList.add("lock-scroll")}
+function closeFilterDrawer(){document.getElementById("filterDrawer").classList.remove("open");document.getElementById("drawerBackdrop").classList.remove("open");document.body.classList.remove("lock-scroll")}
+
+/* =========================================================
+   13. RESET
+   ========================================================= */
+function resetFilters(){
+  state.searchQuery="";state.category="all";state.brand="all";state.minPrice=null;state.maxPrice=null;state.rating=0;
+  state.inStock=false;state.freeDelivery=false;state.discountOnly=false;state.flashOnly=false;state.bestOnly=false;state.newOnly=false;state.page=1;
+  document.getElementById("searchInput").value="";
+  applyFilters();renderAll();showToast("Filters cleared","success");
+}
+
+/* =========================================================
+   14. AI
+   ========================================================= */
+function aiReply(text){
+  const q=text.toLowerCase();
+  if(q.includes("cart"))return "Opening your cart.";
+  if(q.includes("laptop")||q.includes("computer"))return "I found computer products. I can narrow the catalogue to laptops for you.";
+  if(q.includes("phone"))return "I found phones and tablets. Use the Phones & Tablets category or ask for a price range.";
+  if(q.includes("solar")||q.includes("inverter")||q.includes("battery"))return "KABINI Power has solar panels, inverters, batteries and portable power products.";
+  if(q.includes("popular")||q.includes("best"))return "Try Best Selling from the catalogue sorting menu.";
+  if(q.includes("under"))return "Tell me the maximum budget, for example: products under 200000.";
+  if(q.includes("contact"))return "You can contact KABINI through the Contact page or WhatsApp Shopping.";
+  return "I am KABINI AI, a frontend shopping assistant. Try: “Show me laptops”, “Find phones”, “Show solar products”, or “What’s popular?”";
+}
+function openAI(){document.getElementById("aiPanel").classList.add("open");if(!document.getElementById("aiMessages").children.length)addAi("bot","Hello. I’m KABINI AI. I can help you discover products in this catalogue.")}
+function addAi(type,text){const m=document.createElement("div");m.className="msg "+type;m.textContent=text;document.getElementById("aiMessages").appendChild(m);document.getElementById("aiMessages").scrollTop=999999}
+function sendAI(text){
+  if(!text.trim())return;
+  addAi("user",text);setTimeout(()=>addAi("bot",aiReply(text)),220);
+}
+
+/* =========================================================
+   15. SHARE / WHATSAPP
+   ========================================================= */
+function whatsappLink(p){
+  const message=`Hello KABINI, I am interested in ${p.name}. Product ID: ${p.id}. Price: ${money(p.price)}.`;
+  return `https://wa.me/${KABINI_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+function shareProduct(p){
+  const url=new URL(`product-details.html?id=${encodeURIComponent(p.id)}`,location.href).href;
+  if(navigator.share){navigator.share({title:p.name,text:`${p.name} — ${money(p.price)}`,url}).catch(()=>{});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>showToast("Product link copied.","success")).catch(()=>showToast("Unable to copy link","error"))}
+  else showToast("Share is not available in this browser","error");
+}
+
+/* =========================================================
+   16. EVENTS
+   ========================================================= */
+document.addEventListener("click",e=>{
+  const action=e.target.closest("[data-action]");
+  if(action){
+    const id=action.dataset.id;
+    if(action.dataset.action==="cart")addToCart(id);
+    if(action.dataset.action==="wishlist")toggleWishlist(id);
+    if(action.dataset.action==="compare")toggleCompare(id);
+    if(action.dataset.action==="quick"){saveRecent(id);openQuick(id)}
+    if(action.dataset.action==="details")location.href=`product-details.html?id=${encodeURIComponent(id)}`;
+  }
+  const page=e.target.closest("[data-page]");
+  if(page&&!page.disabled){state.page=Math.max(1,Number(page.dataset.page));applyFilters();renderAll();window.scrollTo({top:document.querySelector(".catalog").offsetTop-90,behavior:"smooth"})}
+  const chip=e.target.closest("[data-remove-filter]");
+  if(chip){
+    const k=chip.dataset.removeFilter;
+    if(k==="search"){state.searchQuery="";document.getElementById("searchInput").value=""}
+    if(k==="category")state.category="all";
+    if(k==="brand")state.brand="all";
+    if(k==="price"){state.minPrice=null;state.maxPrice=null}
+    if(k==="rating")state.rating=0;
+    if(k==="inStock")state.inStock=false;
+    if(k==="freeDelivery")state.freeDelivery=false;
+    if(k==="discount")state.discountOnly=false;
+    if(k==="flash")state.flashOnly=false;
+    if(k==="best")state.bestOnly=false;
+    if(k==="new")state.newOnly=false;
+    state.page=1;applyFilters();renderAll();
+  }
+  const sug=e.target.closest("[data-suggest]");
+  if(sug){const p=productById(sug.dataset.suggest);if(p){document.getElementById("searchInput").value=p.name;state.searchQuery=p.name;saveSearch(p.name);applyFilters();renderAll();document.getElementById("searchSuggestions").classList.remove("open")}}
+  const gal=e.target.closest("[data-gallery-index]");
+  if(gal){quickIndex=Number(gal.dataset.galleryIndex);renderGallery()}
+});
+document.getElementById("searchForm").addEventListener("submit",e=>{
+  e.preventDefault();state.searchQuery=document.getElementById("searchInput").value.trim();state.page=1;saveSearch(state.searchQuery);applyFilters();renderAll();document.getElementById("searchSuggestions").classList.remove("open");showToast("Search completed","success");
+});
+document.getElementById("searchInput").addEventListener("input",e=>renderSuggestions(e.target.value.trim()));
+document.getElementById("searchInput").addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("searchSuggestions").classList.remove("open")});
+document.addEventListener("click",e=>{if(!e.target.closest(".search-wrap"))document.getElementById("searchSuggestions").classList.remove("open")});
+document.getElementById("sortSelect").addEventListener("change",e=>{state.sort=e.target.value;state.page=1;applyFilters();renderAll()});
+document.getElementById("gridViewBtn").addEventListener("click",()=>{state.viewMode="grid";saveState();renderAll()});
+document.getElementById("listViewBtn").addEventListener("click",()=>{state.viewMode="list";saveState();renderAll()});
+document.getElementById("resetFilters").addEventListener("click",resetFilters);
+document.getElementById("applyPrice").addEventListener("click",()=>{state.minPrice=validNumber(document.getElementById("minPrice").value);state.maxPrice=validNumber(document.getElementById("maxPrice").value);state.page=1;applyFilters();renderAll()});
+document.getElementById("clearPrice").addEventListener("click",()=>{state.minPrice=null;state.maxPrice=null;document.getElementById("minPrice").value="";document.getElementById("maxPrice").value="";applyFilters();renderAll()});
+document.querySelectorAll('#desktopFilters input[name="cat"]').forEach(el=>el.addEventListener("change",()=>{state.category=el.value;state.page=1;applyFilters();renderAll()}));
+document.querySelectorAll('#desktopFilters input[name="brand"]').forEach(el=>el.addEventListener("change",()=>{state.brand=el.value;state.page=1;applyFilters();renderAll()}));
+document.querySelectorAll('#desktopFilters input[name="rating"]').forEach(el=>el.addEventListener("change",()=>{state.rating=Number(el.value);state.page=1;applyFilters();renderAll()}));
+["inStockFilter","freeDeliveryFilter","discountFilter","flashFilter","bestFilter","newFilter"].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener("change",()=>{state[id.replace("Filter","")]=el.checked;state.page=1;applyFilters();renderAll()});
+});
+document.getElementById("mobileFilterBtn").addEventListener("click",openFilterDrawer);
+document.getElementById("closeFilterDrawer").addEventListener("click",closeFilterDrawer);
+document.getElementById("drawerBackdrop").addEventListener("click",closeFilterDrawer);
+document.getElementById("quickClose").addEventListener("click",closeQuick);
+document.getElementById("quickModal").addEventListener("click",e=>{if(e.target.id==="quickModal")closeQuick()});
+document.getElementById("galleryPrev").addEventListener("click",()=>galleryMove(-1));
+document.getElementById("galleryNext").addEventListener("click",()=>galleryMove(1));
+document.getElementById("qtyMinus").addEventListener("click",()=>{const i=document.getElementById("qtyInput");i.value=Math.max(1,Number(i.value||1)-1)});
+document.getElementById("qtyPlus").addEventListener("click",()=>{const i=document.getElementById("qtyInput");i.value=Math.min(quickProduct?.stock||99,Number(i.value||1)+1)});
+document.getElementById("quickAdd").addEventListener("click",()=>{if(quickProduct)addToCart(quickProduct.id,Math.max(1,Number(document.getElementById("qtyInput").value)||1))});
+document.getElementById("quickWish").addEventListener("click",()=>{if(quickProduct)toggleWishlist(quickProduct.id)});
+document.getElementById("quickCompare").addEventListener("click",()=>{if(quickProduct)toggleCompare(quickProduct.id)});
+document.getElementById("quickWhatsApp").addEventListener("click",()=>{if(quickProduct)window.open(whatsappLink(quickProduct),"_blank","noopener")});
+document.getElementById("clearCompare").addEventListener("click",()=>{state.compare=[];saveState();renderCompare();renderProducts()});
+document.getElementById("compareNow").addEventListener("click",()=>{showToast(state.compare.length>=2?"Comparison selected — connect this panel to your comparison page when available.":"Select at least 2 products to compare","")});
+document.getElementById("headerCartBtn").addEventListener("click",()=>location.href="cart.html");
+document.getElementById("headerWishlistBtn").addEventListener("click",()=>location.href="wishlist.html");
+document.getElementById("megaTrigger").addEventListener("click",()=>document.getElementById("megaMenu").classList.toggle("open"));
+document.getElementById("mobileMenuBtn").addEventListener("click",()=>document.getElementById("megaMenu").classList.toggle("open"));
+document.addEventListener("click",e=>{if(!e.target.closest(".mega-trigger")&&!e.target.closest("#megaMenu")&&!e.target.closest(".mobile-menu"))document.getElementById("megaMenu").classList.remove("open")});
+document.getElementById("aiButton").addEventListener("click",openAI);
+document.getElementById("aiClose").addEventListener("click",()=>document.getElementById("aiPanel").classList.remove("open"));
+document.getElementById("aiForm").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("aiInput");sendAI(i.value);i.value=""});
+document.querySelectorAll(".ai-prompt").forEach(b=>b.addEventListener("click",()=>sendAI(b.textContent)));
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeQuick();closeFilterDrawer();document.getElementById("megaMenu").classList.remove("open");document.getElementById("aiPanel").classList.remove("open")}
+  if(quickProduct&&document.getElementById("quickModal").classList.contains("open")){
+    if(e.key==="ArrowRight")galleryMove(1);
+    if(e.key==="ArrowLeft")galleryMove(-1);
+  }
+});
+function saveSearch(q){
+  if(!q)return;
+  const history=readStorage(SEARCH_KEY,[]).filter(x=>x!==q);
+  history.unshift(q);writeStorage(SEARCH_KEY,history.slice(0,10));
+}
+
+/* =========================================================
+   17. INITIALIZATION
+   ========================================================= */
+function renderAll(){
+  renderCategories();
+  renderActiveChips();
+  renderCounts();
+  renderProducts();
+  renderRecommendations();
+  updateCounters();
+  renderCompare();
+  document.getElementById("gridViewBtn").classList.toggle("active",state.viewMode==="grid");
+  document.getElementById("listViewBtn").classList.toggle("active",state.viewMode==="list");
+}
+function initialize(){
+  applyUrlState();
+  applyFilters();
+  renderAll();
+  renderFlash();
+  updateTimer();
+  setInterval(updateTimer,1000);
+  document.getElementById("footerYear").textContent=new Date().getFullYear();
+  document.getElementById("instagramLink").href=KABINI_INSTAGRAM_URL;
+  document.getElementById("whatsappFooter").href=`https://wa.me/${KABINI_WHATSAPP_NUMBER}`;
+  window.addEventListener("popstate",()=>{applyUrlState();applyFilters();renderAll()});
+}
+initialize();
+</script>
+</body>
+</html>
