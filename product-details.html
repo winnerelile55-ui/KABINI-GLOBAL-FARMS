@@ -1,428 +1,5956 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Product Details | Kabini AI Store</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- =====================================================
+         KABINI PRODUCT DETAILS PAGE
+         DOCUMENT CONFIGURATION
+    ====================================================== -->
 
-<style>
+    <meta charset="UTF-8">
 
-/* ================= GLOBAL ================= */
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins;
-}
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-body{
-background:#f5f7fb;
-}
+    <meta http-equiv="X-UA-Compatible"
+          content="IE=edge">
 
-/* ================= NAV ================= */
-nav{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:15px;
-background:white;
-position:sticky;
-top:0;
-z-index:1000;
-box-shadow:0 10px 25px rgba(0,0,0,.1);
-}
+    <title>Product Details | KABINI Global Marketplace</title>
 
-.logo{
-font-weight:900;
-color:#0B3D2E;
-}
+    <meta name="description"
+          content="Explore detailed product information, specifications, images and shopping options at KABINI Global Marketplace.">
 
-.menu-btn{
-font-size:28px;
-cursor:pointer;
-}
+    <meta name="keywords"
+          content="KABINI, product details, online shopping Nigeria, electronics, laptops, smartphones, solar, marketplace">
 
-/* ================= MENU ================= */
-.menu{
-position:fixed;
-top:0;
-left:-100%;
-width:300px;
-height:100%;
-background:#0B3D2E;
-padding:20px;
-transition:.4s;
-z-index:2000;
-}
+    <meta name="author"
+          content="KABINI LTD">
 
-.menu.open{left:0;}
+    <meta name="theme-color"
+          content="#0057B8">
 
-.menu a{
-display:block;
-padding:14px;
-margin:10px 0;
-background:rgba(255,255,255,.1);
-color:white;
-text-decoration:none;
-border-radius:12px;
-box-shadow:0 0 15px rgba(255,255,255,.5);
-font-weight:700;
-}
+    <meta name="robots"
+          content="index, follow">
 
-/* ================= CONTAINER ================= */
-.container{
-padding:15px;
-}
 
-/* PRODUCT CARD */
-.product-box{
-background:white;
-padding:15px;
-border-radius:18px;
-box-shadow:0 15px 30px rgba(0,0,0,.1);
-}
+    <!-- OPEN GRAPH -->
+    <meta property="og:type"
+          content="product">
 
-/* IMAGE */
-.product-box img{
-width:100%;
-border-radius:15px;
-}
+    <meta property="og:title"
+          content="Product Details | KABINI Marketplace">
 
-/* TITLE */
-h2{
-margin-top:10px;
-color:#0B3D2E;
-}
+    <meta property="og:description"
+          content="Discover product information and shopping options at KABINI.">
 
-/* PRICE */
-.price{
-font-size:22px;
-font-weight:900;
-color:#0B3D2E;
-margin-top:5px;
-}
+    <meta property="og:site_name"
+          content="KABINI Global Marketplace">
 
-/* RATING */
-.rating{
-color:gold;
-margin-top:5px;
-}
 
-/* QUANTITY */
-.qty{
-display:flex;
-align-items:center;
-gap:10px;
-margin-top:10px;
-}
+    <!-- =====================================================
+         EXTERNAL FONTS
+    ====================================================== -->
 
-.qty button{
-padding:8px 12px;
-border:none;
-background:#ddd;
-font-size:18px;
-cursor:pointer;
-border-radius:8px;
-}
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
 
-.qty span{
-font-weight:700;
-}
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
-/* BUTTONS */
-.btn{
-display:block;
-padding:12px;
-margin-top:10px;
-border-radius:12px;
-text-align:center;
-font-weight:800;
-border:none;
-cursor:pointer;
-}
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 
-.cart{background:#D4AF37;}
-.buy{background:#0B3D2E;color:white;}
-.wa{background:#25D366;color:white;}
 
-/* RELATED */
-.related{
-margin-top:25px;
-}
+    <!-- =====================================================
+         FONT AWESOME ICONS
+    ====================================================== -->
 
-.related h3{
-margin-bottom:10px;
-}
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-.slider{
-display:flex;
-gap:10px;
-overflow-x:auto;
-}
 
-.item{
-min-width:150px;
-background:white;
-padding:10px;
-border-radius:12px;
-box-shadow:0 10px 20px rgba(0,0,0,.1);
-text-align:center;
-}
+    <!-- =====================================================
+         KABINI STYLESHEETS
+    ====================================================== -->
 
-.item img{
-width:100%;
-height:100px;
-object-fit:cover;
-border-radius:10px;
-}
+    <link rel="stylesheet"
+          href="css/style.css">
 
-/* FLOAT */
-.float{
-position:fixed;
-right:15px;
-width:55px;
-height:55px;
-border-radius:50%;
-display:flex;
-justify-content:center;
-align-items:center;
-color:white;
-font-size:22px;
-cursor:pointer;
-}
+    <link rel="stylesheet"
+          href="css/components.css">
 
-.whatsapp{bottom:20px;background:#25D366;}
-.insta{bottom:90px;background:#E1306C;}
-.ai{bottom:160px;background:#0B3D2E;}
+    <link rel="stylesheet"
+          href="css/responsive.css">
 
-/* FOOTER */
-footer{
-background:#061b14;
-color:white;
-padding:40px 15px;
-margin-top:40px;
-}
+    <link rel="stylesheet"
+          href="css/animations.css">
 
-.footer-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-gap:20px;
-}
 
-.footer-bottom{
-text-align:center;
-margin-top:20px;
-border-top:1px solid rgba(255,255,255,.2);
-padding-top:10px;
-}
+    <!-- PRODUCT DETAILS PAGE STYLES -->
+    <style>
 
-</style>
+        :root {
+
+            --kabini-blue: #0057B8;
+            --kabini-red: #E31B23;
+            --kabini-navy: #071A33;
+
+            --kabini-white: #FFFFFF;
+            --kabini-background: #F4F6F8;
+
+            --kabini-text: #172033;
+            --kabini-muted: #6B7280;
+
+            --kabini-border: #E5E7EB;
+
+            --kabini-success: #16803C;
+            --kabini-warning: #F59E0B;
+
+            --kabini-shadow:
+                0 5px 20px rgba(7, 26, 51, 0.07);
+
+            --kabini-radius: 10px;
+
+        }
+
+
+        * {
+
+            box-sizing: border-box;
+
+        }
+
+
+        html {
+
+            scroll-behavior: smooth;
+
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: 'DM Sans', sans-serif;
+
+            background: var(--kabini-background);
+
+            color: var(--kabini-text);
+
+            overflow-x: hidden;
+
+        }
+
+
+        button,
+        input,
+        select,
+        textarea {
+
+            font: inherit;
+
+        }
+
+
+        button,
+        a {
+
+            -webkit-tap-highlight-color: transparent;
+
+        }
+
+
+        a {
+
+            color: inherit;
+
+            text-decoration: none;
+
+        }
+
+
+        button {
+
+            cursor: pointer;
+
+        }
+
+
+        img {
+
+            max-width: 100%;
+
+            display: block;
+
+        }
+
+
+        .visually-hidden {
+
+            position: absolute;
+
+            width: 1px;
+
+            height: 1px;
+
+            padding: 0;
+
+            margin: -1px;
+
+            overflow: hidden;
+
+            clip: rect(0, 0, 0, 0);
+
+            white-space: nowrap;
+
+            border: 0;
+
+        }
+
+
+    </style>
+
 </head>
 
-<body>
 
-<!-- NAV -->
-<nav>
-<div class="menu-btn" onclick="toggleMenu()">☰</div>
-<div class="logo">KABINI PRODUCT</div>
-</nav>
+<body class="kabini-product-details-page">
 
-<!-- MENU -->
-<div class="menu" id="menu">
 
-<a href="index.html">Home</a>
-<a href="product.html">Products</a>
-<a href="cart.html">Cart</a>
-<a href="checkout.html">Checkout</a>
-<a href="account.html">Account</a>
-<a href="invoice.html">Invoice</a>
-<a href="contact.html">Contact</a>
+<!-- =========================================================
+     KABINI ANNOUNCEMENT BAR
+========================================================= -->
 
-</div>
+<div class="kabini-announcement-bar">
 
-<!-- PRODUCT -->
-<div class="container">
+    <div class="kabini-announcement-inner">
 
-<div class="product-box">
+        <p>
+            <i class="fa-solid fa-bag-shopping"></i>
 
-<img id="img">
+            Welcome to KABINI Global Marketplace
+        </p>
 
-<h2 id="name"></h2>
+        <div class="kabini-announcement-links">
 
-<div class="rating">⭐⭐⭐⭐☆ (4.5)</div>
+            <a href="contact.html">
+                Customer Support
+            </a>
 
-<p class="price" id="price"></p>
+            <span>|</span>
 
-<p style="margin-top:10px;">
-Premium quality product from Kabini LTD Store. Fast delivery across Nigeria. Secure payment system enabled.
-</p>
+            <a href="about.html">
+                About KABINI
+            </a>
 
-<!-- QUANTITY -->
-<div class="qty">
-<button onclick="minus()">-</button>
-<span id="qty">1</span>
-<button onclick="plus()">+</button>
-</div>
+        </div>
 
-<button class="btn cart" onclick="addCart()">Add to Cart</button>
-
-<button class="btn buy" onclick="buyNow()">Buy Now</button>
-
-<button class="btn wa" onclick="whatsappOrder()">Order via WhatsApp</button>
+    </div>
 
 </div>
 
-<!-- RELATED -->
-<div class="related">
 
-<h3>Related Products</h3>
 
-<div class="slider">
+<!-- =========================================================
+     KABINI MAIN HEADER
+========================================================= -->
 
-<div class="item">
-<img src="https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/IMG-20260323-WA0001.jpg">
-<p>KABINI STOCKS</p>
-</div>
+<header class="kabini-main-header"
+        id="kabiniMainHeader">
 
-<div class="item">
-<img src="https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/images/IMG-20260331-WA0013.jpg">
-<p>KABINI BEVARAGES</p>
-</div>
 
-<div class="item">
-<img src="https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/IMG-20260325-WA0027.jpg">
-<p>KABINI FINAL SOYA OIL</p>
-</div>
+    <!-- HEADER TOP -->
+    <div class="kabini-header-top">
 
-</div>
 
-</div>
+        <!-- BRAND LOGO -->
+        <div class="kabini-header-logo">
 
-</div>
+            <a href="index.html"
+               aria-label="KABINI homepage">
 
-<!-- FLOAT -->
-<div class="float whatsapp" onclick="wa()">💬</div>
-<div class="float insta" onclick="ig()">📸</div>
-<div class="float ai" onclick="alert('AI Assistant Coming Soon 🤖')">🤖</div>
+                <img src="assets/logo/kabini-logo.png"
+                     alt="KABINI Global Marketplace">
 
-<!-- FOOTER -->
-<footer>
+            </a>
 
-<div class="footer-grid">
+        </div>
 
-<div>
-<h3>AI Store</h3>
-<p>Smart automation enabled</p>
-</div>
 
-<div>
-<h3>Contact</h3>
-<p>Abuja, Nigeria</p>
-</div>
+        <!-- SEARCH FORM -->
+        <form class="kabini-header-search"
+              id="kabiniGlobalSearchForm"
+              action="search.html"
+              method="GET">
 
-<div>
-<h3>Social</h3>
-<p>WhatsApp • Instagram</p>
-</div>
+            <label for="kabiniGlobalSearch"
+                   class="visually-hidden">
 
-</div>
+                Search KABINI products
 
-<div class="footer-bottom">
-© 2026 Kabini Global AI Store
-</div>
+            </label>
+
+            <input type="search"
+                   id="kabiniGlobalSearch"
+                   name="q"
+                   placeholder="Search products, brands and categories..."
+                   autocomplete="off">
+
+            <button type="submit"
+                    aria-label="Search products">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <span>Search</span>
+
+            </button>
+
+        </form>
+
+
+        <!-- HEADER ACTIONS -->
+        <div class="kabini-header-actions">
+
+
+            <!-- ACCOUNT -->
+            <a href="account.html"
+               class="kabini-header-action">
+
+                <i class="fa-regular fa-user"></i>
+
+                <span>
+                    Account
+                </span>
+
+            </a>
+
+
+            <!-- WISHLIST -->
+            <a href="wishlist.html"
+               class="kabini-header-action">
+
+                <span class="kabini-header-action-icon">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                    <span id="wishlistCount"
+                          class="kabini-header-count">
+                        0
+                    </span>
+
+                </span>
+
+                <span>
+                    Wishlist
+                </span>
+
+            </a>
+
+
+            <!-- CART -->
+            <a href="cart.html"
+               class="kabini-header-action">
+
+                <span class="kabini-header-action-icon">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <span id="cartCount"
+                          class="kabini-header-count">
+                        0
+                    </span>
+
+                </span>
+
+                <span>
+                    Cart
+                </span>
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MAIN NAVIGATION
+    ====================================================== -->
+
+    <nav class="kabini-main-navigation"
+         aria-label="Main navigation">
+
+        <div class="kabini-navigation-inner">
+
+
+            <!-- CATEGORY MENU -->
+            <a href="categories.html"
+               class="kabini-category-navigation">
+
+                <i class="fa-solid fa-bars"></i>
+
+                <span>All Categories</span>
+
+            </a>
+
+
+            <div class="kabini-navigation-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="categories.html">
+                    Categories
+                </a>
+
+                <a href="product.html">
+                    All Products
+                </a>
+
+                <a href="product.html?sort=newest">
+                    New Arrivals
+                </a>
+
+                <a href="product.html?sort=popular">
+                    Popular Products
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+
+            <!-- NAVIGATION SUPPORT -->
+            <a href="contact.html"
+               class="kabini-navigation-support">
+
+                <i class="fa-solid fa-headset"></i>
+
+                <span>Need Help?</span>
+
+            </a>
+
+
+        </div>
+
+    </nav>
+
+
+</header>
+<!-- =========================================================
+     KABINI PRODUCT DETAILS
+     PART 2: BREADCRUMB, PRODUCT GALLERY & PRODUCT INFORMATION
+========================================================= -->
+
+<main class="kabini-product-details-main">
+
+    <!-- PRODUCT BREADCRUMB -->
+    <section class="kabini-product-breadcrumb-section">
+        <div class="kabini-container">
+
+            <nav class="kabini-breadcrumb" aria-label="Breadcrumb">
+
+                <a href="index.html">
+                    <i class="fas fa-home"></i>
+                    Home
+                </a>
+
+                <i class="fas fa-chevron-right"></i>
+
+                <a href="product.html">
+                    Shop
+                </a>
+
+                <i class="fas fa-chevron-right"></i>
+
+                <a href="categories.html">
+                    Categories
+                </a>
+
+                <i class="fas fa-chevron-right"></i>
+
+                <span id="productBreadcrumbName">
+                    Product Details
+                </span>
+
+            </nav>
+
+        </div>
+    </section>
+
+
+    <!-- PRODUCT DETAILS SECTION -->
+    <section class="kabini-product-details-section">
+
+        <div class="kabini-container">
+
+            <div class="kabini-product-details-layout">
+
+
+                <!-- =========================================
+                     LEFT: PRODUCT IMAGE GALLERY
+                ========================================== -->
+
+                <div class="kabini-product-gallery">
+
+                    <div class="kabini-product-gallery-main">
+
+                        <!-- PRODUCT BADGES -->
+                        <div class="kabini-product-image-badges">
+
+                            <span class="kabini-product-badge kabini-badge-featured"
+                                  id="productFeaturedBadge">
+                                FEATURED
+                            </span>
+
+                            <span class="kabini-product-badge kabini-badge-discount"
+                                  id="productDiscountBadge">
+                                SPECIAL OFFER
+                            </span>
+
+                        </div>
+
+
+                        <!-- IMAGE ACTION BUTTONS -->
+                        <div class="kabini-product-image-actions">
+
+                            <button type="button"
+                                    class="kabini-gallery-action"
+                                    id="productImageZoom"
+                                    aria-label="Zoom product image">
+
+                                <i class="fas fa-search-plus"></i>
+
+                            </button>
+
+                            <button type="button"
+                                    class="kabini-gallery-action"
+                                    id="productImageShare"
+                                    aria-label="Share product">
+
+                                <i class="fas fa-share-alt"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- MAIN PRODUCT IMAGE -->
+                        <div class="kabini-product-main-image-wrapper">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=85"
+                                alt="KABINI marketplace product"
+                                id="productMainImage"
+                                class="kabini-product-main-image"
+                            >
+
+                        </div>
+
+
+                        <!-- IMAGE COUNTER -->
+                        <div class="kabini-product-image-counter"
+                             id="productImageCounter">
+
+                            1 / 5
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRODUCT IMAGE THUMBNAILS -->
+                    <div class="kabini-product-gallery-thumbnails"
+                         id="productImageThumbnails">
+
+                        <button type="button"
+                                class="kabini-thumbnail-item active"
+                                data-image="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=85"
+                                aria-label="View product image 1">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=180&q=80"
+                                alt="Product thumbnail 1"
+                            >
+
+                        </button>
+
+
+                        <button type="button"
+                                class="kabini-thumbnail-item"
+                                data-image="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=85"
+                                aria-label="View product image 2">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=180&q=80"
+                                alt="Product thumbnail 2"
+                            >
+
+                        </button>
+
+
+                        <button type="button"
+                                class="kabini-thumbnail-item"
+                                data-image="https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1000&q=85"
+                                aria-label="View product image 3">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=180&q=80"
+                                alt="Product thumbnail 3"
+                            >
+
+                        </button>
+
+
+                        <button type="button"
+                                class="kabini-thumbnail-item"
+                                data-image="https://images.unsplash.com/photo-1545127398-14699f92334b?auto=format&fit=crop&w=1000&q=85"
+                                aria-label="View product image 4">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1545127398-14699f92334b?auto=format&fit=crop&w=180&q=80"
+                                alt="Product thumbnail 4"
+                            >
+
+                        </button>
+
+
+                        <button type="button"
+                                class="kabini-thumbnail-item"
+                                data-image="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=1000&q=85"
+                                aria-label="View product image 5">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=180&q=80"
+                                alt="Product thumbnail 5"
+                            >
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- GALLERY FOOTER -->
+                    <div class="kabini-product-gallery-footer">
+
+                        <span>
+                            <i class="fas fa-images"></i>
+                            Product gallery
+                        </span>
+
+                        <span>
+                            <i class="fas fa-expand"></i>
+                            Multiple views
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =========================================
+                     RIGHT: PRODUCT INFORMATION
+                ========================================== -->
+
+                <div class="kabini-product-information">
+
+
+                    <!-- PRODUCT CATEGORY -->
+                    <div class="kabini-product-category-label">
+
+                        <span id="productCategory">
+                            Electronics
+                        </span>
+
+                        <span class="kabini-product-category-divider">
+                            /
+                        </span>
+
+                        <span id="productSubcategory">
+                            Audio Accessories
+                        </span>
+
+                    </div>
+
+
+                    <!-- PRODUCT TITLE -->
+                    <h1 class="kabini-product-title"
+                        id="productTitle">
+
+                        Premium Wireless Bluetooth Headphones
+
+                    </h1>
+
+
+                    <!-- PRODUCT BRAND AND SKU -->
+                    <div class="kabini-product-brand-line">
+
+                        <div class="kabini-product-brand">
+
+                            Brand:
+
+                            <strong id="productBrand">
+                                Premium Audio
+                            </strong>
+
+                        </div>
+
+                        <div class="kabini-product-sku">
+
+                            SKU:
+
+                            <strong id="productSKU">
+                                KABINI-001
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRODUCT RATINGS -->
+                    <div class="kabini-product-rating-row">
+
+                        <div class="kabini-product-stars"
+                             id="productRatingStars"
+                             aria-label="Product rating">
+
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+
+                        </div>
+
+                        <strong id="productRating">
+                            4.5
+                        </strong>
+
+                        <a href="#productReviews"
+                           class="kabini-product-review-link">
+
+                            <span id="productReviewCount">
+                                0
+                            </span>
+
+                            reviews
+
+                        </a>
+
+                        <span class="kabini-rating-divider">
+                            |
+                        </span>
+
+                        <span class="kabini-product-sales-count"
+                              id="productSalesCount">
+
+                            Product information
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- PRODUCT AVAILABILITY -->
+                    <div class="kabini-product-availability-row">
+
+                        <span class="kabini-product-availability-indicator"
+                              id="productAvailabilityIndicator">
+
+                            <i class="fas fa-circle"></i>
+
+                        </span>
+
+                        <strong id="productAvailability">
+                            Availability information
+                        </strong>
+
+                    </div>
+
+
+                    <!-- PRODUCT PRICE CARD -->
+                    <div class="kabini-product-price-card">
+
+                        <div class="kabini-product-price-heading">
+
+                            <span>
+                                Price
+                            </span>
+
+                            <span class="kabini-product-price-tag">
+                                KABINI MARKETPLACE
+                            </span>
+
+                        </div>
+
+
+                        <div class="kabini-product-price-main">
+
+                            <span class="kabini-product-current-price"
+                                  id="productCurrentPrice">
+
+                                ₦85,000
+
+                            </span>
+
+                            <span class="kabini-product-old-price"
+                                  id="productOldPrice">
+
+                                ₦100,000
+
+                            </span>
+
+                            <span class="kabini-product-discount"
+                                  id="productPriceDiscount">
+
+                                SAVE
+
+                            </span>
+
+                        </div>
+
+
+                        <p class="kabini-product-price-note">
+
+                            Final pricing and availability are subject to
+                            confirmation at checkout.
+
+                        </p>
+
+
+                        <div class="kabini-product-payment-options">
+
+                            <span>
+                                <i class="fas fa-credit-card"></i>
+                                Secure checkout options
+                            </span>
+
+                            <span>
+                                <i class="fas fa-wallet"></i>
+                                Payment options displayed at checkout
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PRODUCT SHORT DESCRIPTION -->
+                    <div class="kabini-product-short-description">
+
+                        <h3>
+                            Product Overview
+                        </h3>
+
+                        <p id="productShortDescription">
+
+                            Explore product features, specifications,
+                            availability and purchasing information.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- PRODUCT VARIATIONS -->
+                    <div class="kabini-product-variations"
+                         id="productVariationsContainer">
+
+
+                        <!-- COLOUR SELECTION -->
+                        <div class="kabini-product-variation-group"
+                             id="productColorGroup">
+
+                            <div class="kabini-variation-heading">
+
+                                <strong>
+                                    Colour:
+                                </strong>
+
+                                <span id="selectedProductColor">
+                                    Select an option
+                                </span>
+
+                            </div>
+
+                            <div class="kabini-product-color-options"
+                                 id="productColorOptions">
+
+                                <button type="button"
+                                        class="kabini-color-option active"
+                                        data-color="Black"
+                                        style="--option-color: #171717;"
+                                        aria-label="Black">
+
+                                    <span></span>
+
+                                </button>
+
+                                <button type="button"
+                                        class="kabini-color-option"
+                                        data-color="Silver"
+                                        style="--option-color: #C0C0C0;"
+                                        aria-label="Silver">
+
+                                    <span></span>
+
+                                </button>
+
+                                <button type="button"
+                                        class="kabini-color-option"
+                                        data-color="Blue"
+                                        style="--option-color: #0057B8;"
+                                        aria-label="Blue">
+
+                                    <span></span>
+
+                                </button>
+
+                                <button type="button"
+                                        class="kabini-color-option"
+                                        data-color="White"
+                                        style="--option-color: #FFFFFF;"
+                                        aria-label="White">
+
+                                    <span></span>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- SIZE SELECTION -->
+                        <div class="kabini-product-variation-group"
+                             id="productSizeGroup">
+
+                            <div class="kabini-variation-heading">
+
+                                <strong>
+                                    Size / Model:
+                                </strong>
+
+                                <span id="selectedProductSize">
+                                    Standard
+                                </span>
+
+                            </div>
+
+                            <div class="kabini-product-size-options"
+                                 id="productSizeOptions">
+
+                                <button type="button"
+                                        class="kabini-size-option active"
+                                        data-size="Standard">
+
+                                    Standard
+
+                                </button>
+
+                                <button type="button"
+                                        class="kabini-size-option"
+                                        data-size="Premium">
+
+                                    Premium
+
+                                </button>
+
+                                <button type="button"
+                                        class="kabini-size-option"
+                                        data-size="Pro">
+
+                                    Pro
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- QUANTITY SELECTOR -->
+                    <div class="kabini-product-quantity-section">
+
+                        <label for="productQuantity">
+
+                            Quantity
+
+                        </label>
+
+                        <div class="kabini-quantity-control">
+
+                            <button type="button"
+                                    id="decreaseProductQuantity"
+                                    class="kabini-quantity-button"
+                                    aria-label="Decrease quantity">
+
+                                <i class="fas fa-minus"></i>
+
+                            </button>
+
+
+                            <input
+                                type="number"
+                                id="productQuantity"
+                                value="1"
+                                min="1"
+                                max="99"
+                                inputmode="numeric"
+                                aria-label="Product quantity"
+                            >
+
+
+                            <button type="button"
+                                    id="increaseProductQuantity"
+                                    class="kabini-quantity-button"
+                                    aria-label="Increase quantity">
+
+                                <i class="fas fa-plus"></i>
+
+                            </button>
+
+                        </div>
+
+                        <span class="kabini-quantity-helper">
+
+                            Select the quantity you want to purchase.
+
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- PRODUCT PURCHASE BUTTONS -->
+                    <div class="kabini-product-purchase-actions">
+
+
+                        <button type="button"
+                                class="kabini-add-to-cart-button"
+                                id="addProductToCart">
+
+                            <i class="fas fa-shopping-cart"></i>
+
+                            <span>
+                                ADD TO CART
+                            </span>
+
+                        </button>
+
+
+                        <button type="button"
+                                class="kabini-buy-now-button"
+                                id="buyProductNow">
+
+                            <i class="fas fa-bolt"></i>
+
+                            <span>
+                                BUY NOW
+                            </span>
+
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- SECONDARY PRODUCT ACTIONS -->
+                    <div class="kabini-product-secondary-actions">
+
+                        <button type="button"
+                                id="addProductToWishlist"
+                                class="kabini-product-secondary-button">
+
+                            <i class="far fa-heart"></i>
+
+                            Add to Wishlist
+
+                        </button>
+
+
+                        <button type="button"
+                                id="compareProductButton"
+                                class="kabini-product-secondary-button">
+
+                            <i class="fas fa-exchange-alt"></i>
+
+                            Compare Product
+
+                        </button>
+
+
+                        <button type="button"
+                                id="shareProductButton"
+                                class="kabini-product-secondary-button">
+
+                            <i class="fas fa-share-alt"></i>
+
+                            Share
+
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- PRODUCT TRUST INFORMATION -->
+                    <div class="kabini-product-trust-panel">
+
+                        <div class="kabini-product-trust-item">
+
+                            <span class="kabini-trust-icon">
+
+                                <i class="fas fa-shield-alt"></i>
+
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Secure Shopping
+                                </strong>
+
+                                <small>
+                                    Shop through KABINI checkout
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="kabini-product-trust-item">
+
+                            <span class="kabini-trust-icon">
+
+                                <i class="fas fa-truck"></i>
+
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Delivery Information
+                                </strong>
+
+                                <small>
+                                    Check available delivery options at checkout
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="kabini-product-trust-item">
+
+                            <span class="kabini-trust-icon">
+
+                                <i class="fas fa-headset"></i>
+
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Customer Support
+                                </strong>
+
+                                <small>
+                                    Contact KABINI for product enquiries
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- DELIVERY LOCATION -->
+                    <div class="kabini-product-delivery-panel">
+
+                        <div class="kabini-delivery-panel-heading">
+
+                            <i class="fas fa-map-marker-alt"></i>
+
+                            <strong>
+                                Delivery Information
+                            </strong>
+
+                        </div>
+
+
+                        <p>
+
+                            Delivery availability and estimated charges
+                            depend on your delivery location.
+
+                        </p>
+
+
+                        <div class="kabini-delivery-location-input">
+
+                            <input
+                                type="text"
+                                id="productDeliveryLocation"
+                                placeholder="Enter your city or delivery location"
+                                aria-label="Delivery location"
+                            >
+
+                            <button type="button"
+                                    id="checkProductDelivery">
+
+                                Check
+
+                            </button>
+
+                        </div>
+
+
+                        <div id="productDeliveryMessage"
+                             class="kabini-delivery-message"
+                             aria-live="polite">
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- END OF PART 2 -->
+     <!-- =========================================================
+     KABINI PRODUCT DETAILS
+     PART 3: PRODUCT DESCRIPTION, SPECIFICATIONS & FEATURES
+========================================================= -->
+
+<!-- PRODUCT INFORMATION TABS -->
+<section class="kabini-product-information-section">
+
+    <div class="kabini-container">
+
+        <div class="kabini-product-information-card">
+
+            <!-- TAB NAVIGATION -->
+            <div class="kabini-product-tabs-navigation"
+                 role="tablist"
+                 aria-label="Product information">
+
+                <button type="button"
+                        class="kabini-product-tab active"
+                        id="descriptionTab"
+                        data-tab="description"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="descriptionPanel">
+
+                    <i class="fas fa-align-left"></i>
+                    Description
+
+                </button>
+
+
+                <button type="button"
+                        class="kabini-product-tab"
+                        id="specificationsTab"
+                        data-tab="specifications"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="specificationsPanel">
+
+                    <i class="fas fa-list-alt"></i>
+                    Specifications
+
+                </button>
+
+
+                <button type="button"
+                        class="kabini-product-tab"
+                        id="featuresTab"
+                        data-tab="features"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="featuresPanel">
+
+                    <i class="fas fa-star"></i>
+                    Features
+
+                </button>
+
+
+                <button type="button"
+                        class="kabini-product-tab"
+                        id="shippingTab"
+                        data-tab="shipping"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="shippingPanel">
+
+                    <i class="fas fa-truck"></i>
+                    Shipping & Returns
+
+                </button>
+
+            </div>
+
+
+            <!-- TAB CONTENT -->
+            <div class="kabini-product-tabs-content">
+
+
+                <!-- ======================================
+                     DESCRIPTION PANEL
+                ======================================= -->
+
+                <div class="kabini-product-tab-panel active"
+                     id="descriptionPanel"
+                     data-panel="description"
+                     role="tabpanel"
+                     aria-labelledby="descriptionTab">
+
+                    <div class="kabini-tab-panel-heading">
+
+                        <h2>
+                            Product Description
+                        </h2>
+
+                        <p>
+                            Discover more about this product.
+                        </p>
+
+                    </div>
+
+
+                    <div class="kabini-product-full-description"
+                         id="productFullDescription">
+
+                        <p>
+
+                            Welcome to the KABINI product information
+                            experience. This section provides a detailed
+                            overview of the selected product, including
+                            its purpose, important characteristics,
+                            available options and intended use.
+
+                        </p>
+
+
+                        <p>
+
+                            Product information will be connected to
+                            the central KABINI marketplace catalogue.
+                            Each product will display its own description
+                            based on its unique product identification
+                            number.
+
+                        </p>
+
+
+                        <h3>
+                            Designed for Everyday Use
+                        </h3>
+
+
+                        <p>
+
+                            Explore the product information carefully
+                            before making a purchase. Review the available
+                            specifications, product images, variations
+                            and other relevant details.
+
+                        </p>
+
+
+                        <h3>
+                            Important Product Information
+                        </h3>
+
+
+                        <ul>
+
+                            <li>
+                                Check the product specifications before ordering.
+                            </li>
+
+                            <li>
+                                Confirm your preferred product variation.
+                            </li>
+
+                            <li>
+                                Review the displayed price before checkout.
+                            </li>
+
+                            <li>
+                                Check delivery availability for your location.
+                            </li>
+
+                            <li>
+                                Contact customer support if you need clarification.
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <div class="kabini-product-description-highlights">
+
+                        <div class="kabini-description-highlight">
+
+                            <i class="fas fa-check-circle"></i>
+
+                            <span>
+                                Detailed product information
+                            </span>
+
+                        </div>
+
+
+                        <div class="kabini-description-highlight">
+
+                            <i class="fas fa-check-circle"></i>
+
+                            <span>
+                                Product-specific specifications
+                            </span>
+
+                        </div>
+
+
+                        <div class="kabini-description-highlight">
+
+                            <i class="fas fa-check-circle"></i>
+
+                            <span>
+                                Product variations and options
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ======================================
+                     SPECIFICATIONS PANEL
+                ======================================= -->
+
+                <div class="kabini-product-tab-panel"
+                     id="specificationsPanel"
+                     data-panel="specifications"
+                     role="tabpanel"
+                     aria-labelledby="specificationsTab"
+                     hidden>
+
+                    <div class="kabini-tab-panel-heading">
+
+                        <h2>
+                            Technical Specifications
+                        </h2>
+
+                        <p>
+                            Important product specifications and details.
+                        </p>
+
+                    </div>
+
+
+                    <div class="kabini-specifications-wrapper">
+
+                        <table class="kabini-specifications-table">
+
+                            <tbody>
+
+                                <tr>
+
+                                    <th>
+                                        Product Name
+                                    </th>
+
+                                    <td id="specificationProductName">
+                                        Product information pending
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th>
+                                        Product ID
+                                    </th>
+
+                                    <td id="specificationProductID">
+                                        KABINI-001
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th>
+                                        Brand
+                                    </th>
+
+                                    <td id="specificationBrand">
+                                        To be confirmed
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th>
+                                        Category
+                                    </th>
+
+                                    <td id="specificationCategory">
+                                        Electronics
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th>
+                                        Product Type
+                                    </th>
+
+                                    <td id="specificationProductType">
+                                        General product
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th>
+                                        Model
+                                    </th>
+
+                                    <td id="specificationModel">
+                                        Model information pending
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th>
+                                        Colour
+                                    </th>
+
+                                    <td id="specificationColour">
+                                        Depends on selected variation
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th>
+                                        Material
+                                    </th>
+
+                                    <td id="specificationMaterial">
+                                        Not specified
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th>
+                                        Connectivity
+                                    </th>
+
+                                    <td id="specificationConnectivity">
+                                        Product dependent
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th>
+                                        Compatibility
+                                    </th>
+
+                                    <td id="specificationCompatibility">
+                                        Product dependent
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th>
+                                        Warranty
+                                    </th>
+
+                                    <td id="specificationWarranty">
+                                        Check the seller's confirmed warranty terms
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th>
+                                        Package Contents
+                                    </th>
+
+                                    <td id="specificationPackageContents">
+                                        See confirmed product listing
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th>
+                                        Country of Origin
+                                    </th>
+
+                                    <td id="specificationCountry">
+                                        Not specified
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th>
+                                        Condition
+                                    </th>
+
+                                    <td id="specificationCondition">
+                                        To be confirmed
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th>
+                                        Availability
+                                    </th>
+
+                                    <td id="specificationAvailability">
+                                        Check current availability
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="kabini-specifications-notice">
+
+                        <i class="fas fa-info-circle"></i>
+
+                        <p>
+
+                            Specifications vary by product. Always
+                            confirm the manufacturer's information and
+                            the specific listing details before purchase.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ======================================
+                     FEATURES PANEL
+                ======================================= -->
+
+                <div class="kabini-product-tab-panel"
+                     id="featuresPanel"
+                     data-panel="features"
+                     role="tabpanel"
+                     aria-labelledby="featuresTab"
+                     hidden>
+
+                    <div class="kabini-tab-panel-heading">
+
+                        <h2>
+                            Product Features
+                        </h2>
+
+                        <p>
+                            Explore the key features of this product.
+                        </p>
+
+                    </div>
+
+
+                    <div class="kabini-product-features-grid"
+                         id="productFeaturesGrid">
+
+
+                        <div class="kabini-product-feature-card">
+
+                            <div class="kabini-feature-icon">
+
+                                <i class="fas fa-gem"></i>
+
+                            </div>
+
+                            <h3>
+                                Product Quality
+                            </h3>
+
+                            <p>
+                                Review the product's materials,
+                                construction and confirmed quality details.
+                            </p>
+
+                        </div>
+
+
+                        <div class="kabini-product-feature-card">
+
+                            <div class="kabini-feature-icon">
+
+                                <i class="fas fa-cogs"></i>
+
+                            </div>
+
+                            <h3>
+                                Functionality
+                            </h3>
+
+                            <p>
+                                Explore the functions and capabilities
+                                specified for this particular product.
+                            </p>
+
+                        </div>
+
+
+                        <div class="kabini-product-feature-card">
+
+                            <div class="kabini-feature-icon">
+
+                                <i class="fas fa-mobile-alt"></i>
+
+                            </div>
+
+                            <h3>
+                                Compatibility
+                            </h3>
+
+                            <p>
+                                Check supported devices, systems
+                                and compatibility requirements.
+                            </p>
+
+                        </div>
+
+
+                        <div class="kabini-product-feature-card">
+
+                            <div class="kabini-feature-icon">
+
+                                <i class="fas fa-box-open"></i>
+
+                            </div>
+
+                            <h3>
+                                Package Details
+                            </h3>
+
+                            <p>
+                                Review the confirmed items included
+                                in the product package.
+                            </p>
+
+                        </div>
+
+
+                        <div class="kabini-product-feature-card">
+
+                            <div class="kabini-feature-icon">
+
+                                <i class="fas fa-sliders-h"></i>
+
+                            </div>
+
+                            <h3>
+                                Customisation
+                            </h3>
+
+                            <p>
+                                Explore available product colours,
+                                sizes, models and other variations.
+                            </p>
+
+                        </div>
+
+
+                        <div class="kabini-product-feature-card">
+
+                            <div class="kabini-feature-icon">
+
+                                <i class="fas fa-info-circle"></i>
+
+                            </div>
+
+                            <h3>
+                                Product Support
+                            </h3>
+
+                            <p>
+                                Contact KABINI for assistance with
+                                product enquiries and purchasing information.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ======================================
+                     SHIPPING AND RETURNS PANEL
+                ======================================= -->
+
+                <div class="kabini-product-tab-panel"
+                     id="shippingPanel"
+                     data-panel="shipping"
+                     role="tabpanel"
+                     aria-labelledby="shippingTab"
+                     hidden>
+
+                    <div class="kabini-tab-panel-heading">
+
+                        <h2>
+                            Shipping & Returns Information
+                        </h2>
+
+                        <p>
+                            Understand delivery and return information
+                            before placing your order.
+                        </p>
+
+                    </div>
+
+
+                    <div class="kabini-shipping-information-grid">
+
+
+                        <div class="kabini-shipping-information-card">
+
+                            <div class="kabini-shipping-information-icon">
+
+                                <i class="fas fa-truck"></i>
+
+                            </div>
+
+                            <h3>
+                                Delivery Options
+                            </h3>
+
+                            <p>
+
+                                Available delivery options, charges
+                                and estimated arrival times will be
+                                displayed or confirmed during checkout.
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="kabini-shipping-information-card">
+
+                            <div class="kabini-shipping-information-icon">
+
+                                <i class="fas fa-map-marker-alt"></i>
+
+                            </div>
+
+                            <h3>
+                                Delivery Locations
+                            </h3>
+
+                            <p>
+
+                                Delivery availability depends on the
+                                destination and the fulfilment options
+                                available for the product.
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="kabini-shipping-information-card">
+
+                            <div class="kabini-shipping-information-icon">
+
+                                <i class="fas fa-undo-alt"></i>
+
+                            </div>
+
+                            <h3>
+                                Returns & Refunds
+                            </h3>
+
+                            <p>
+
+                                Return eligibility, timelines and refund
+                                procedures are subject to the applicable
+                                KABINI return policy.
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="kabini-shipping-information-card">
+
+                            <div class="kabini-shipping-information-icon">
+
+                                <i class="fas fa-headset"></i>
+
+                            </div>
+
+                            <h3>
+                                Need Assistance?
+                            </h3>
+
+                            <p>
+
+                                Contact the KABINI support team if you
+                                need clarification about delivery,
+                                returns or your order.
+
+                            </p>
+
+                            <a href="contact.html"
+                               class="kabini-shipping-support-link">
+
+                                Contact Support
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="kabini-shipping-policy-link">
+
+                        <i class="fas fa-file-alt"></i>
+
+                        <span>
+                            Read the full KABINI policies:
+                        </span>
+
+                        <a href="privacy.html">
+                            Privacy Policy
+                        </a>
+
+                        <span>|</span>
+
+                        <a href="terms.html">
+                            Terms & Conditions
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- END OF PART 3 -->
+ <!-- =========================================================
+     KABINI PRODUCT DETAILS
+     PART 4: CUSTOMER REVIEWS, RATINGS & QUESTIONS
+========================================================= -->
+
+<!-- CUSTOMER REVIEWS SECTION -->
+<section class="kabini-product-reviews-section"
+         id="productReviews">
+
+    <div class="kabini-container">
+
+        <div class="kabini-section-heading-row">
+
+            <div class="kabini-section-heading-content">
+
+                <span class="kabini-section-eyebrow">
+                    CUSTOMER FEEDBACK
+                </span>
+
+                <h2>
+                    Customer Reviews & Ratings
+                </h2>
+
+                <p>
+                    Explore customer feedback and product experiences.
+                </p>
+
+            </div>
+
+
+            <button type="button"
+                    class="kabini-write-review-button"
+                    id="openReviewForm">
+
+                <i class="fas fa-pen"></i>
+
+                Write a Review
+
+            </button>
+
+        </div>
+
+
+
+        <!-- REVIEW SUMMARY -->
+        <div class="kabini-review-summary-card">
+
+
+            <!-- OVERALL RATING -->
+            <div class="kabini-review-overall">
+
+                <span class="kabini-review-overall-number"
+                      id="reviewsAverageRating">
+
+                    0.0
+
+                </span>
+
+
+                <div class="kabini-review-overall-stars"
+                     id="reviewsAverageStars">
+
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+
+                </div>
+
+
+                <p id="reviewsTotalCount">
+                    No verified reviews yet
+                </p>
+
+            </div>
+
+
+
+            <!-- RATING BREAKDOWN -->
+            <div class="kabini-review-rating-breakdown">
+
+
+                <div class="kabini-rating-breakdown-row">
+
+                    <span>
+                        5 stars
+                    </span>
+
+                    <div class="kabini-rating-progress-track">
+
+                        <div class="kabini-rating-progress-fill"
+                             id="ratingBar5"
+                             style="width: 0%;">
+
+                        </div>
+
+                    </div>
+
+                    <span id="ratingCount5">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div class="kabini-rating-breakdown-row">
+
+                    <span>
+                        4 stars
+                    </span>
+
+                    <div class="kabini-rating-progress-track">
+
+                        <div class="kabini-rating-progress-fill"
+                             id="ratingBar4"
+                             style="width: 0%;">
+
+                        </div>
+
+                    </div>
+
+                    <span id="ratingCount4">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div class="kabini-rating-breakdown-row">
+
+                    <span>
+                        3 stars
+                    </span>
+
+                    <div class="kabini-rating-progress-track">
+
+                        <div class="kabini-rating-progress-fill"
+                             id="ratingBar3"
+                             style="width: 0%;">
+
+                        </div>
+
+                    </div>
+
+                    <span id="ratingCount3">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div class="kabini-rating-breakdown-row">
+
+                    <span>
+                        2 stars
+                    </span>
+
+                    <div class="kabini-rating-progress-track">
+
+                        <div class="kabini-rating-progress-fill"
+                             id="ratingBar2"
+                             style="width: 0%;">
+
+                        </div>
+
+                    </div>
+
+                    <span id="ratingCount2">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div class="kabini-rating-breakdown-row">
+
+                    <span>
+                        1 star
+                    </span>
+
+                    <div class="kabini-rating-progress-track">
+
+                        <div class="kabini-rating-progress-fill"
+                             id="ratingBar1"
+                             style="width: 0%;">
+
+                        </div>
+
+                    </div>
+
+                    <span id="ratingCount1">
+                        0
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- REVIEW INFORMATION -->
+            <div class="kabini-review-summary-information">
+
+                <div class="kabini-review-summary-info-item">
+
+                    <i class="fas fa-user-check"></i>
+
+                    <div>
+
+                        <strong>
+                            Verified Feedback
+                        </strong>
+
+                        <span>
+                            Reviews should be linked to genuine purchases.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="kabini-review-summary-info-item">
+
+                    <i class="fas fa-comments"></i>
+
+                    <div>
+
+                        <strong>
+                            Customer Opinions
+                        </strong>
+
+                        <span>
+                            Share useful product experiences.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- REVIEW FILTERS -->
+        <div class="kabini-review-toolbar">
+
+            <div class="kabini-review-toolbar-title">
+
+                <h3>
+                    Product Reviews
+                </h3>
+
+                <span id="productReviewToolbarCount">
+                    0 reviews
+                </span>
+
+            </div>
+
+
+            <div class="kabini-review-toolbar-controls">
+
+
+                <select id="reviewSortSelect"
+                        aria-label="Sort reviews">
+
+                    <option value="recent">
+                        Most Recent
+                    </option>
+
+                    <option value="highest">
+                        Highest Rated
+                    </option>
+
+                    <option value="lowest">
+                        Lowest Rated
+                    </option>
+
+                    <option value="helpful">
+                        Most Helpful
+                    </option>
+
+                </select>
+
+
+                <select id="reviewRatingFilter"
+                        aria-label="Filter reviews by rating">
+
+                    <option value="all">
+                        All Ratings
+                    </option>
+
+                    <option value="5">
+                        5 Stars
+                    </option>
+
+                    <option value="4">
+                        4 Stars
+                    </option>
+
+                    <option value="3">
+                        3 Stars
+                    </option>
+
+                    <option value="2">
+                        2 Stars
+                    </option>
+
+                    <option value="1">
+                        1 Star
+                    </option>
+
+                </select>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- REVIEW LIST -->
+        <div class="kabini-product-review-list"
+             id="productReviewList">
+
+
+            <!-- EMPTY REVIEW STATE -->
+            <div class="kabini-review-empty-state"
+                 id="reviewEmptyState">
+
+                <div class="kabini-review-empty-icon">
+
+                    <i class="far fa-comment-dots"></i>
+
+                </div>
+
+
+                <h3>
+                    No reviews available yet
+                </h3>
+
+
+                <p>
+                    Customer reviews will appear here when they
+                    become available.
+                </p>
+
+
+                <button type="button"
+                        class="kabini-empty-review-button"
+                        id="emptyStateWriteReview">
+
+                    Be the First to Review
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- REVIEW PAGINATION -->
+        <div class="kabini-review-pagination"
+             id="reviewPagination"
+             hidden>
+
+            <button type="button"
+                    id="previousReviewPage"
+                    aria-label="Previous reviews">
+
+                <i class="fas fa-chevron-left"></i>
+
+            </button>
+
+
+            <span id="reviewPageInformation">
+                Page 1
+            </span>
+
+
+            <button type="button"
+                    id="nextReviewPage"
+                    aria-label="Next reviews">
+
+                <i class="fas fa-chevron-right"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <!-- WRITE REVIEW FORM -->
+        <div class="kabini-review-form-wrapper"
+             id="reviewFormWrapper"
+             hidden>
+
+
+            <div class="kabini-review-form-card">
+
+
+                <div class="kabini-review-form-header">
+
+                    <div>
+
+                        <span class="kabini-section-eyebrow">
+                            CUSTOMER FEEDBACK
+                        </span>
+
+                        <h3>
+                            Write a Product Review
+                        </h3>
+
+                        <p>
+                            Share an honest and helpful product experience.
+                        </p>
+
+                    </div>
+
+
+                    <button type="button"
+                            id="closeReviewForm"
+                            class="kabini-close-review-form"
+                            aria-label="Close review form">
+
+                        <i class="fas fa-times"></i>
+
+                    </button>
+
+                </div>
+
+
+
+                <form id="kabiniProductReviewForm">
+
+
+                    <!-- REVIEW RATING -->
+                    <div class="kabini-review-form-group">
+
+                        <label>
+                            Your Rating
+                        </label>
+
+
+                        <div class="kabini-review-star-selector"
+                             id="reviewStarSelector"
+                             role="radiogroup"
+                             aria-label="Choose a rating">
+
+
+                            <button type="button"
+                                    class="kabini-review-star-button"
+                                    data-rating="1"
+                                    role="radio"
+                                    aria-checked="false"
+                                    aria-label="1 star">
+
+                                <i class="far fa-star"></i>
+
+                            </button>
+
+
+                            <button type="button"
+                                    class="kabini-review-star-button"
+                                    data-rating="2"
+                                    role="radio"
+                                    aria-checked="false"
+                                    aria-label="2 stars">
+
+                                <i class="far fa-star"></i>
+
+                            </button>
+
+
+                            <button type="button"
+                                    class="kabini-review-star-button"
+                                    data-rating="3"
+                                    role="radio"
+                                    aria-checked="false"
+                                    aria-label="3 stars">
+
+                                <i class="far fa-star"></i>
+
+                            </button>
+
+
+                            <button type="button"
+                                    class="kabini-review-star-button"
+                                    data-rating="4"
+                                    role="radio"
+                                    aria-checked="false"
+                                    aria-label="4 stars">
+
+                                <i class="far fa-star"></i>
+
+                            </button>
+
+
+                            <button type="button"
+                                    class="kabini-review-star-button"
+                                    data-rating="5"
+                                    role="radio"
+                                    aria-checked="false"
+                                    aria-label="5 stars">
+
+                                <i class="far fa-star"></i>
+
+                            </button>
+
+
+                        </div>
+
+
+                        <input type="hidden"
+                               id="selectedReviewRating"
+                               name="rating"
+                               required>
+
+
+                        <span id="reviewRatingText">
+                            Select your rating
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- REVIEW TITLE -->
+                    <div class="kabini-review-form-group">
+
+                        <label for="reviewTitle">
+                            Review Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="reviewTitle"
+                            name="reviewTitle"
+                            placeholder="Summarise your experience"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- REVIEW MESSAGE -->
+                    <div class="kabini-review-form-group">
+
+                        <label for="reviewMessage">
+                            Your Review
+                        </label>
+
+                        <textarea
+                            id="reviewMessage"
+                            name="reviewMessage"
+                            rows="6"
+                            maxlength="2000"
+                            placeholder="Tell other customers about your experience with this product..."
+                            required
+                        ></textarea>
+
+
+                        <div class="kabini-review-character-count">
+
+                            <span id="reviewCharacterCount">
+                                0
+                            </span>
+
+                            / 2000 characters
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- REVIEW SUBMISSION NOTICE -->
+                    <div class="kabini-review-submission-notice">
+
+                        <i class="fas fa-info-circle"></i>
+
+                        <p>
+
+                            Reviews must be honest and relevant.
+                            Submission does not automatically mean
+                            a review is verified or published.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- REVIEW FORM ACTIONS -->
+                    <div class="kabini-review-form-actions">
+
+                        <button type="button"
+                                id="cancelReviewSubmission"
+                                class="kabini-review-cancel-button">
+
+                            Cancel
+
+                        </button>
+
+
+                        <button type="submit"
+                                class="kabini-review-submit-button">
+
+                            <i class="fas fa-paper-plane"></i>
+
+                            Submit Review
+
+                        </button>
+
+                    </div>
+
+
+                    <div id="reviewFormMessage"
+                         class="kabini-review-form-message"
+                         aria-live="polite">
+
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =========================================================
+     CUSTOMER QUESTIONS AND ANSWERS
+========================================================= -->
+
+<section class="kabini-product-questions-section">
+
+    <div class="kabini-container">
+
+
+        <div class="kabini-section-heading-row">
+
+            <div class="kabini-section-heading-content">
+
+                <span class="kabini-section-eyebrow">
+                    PRODUCT ASSISTANCE
+                </span>
+
+                <h2>
+                    Questions & Answers
+                </h2>
+
+                <p>
+                    Find answers to common product enquiries.
+                </p>
+
+            </div>
+
+
+            <a href="contact.html"
+               class="kabini-ask-question-button">
+
+                <i class="fas fa-question-circle"></i>
+
+                Ask a Question
+
+            </a>
+
+        </div>
+
+
+
+        <!-- QUESTION SEARCH -->
+        <div class="kabini-question-search">
+
+            <i class="fas fa-search"></i>
+
+            <input
+                type="search"
+                id="productQuestionSearch"
+                placeholder="Search product questions..."
+                aria-label="Search product questions"
+            >
+
+        </div>
+
+
+
+        <!-- QUESTIONS LIST -->
+        <div class="kabini-product-questions-list"
+             id="productQuestionsList">
+
+
+            <div class="kabini-question-item">
+
+                <button type="button"
+                        class="kabini-question-toggle"
+                        aria-expanded="false">
+
+                    <span>
+
+                        <i class="fas fa-question-circle"></i>
+
+                        How can I confirm the product specifications?
+
+                    </span>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                </button>
+
+
+                <div class="kabini-question-answer" hidden>
+
+                    <p>
+
+                        Review the Specifications tab on this page.
+                        If you need additional information, contact
+                        KABINI support before placing your order.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="kabini-question-item">
+
+                <button type="button"
+                        class="kabini-question-toggle"
+                        aria-expanded="false">
+
+                    <span>
+
+                        <i class="fas fa-question-circle"></i>
+
+                        How do I check delivery availability?
+
+                    </span>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                </button>
+
+
+                <div class="kabini-question-answer" hidden>
+
+                    <p>
+
+                        Enter your location in the delivery information
+                        section or proceed to checkout to review
+                        available delivery options.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="kabini-question-item">
+
+                <button type="button"
+                        class="kabini-question-toggle"
+                        aria-expanded="false">
+
+                    <span>
+
+                        <i class="fas fa-question-circle"></i>
+
+                        Can I add this product to my wishlist?
+
+                    </span>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                </button>
+
+
+                <div class="kabini-question-answer" hidden>
+
+                    <p>
+
+                        Yes. Use the Add to Wishlist button in the
+                        product information area. Wishlist functionality
+                        will be connected during the JavaScript integration.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="kabini-question-item">
+
+                <button type="button"
+                        class="kabini-question-toggle"
+                        aria-expanded="false">
+
+                    <span>
+
+                        <i class="fas fa-question-circle"></i>
+
+                        How can I place an order?
+
+                    </span>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                </button>
+
+
+                <div class="kabini-question-answer" hidden>
+
+                    <p>
+
+                        Select your preferred product options, choose
+                        the quantity and use Add to Cart or Buy Now.
+                        Complete checkout using the payment methods
+                        actually made available by KABINI.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="kabini-question-item">
+
+                <button type="button"
+                        class="kabini-question-toggle"
+                        aria-expanded="false">
+
+                    <span>
+
+                        <i class="fas fa-question-circle"></i>
+
+                        How can I contact KABINI about this product?
+
+                    </span>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                </button>
+
+
+                <div class="kabini-question-answer" hidden>
+
+                    <p>
+
+                        Visit the Contact page to reach the KABINI
+                        customer support team.
+
+                    </p>
+
+                    <a href="contact.html"
+                       class="kabini-question-contact-link">
+
+                        Contact KABINI
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- QUESTIONS FOOTER -->
+        <div class="kabini-questions-footer">
+
+            <div>
+
+                <i class="fas fa-headset"></i>
+
+                <span>
+                    Still have a question about this product?
+                </span>
+
+            </div>
+
+
+            <a href="contact.html">
+                Get Help
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- END OF PART 4 -->
+<!-- =========================================================
+     KABINI PRODUCT DETAILS
+     PART 5: RELATED PRODUCTS & PRODUCT DISCOVERY
+========================================================= -->
+
+
+<!-- RELATED PRODUCTS SECTION -->
+<section class="kabini-related-products-section">
+
+    <div class="kabini-container">
+
+
+        <!-- SECTION HEADING -->
+        <div class="kabini-section-heading-row">
+
+            <div class="kabini-section-heading-content">
+
+                <span class="kabini-section-eyebrow">
+                    YOU MAY ALSO LIKE
+                </span>
+
+                <h2>
+                    Related Products
+                </h2>
+
+                <p>
+                    Discover other products from the KABINI marketplace.
+                </p>
+
+            </div>
+
+
+            <a href="product.html"
+               class="kabini-view-all-products-link">
+
+                View All Products
+
+                <i class="fas fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- RELATED PRODUCT FILTER NAVIGATION -->
+        <div class="kabini-related-products-toolbar">
+
+            <div class="kabini-related-products-label">
+
+                <i class="fas fa-layer-group"></i>
+
+                <span>
+                    Recommended for this category
+                </span>
+
+            </div>
+
+
+            <div class="kabini-related-products-controls">
+
+                <button type="button"
+                        id="relatedProductsPrevious"
+                        aria-label="Previous related products">
+
+                    <i class="fas fa-chevron-left"></i>
+
+                </button>
+
+
+                <button type="button"
+                        id="relatedProductsNext"
+                        aria-label="Next related products">
+
+                    <i class="fas fa-chevron-right"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RELATED PRODUCT GRID -->
+        <div class="kabini-related-products-grid"
+             id="relatedProductsGrid">
+
+
+            <!-- RELATED PRODUCT 1 -->
+            <article class="kabini-discovery-product-card"
+                     data-product-id="KABINI-002">
+
+                <a href="product-details.html?id=KABINI-002"
+                   class="kabini-discovery-product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80"
+                        alt="Wireless audio headphones"
+                        loading="lazy"
+                    >
+
+                    <span class="kabini-discovery-product-tag">
+                        Explore
+                    </span>
+
+                </a>
+
+
+                <div class="kabini-discovery-product-content">
+
+                    <span class="kabini-discovery-product-category">
+                        Electronics
+                    </span>
+
+                    <h3>
+
+                        <a href="product-details.html?id=KABINI-002">
+                            Wireless Audio Headphones
+                        </a>
+
+                    </h3>
+
+
+                    <div class="kabini-discovery-product-rating">
+
+                        <i class="fas fa-star"></i>
+
+                        <span>
+                            Rating unavailable
+                        </span>
+
+                    </div>
+
+
+                    <div class="kabini-discovery-product-price">
+                        View product
+                    </div>
+
+
+                    <a href="product-details.html?id=KABINI-002"
+                       class="kabini-discovery-view-button">
+
+                        View Details
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- RELATED PRODUCT 2 -->
+            <article class="kabini-discovery-product-card"
+                     data-product-id="KABINI-003">
+
+                <a href="product-details.html?id=KABINI-003"
+                   class="kabini-discovery-product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80"
+                        alt="Modern wristwatch"
+                        loading="lazy"
+                    >
+
+                    <span class="kabini-discovery-product-tag">
+                        Explore
+                    </span>
+
+                </a>
+
+
+                <div class="kabini-discovery-product-content">
+
+                    <span class="kabini-discovery-product-category">
+                        Accessories
+                    </span>
+
+                    <h3>
+
+                        <a href="product-details.html?id=KABINI-003">
+                            Modern Smart Wristwatch
+                        </a>
+
+                    </h3>
+
+
+                    <div class="kabini-discovery-product-rating">
+
+                        <i class="fas fa-star"></i>
+
+                        <span>
+                            Rating unavailable
+                        </span>
+
+                    </div>
+
+
+                    <div class="kabini-discovery-product-price">
+                        View product
+                    </div>
+
+
+                    <a href="product-details.html?id=KABINI-003"
+                       class="kabini-discovery-view-button">
+
+                        View Details
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- RELATED PRODUCT 3 -->
+            <article class="kabini-discovery-product-card"
+                     data-product-id="KABINI-004">
+
+                <a href="product-details.html?id=KABINI-004"
+                   class="kabini-discovery-product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=500&q=80"
+                        alt="Laptop computer"
+                        loading="lazy"
+                    >
+
+                    <span class="kabini-discovery-product-tag">
+                        Explore
+                    </span>
+
+                </a>
+
+
+                <div class="kabini-discovery-product-content">
+
+                    <span class="kabini-discovery-product-category">
+                        Computing
+                    </span>
+
+                    <h3>
+
+                        <a href="product-details.html?id=KABINI-004">
+                            Performance Laptop Computer
+                        </a>
+
+                    </h3>
+
+
+                    <div class="kabini-discovery-product-rating">
+
+                        <i class="fas fa-star"></i>
+
+                        <span>
+                            Rating unavailable
+                        </span>
+
+                    </div>
+
+
+                    <div class="kabini-discovery-product-price">
+                        View product
+                    </div>
+
+
+                    <a href="product-details.html?id=KABINI-004"
+                       class="kabini-discovery-view-button">
+
+                        View Details
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- RELATED PRODUCT 4 -->
+            <article class="kabini-discovery-product-card"
+                     data-product-id="KABINI-005">
+
+                <a href="product-details.html?id=KABINI-005"
+                   class="kabini-discovery-product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=500&q=80"
+                        alt="Modern television"
+                        loading="lazy"
+                    >
+
+                    <span class="kabini-discovery-product-tag">
+                        Explore
+                    </span>
+
+                </a>
+
+
+                <div class="kabini-discovery-product-content">
+
+                    <span class="kabini-discovery-product-category">
+                        Electronics
+                    </span>
+
+                    <h3>
+
+                        <a href="product-details.html?id=KABINI-005">
+                            Smart Television Display
+                        </a>
+
+                    </h3>
+
+
+                    <div class="kabini-discovery-product-rating">
+
+                        <i class="fas fa-star"></i>
+
+                        <span>
+                            Rating unavailable
+                        </span>
+
+                    </div>
+
+
+                    <div class="kabini-discovery-product-price">
+                        View product
+                    </div>
+
+
+                    <a href="product-details.html?id=KABINI-005"
+                       class="kabini-discovery-view-button">
+
+                        View Details
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- RELATED PRODUCT 5 -->
+            <article class="kabini-discovery-product-card"
+                     data-product-id="KABINI-006">
+
+                <a href="product-details.html?id=KABINI-006"
+                   class="kabini-discovery-product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=500&q=80"
+                        alt="Smartphone device"
+                        loading="lazy"
+                    >
+
+                    <span class="kabini-discovery-product-tag">
+                        Explore
+                    </span>
+
+                </a>
+
+
+                <div class="kabini-discovery-product-content">
+
+                    <span class="kabini-discovery-product-category">
+                        Phones & Tablets
+                    </span>
+
+                    <h3>
+
+                        <a href="product-details.html?id=KABINI-006">
+                            Modern Smartphone Device
+                        </a>
+
+                    </h3>
+
+
+                    <div class="kabini-discovery-product-rating">
+
+                        <i class="fas fa-star"></i>
+
+                        <span>
+                            Rating unavailable
+                        </span>
+
+                    </div>
+
+
+                    <div class="kabini-discovery-product-price">
+                        View product
+                    </div>
+
+
+                    <a href="product-details.html?id=KABINI-006"
+                       class="kabini-discovery-view-button">
+
+                        View Details
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- RELATED PRODUCT 6 -->
+            <article class="kabini-discovery-product-card"
+                     data-product-id="KABINI-007">
+
+                <a href="product-details.html?id=KABINI-007"
+                   class="kabini-discovery-product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=500&q=80"
+                        alt="Gaming equipment"
+                        loading="lazy"
+                    >
+
+                    <span class="kabini-discovery-product-tag">
+                        Explore
+                    </span>
+
+                </a>
+
+
+                <div class="kabini-discovery-product-content">
+
+                    <span class="kabini-discovery-product-category">
+                        Gaming
+                    </span>
+
+                    <h3>
+
+                        <a href="product-details.html?id=KABINI-007">
+                            Gaming Accessories
+                        </a>
+
+                    </h3>
+
+
+                    <div class="kabini-discovery-product-rating">
+
+                        <i class="fas fa-star"></i>
+
+                        <span>
+                            Rating unavailable
+                        </span>
+
+                    </div>
+
+
+                    <div class="kabini-discovery-product-price">
+                        View product
+                    </div>
+
+
+                    <a href="product-details.html?id=KABINI-007"
+                       class="kabini-discovery-view-button">
+
+                        View Details
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+
+        <div class="kabini-related-products-footer">
+
+            <a href="product.html">
+                Explore the complete KABINI catalogue
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =========================================================
+     RECOMMENDED PRODUCTS SECTION
+========================================================= -->
+
+<section class="kabini-recommended-products-section">
+
+    <div class="kabini-container">
+
+
+        <div class="kabini-section-heading-row">
+
+            <div class="kabini-section-heading-content">
+
+                <span class="kabini-section-eyebrow">
+                    DISCOVER MORE
+                </span>
+
+                <h2>
+                    Recommended for You
+                </h2>
+
+                <p>
+                    Explore more products across the marketplace.
+                </p>
+
+            </div>
+
+
+            <a href="categories.html"
+               class="kabini-view-all-products-link">
+
+                Browse Categories
+
+                <i class="fas fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+
+
+        <div class="kabini-recommended-products-grid"
+             id="recommendedProductsGrid">
+
+
+            <!-- RECOMMENDED PRODUCT 1 -->
+            <article class="kabini-recommendation-card"
+                     data-product-id="KABINI-008">
+
+                <a href="product-details.html?id=KABINI-008"
+                   class="kabini-recommendation-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=500&q=80"
+                        alt="Laptop workstation"
+                        loading="lazy"
+                    >
+
+                </a>
+
+
+                <div class="kabini-recommendation-content">
+
+                    <span>
+                        COMPUTING
+                    </span>
+
+                    <h3>
+                        Laptop & Workstation Accessories
+                    </h3>
+
+                    <a href="product-details.html?id=KABINI-008">
+                        Explore Product
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- RECOMMENDED PRODUCT 2 -->
+            <article class="kabini-recommendation-card"
+                     data-product-id="KABINI-009">
+
+                <a href="product-details.html?id=KABINI-009"
+                   class="kabini-recommendation-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=500&q=80"
+                        alt="Solar panels"
+                        loading="lazy"
+                    >
+
+                </a>
+
+
+                <div class="kabini-recommendation-content">
+
+                    <span>
+                        SOLAR & POWER
+                    </span>
+
+                    <h3>
+                        Solar Energy Solutions
+                    </h3>
+
+                    <a href="product-details.html?id=KABINI-009">
+                        Explore Product
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- RECOMMENDED PRODUCT 3 -->
+            <article class="kabini-recommendation-card"
+                     data-product-id="KABINI-010">
+
+                <a href="product-details.html?id=KABINI-010"
+                   class="kabini-recommendation-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=500&q=80"
+                        alt="Office technology"
+                        loading="lazy"
+                    >
+
+                </a>
+
+
+                <div class="kabini-recommendation-content">
+
+                    <span>
+                        OFFICE & WORKSPACE
+                    </span>
+
+                    <h3>
+                        Modern Office Technology
+                    </h3>
+
+                    <a href="product-details.html?id=KABINI-010">
+                        Explore Product
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- RECOMMENDED PRODUCT 4 -->
+            <article class="kabini-recommendation-card"
+                     data-product-id="KABINI-011">
+
+                <a href="product-details.html?id=KABINI-011"
+                   class="kabini-recommendation-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=500&q=80"
+                        alt="Gaming equipment"
+                        loading="lazy"
+                    >
+
+                </a>
+
+
+                <div class="kabini-recommendation-content">
+
+                    <span>
+                        GAMING
+                    </span>
+
+                    <h3>
+                        Gaming & Entertainment
+                    </h3>
+
+                    <a href="product-details.html?id=KABINI-011">
+                        Explore Product
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =========================================================
+     RECENTLY VIEWED PRODUCTS
+========================================================= -->
+
+<section class="kabini-recently-viewed-section"
+         id="recentlyViewedSection">
+
+    <div class="kabini-container">
+
+
+        <div class="kabini-section-heading-row">
+
+            <div class="kabini-section-heading-content">
+
+                <span class="kabini-section-eyebrow">
+                    YOUR BROWSING HISTORY
+                </span>
+
+                <h2>
+                    Recently Viewed Products
+                </h2>
+
+                <p>
+                    Easily return to products you have explored.
+                </p>
+
+            </div>
+
+
+            <button type="button"
+                    id="clearRecentlyViewed"
+                    class="kabini-clear-recently-viewed-button">
+
+                <i class="fas fa-trash-alt"></i>
+
+                Clear History
+
+            </button>
+
+        </div>
+
+
+
+        <!-- RECENTLY VIEWED PRODUCTS CONTAINER -->
+        <div class="kabini-recently-viewed-grid"
+             id="recentlyViewedProductsGrid">
+
+
+            <!-- EMPTY STATE -->
+            <div class="kabini-recently-viewed-empty"
+                 id="recentlyViewedEmptyState">
+
+                <div class="kabini-recently-viewed-empty-icon">
+
+                    <i class="fas fa-history"></i>
+
+                </div>
+
+
+                <h3>
+                    No recently viewed products
+                </h3>
+
+
+                <p>
+                    Products you explore will appear here.
+                </p>
+
+
+                <a href="product.html">
+
+                    Discover Products
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =========================================================
+     PRODUCT COMPARISON INFORMATION
+========================================================= -->
+
+<section class="kabini-product-comparison-section">
+
+    <div class="kabini-container">
+
+
+        <div class="kabini-product-comparison-banner">
+
+
+            <div class="kabini-comparison-banner-icon">
+
+                <i class="fas fa-balance-scale"></i>
+
+            </div>
+
+
+            <div class="kabini-comparison-banner-content">
+
+                <span>
+                    SMARTER SHOPPING
+                </span>
+
+                <h2>
+                    Compare Products Before You Buy
+                </h2>
+
+                <p>
+
+                    Compare product features, specifications and
+                    prices to make a more informed purchasing decision.
+
+                </p>
+
+            </div>
+
+
+            <a href="product.html"
+               class="kabini-comparison-banner-button">
+
+                Explore Products
+
+                <i class="fas fa-arrow-right"></i>
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- END OF PART 5 -->
+<!-- =========================================================
+     KABINI PRODUCT DETAILS
+     PART 6: KABINI AI, CUSTOMER SUPPORT & NEWSLETTER
+========================================================= -->
+
+
+<!-- =========================================================
+     KABINI AI PRODUCT ASSISTANT
+========================================================= -->
+
+<section class="kabini-product-ai-section">
+
+    <div class="kabini-container">
+
+        <div class="kabini-product-ai-banner">
+
+
+            <!-- AI ICON -->
+            <div class="kabini-product-ai-icon">
+
+                <div class="kabini-ai-icon-circle">
+
+                    <i class="fas fa-robot"></i>
+
+                </div>
+
+                <span class="kabini-ai-status-indicator"></span>
+
+            </div>
+
+
+
+            <!-- AI CONTENT -->
+            <div class="kabini-product-ai-content">
+
+                <span class="kabini-product-ai-eyebrow">
+                    KABINI INTELLIGENT SHOPPING
+                </span>
+
+                <h2>
+                    Meet KABINI AI
+                </h2>
+
+                <p>
+
+                    Need help understanding this product?
+                    Get assistance exploring product information,
+                    comparing options and finding products across
+                    the KABINI marketplace.
+
+                </p>
+
+
+                <div class="kabini-product-ai-benefits">
+
+                    <span>
+                        <i class="fas fa-check-circle"></i>
+                        Product assistance
+                    </span>
+
+                    <span>
+                        <i class="fas fa-check-circle"></i>
+                        Shopping guidance
+                    </span>
+
+                    <span>
+                        <i class="fas fa-check-circle"></i>
+                        Product discovery
+                    </span>
+
+                </div>
+
+
+                <button type="button"
+                        class="kabini-product-ai-button"
+                        id="openKabiniProductAI">
+
+                    <i class="fas fa-comment-dots"></i>
+
+                    Ask KABINI AI
+
+                </button>
+
+            </div>
+
+
+
+            <!-- AI DECORATIVE GRAPHIC -->
+            <div class="kabini-product-ai-decoration">
+
+                <div class="kabini-ai-decoration-circle">
+
+                    <i class="fas fa-brain"></i>
+
+                </div>
+
+                <div class="kabini-ai-decoration-small">
+
+                    <i class="fas fa-lightbulb"></i>
+
+                </div>
+
+                <div class="kabini-ai-decoration-small second">
+
+                    <i class="fas fa-shopping-bag"></i>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =========================================================
+     PRODUCT CUSTOMER SUPPORT SECTION
+========================================================= -->
+
+<section class="kabini-product-support-section">
+
+    <div class="kabini-container">
+
+
+        <div class="kabini-section-heading-row">
+
+            <div class="kabini-section-heading-content">
+
+                <span class="kabini-section-eyebrow">
+                    WE ARE HERE TO HELP
+                </span>
+
+                <h2>
+                    Need Assistance?
+                </h2>
+
+                <p>
+                    Get help with product information and shopping enquiries.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="kabini-product-support-grid">
+
+
+            <!-- SUPPORT CARD 1 -->
+            <div class="kabini-product-support-card">
+
+                <div class="kabini-support-card-icon">
+
+                    <i class="fas fa-comments"></i>
+
+                </div>
+
+
+                <h3>
+                    Customer Support
+                </h3>
+
+
+                <p>
+
+                    Contact the KABINI team for assistance with
+                    product enquiries and shopping questions.
+
+                </p>
+
+
+                <a href="contact.html"
+                   class="kabini-support-card-link">
+
+                    Contact Us
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- SUPPORT CARD 2 -->
+            <div class="kabini-product-support-card">
+
+                <div class="kabini-support-card-icon">
+
+                    <i class="fab fa-whatsapp"></i>
+
+                </div>
+
+
+                <h3>
+                    WhatsApp Assistance
+                </h3>
+
+
+                <p>
+
+                    Use WhatsApp to contact KABINI about this
+                    product or other marketplace enquiries.
+
+                </p>
+
+
+                <a href="https://wa.me/234XXXXXXXXXX"
+                   class="kabini-support-card-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Chat on WhatsApp
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- SUPPORT CARD 3 -->
+            <div class="kabini-product-support-card">
+
+                <div class="kabini-support-card-icon">
+
+                    <i class="fas fa-question-circle"></i>
+
+                </div>
+
+
+                <h3>
+                    Help Centre
+                </h3>
+
+
+                <p>
+
+                    Find answers to frequently asked questions
+                    about shopping and using KABINI.
+
+                </p>
+
+
+                <a href="faq.html"
+                   class="kabini-support-card-link">
+
+                    Visit Help Centre
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- SUPPORT CARD 4 -->
+            <div class="kabini-product-support-card">
+
+                <div class="kabini-support-card-icon">
+
+                    <i class="fas fa-envelope"></i>
+
+                </div>
+
+
+                <h3>
+                    Send an Enquiry
+                </h3>
+
+
+                <p>
+
+                    Send a message to the KABINI team if you
+                    need additional product information.
+
+                </p>
+
+
+                <a href="contact.html"
+                   class="kabini-support-card-link">
+
+                    Send Enquiry
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =========================================================
+     KABINI SHOPPING CONFIDENCE SECTION
+========================================================= -->
+
+<section class="kabini-shopping-confidence-section">
+
+    <div class="kabini-container">
+
+
+        <div class="kabini-shopping-confidence-grid">
+
+
+            <div class="kabini-shopping-confidence-item">
+
+                <div class="kabini-confidence-icon">
+
+                    <i class="fas fa-shopping-cart"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Convenient Shopping
+                    </h3>
+
+                    <p>
+                        Explore products across different categories.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="kabini-shopping-confidence-item">
+
+                <div class="kabini-confidence-icon">
+
+                    <i class="fas fa-lock"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Checkout Information
+                    </h3>
+
+                    <p>
+                        Review available payment options during checkout.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="kabini-shopping-confidence-item">
+
+                <div class="kabini-confidence-icon">
+
+                    <i class="fas fa-headset"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Customer Assistance
+                    </h3>
+
+                    <p>
+                        Get support when you need product guidance.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="kabini-shopping-confidence-item">
+
+                <div class="kabini-confidence-icon">
+
+                    <i class="fas fa-mobile-alt"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Mobile-Friendly Experience
+                    </h3>
+
+                    <p>
+                        Browse KABINI on desktop, tablet and mobile.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =========================================================
+     NEWSLETTER SUBSCRIPTION SECTION
+========================================================= -->
+
+<section class="kabini-newsletter-section">
+
+    <div class="kabini-container">
+
+
+        <div class="kabini-newsletter-content">
+
+
+            <div class="kabini-newsletter-icon">
+
+                <i class="fas fa-envelope-open-text"></i>
+
+            </div>
+
+
+            <div class="kabini-newsletter-text">
+
+                <span class="kabini-newsletter-eyebrow">
+                    KABINI MARKETPLACE UPDATES
+                </span>
+
+                <h2>
+                    Stay Updated With KABINI
+                </h2>
+
+                <p>
+
+                    Receive updates about new products, marketplace
+                    announcements and selected offers.
+
+                </p>
+
+            </div>
+
+
+            <form class="kabini-newsletter-form"
+                  id="kabiniProductNewsletterForm">
+
+
+                <div class="kabini-newsletter-input-wrapper">
+
+                    <i class="fas fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="kabiniProductNewsletterEmail"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit"
+                        id="kabiniProductNewsletterSubmit">
+
+                    Subscribe
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </button>
+
+
+                <small>
+
+                    By subscribing, you agree to receive
+                    KABINI marketplace updates. You can unsubscribe
+                    where applicable.
+
+                </small>
+
+
+                <div id="kabiniProductNewsletterMessage"
+                     class="kabini-newsletter-message"
+                     aria-live="polite">
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =========================================================
+     PRODUCT PAGE BOTTOM NAVIGATION
+========================================================= -->
+
+<section class="kabini-product-bottom-navigation">
+
+    <div class="kabini-container">
+
+
+        <div class="kabini-product-bottom-navigation-inner">
+
+
+            <a href="index.html">
+
+                <i class="fas fa-home"></i>
+
+                <span>
+                    Home
+                </span>
+
+            </a>
+
+
+            <a href="categories.html">
+
+                <i class="fas fa-th-large"></i>
+
+                <span>
+                    Categories
+                </span>
+
+            </a>
+
+
+            <a href="product.html">
+
+                <i class="fas fa-store"></i>
+
+                <span>
+                    Shop
+                </span>
+
+            </a>
+
+
+            <a href="cart.html">
+
+                <i class="fas fa-shopping-cart"></i>
+
+                <span>
+                    Cart
+                </span>
+
+            </a>
+
+
+            <a href="account.html">
+
+                <i class="fas fa-user"></i>
+
+                <span>
+                    Account
+                </span>
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- END OF PART 6 -->
+<!-- =========================================================
+     KABINI PRODUCT DETAILS
+     PART 7: COMPLETE MARKETPLACE FOOTER
+========================================================= -->
+
+
+<!-- =========================================================
+     MAIN FOOTER
+========================================================= -->
+
+<footer class="kabini-main-footer"
+        id="kabiniMainFooter">
+
+
+    <!-- FOOTER TOP -->
+    <div class="kabini-footer-top">
+
+        <div class="kabini-container">
+
+
+            <div class="kabini-footer-grid">
+
+
+                <!-- ======================================
+                     FOOTER COLUMN 1: BRAND INFORMATION
+                ======================================= -->
+
+                <div class="kabini-footer-brand-column">
+
+
+                    <a href="index.html"
+                       class="kabini-footer-logo">
+
+                        <img
+                            src="assets/logo/kabini-logo.png"
+                            alt="KABINI LTD Logo"
+                            loading="lazy"
+                        >
+
+                    </a>
+
+
+                    <p class="kabini-footer-brand-description">
+
+                        KABINI is a marketplace concept designed
+                        to bring products and shopping opportunities
+                        together through a convenient digital experience.
+
+                    </p>
+
+
+                    <div class="kabini-footer-brand-highlights">
+
+                        <div>
+
+                            <i class="fas fa-shopping-bag"></i>
+
+                            <span>
+                                Marketplace Discovery
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="fas fa-laptop"></i>
+
+                            <span>
+                                Technology & Electronics
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="fas fa-solar-panel"></i>
+
+                            <span>
+                                Power & Energy Products
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SOCIAL MEDIA -->
+                    <div class="kabini-footer-social-section">
+
+                        <h4>
+                            Connect With KABINI
+                        </h4>
+
+
+                        <div class="kabini-footer-social-links">
+
+
+                            <a href="https://facebook.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Facebook">
+
+                                <i class="fab fa-facebook-f"></i>
+
+                            </a>
+
+
+                            <a href="https://instagram.com/YOUR_KABINI_USERNAME"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Instagram">
+
+                                <i class="fab fa-instagram"></i>
+
+                            </a>
+
+
+                            <a href="https://x.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="X">
+
+                                <i class="fab fa-x-twitter"></i>
+
+                            </a>
+
+
+                            <a href="https://www.tiktok.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="TikTok">
+
+                                <i class="fab fa-tiktok"></i>
+
+                            </a>
+
+
+                            <a href="https://youtube.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="YouTube">
+
+                                <i class="fab fa-youtube"></i>
+
+                            </a>
+
+
+                            <a href="https://wa.me/234XXXXXXXXXX"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="WhatsApp">
+
+                                <i class="fab fa-whatsapp"></i>
+
+                            </a>
+
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+
+                <!-- ======================================
+                     FOOTER COLUMN 2: SHOPPING
+                ======================================= -->
+
+                <div class="kabini-footer-links-column">
+
+                    <h3>
+                        Shopping
+                    </h3>
+
+
+                    <ul>
+
+                        <li>
+                            <a href="product.html">
+                                All Products
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="categories.html">
+                                All Categories
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="categories.html?category=electronics">
+                                Electronics
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="categories.html?category=computing">
+                                Computers & Laptops
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="categories.html?category=phones">
+                                Phones & Tablets
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="categories.html?category=solar">
+                                Solar & Power
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="categories.html?category=gaming">
+                                Gaming
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="wishlist.html">
+                                My Wishlist
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="cart.html">
+                                Shopping Cart
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+
+                <!-- ======================================
+                     FOOTER COLUMN 3: CUSTOMER SERVICE
+                ======================================= -->
+
+                <div class="kabini-footer-links-column">
+
+                    <h3>
+                        Customer Service
+                    </h3>
+
+
+                    <ul>
+
+                        <li>
+                            <a href="contact.html">
+                                Contact Us
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="faq.html">
+                                Frequently Asked Questions
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="account.html">
+                                My Account
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="account.html">
+                                My Orders
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="checkout.html">
+                                Checkout
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="terms.html">
+                                Shopping Terms
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="privacy.html">
+                                Privacy Policy
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="contact.html">
+                                Product Enquiries
+                            </a>
+                        </li>
+
+
+                    </ul>
+
+                </div>
+
+
+
+
+                <!-- ======================================
+                     FOOTER COLUMN 4: COMPANY
+                ======================================= -->
+
+                <div class="kabini-footer-links-column">
+
+                    <h3>
+                        Company
+                    </h3>
+
+
+                    <ul>
+
+                        <li>
+                            <a href="about.html">
+                                About KABINI
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="contact.html">
+                                Contact Information
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="index.html">
+                                KABINI Homepage
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="product.html">
+                                Explore Marketplace
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="categories.html">
+                                Browse Collections
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="terms.html">
+                                Terms & Conditions
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="privacy.html">
+                                Data & Privacy
+                            </a>
+                        </li>
+
+
+                    </ul>
+
+                </div>
+
+
+
+
+                <!-- ======================================
+                     FOOTER COLUMN 5: CONTACT
+                ======================================= -->
+
+                <div class="kabini-footer-contact-column">
+
+                    <h3>
+                        Get In Touch
+                    </h3>
+
+
+                    <p>
+                        Have a question about a product or the
+                        KABINI marketplace?
+                    </p>
+
+
+                    <div class="kabini-footer-contact-item">
+
+                        <span class="kabini-footer-contact-icon">
+
+                            <i class="fas fa-envelope"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <strong>
+                                Email
+                            </strong>
+
+                            <a href="mailto:YOUR_OFFICIAL_EMAIL">
+
+                                YOUR_OFFICIAL_EMAIL
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="kabini-footer-contact-item">
+
+                        <span class="kabini-footer-contact-icon">
+
+                            <i class="fas fa-phone-alt"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <strong>
+                                Telephone
+                            </strong>
+
+                            <span>
+                                Official contact details pending
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="kabini-footer-contact-item">
+
+                        <span class="kabini-footer-contact-icon">
+
+                            <i class="fas fa-map-marker-alt"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <strong>
+                                Location
+                            </strong>
+
+                            <span>
+                                Nigeria
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <a href="contact.html"
+                       class="kabini-footer-contact-button">
+
+                        Contact KABINI
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+
+    <!-- =====================================================
+         FOOTER PAYMENT INFORMATION
+    ====================================================== -->
+
+    <div class="kabini-footer-payment-section">
+
+        <div class="kabini-container">
+
+
+            <div class="kabini-footer-payment-inner">
+
+
+                <div class="kabini-footer-payment-text">
+
+                    <h4>
+                        Checkout Information
+                    </h4>
+
+                    <p>
+                        Review the payment methods made available
+                        during checkout.
+                    </p>
+
+                </div>
+
+
+                <div class="kabini-footer-payment-methods">
+
+                    <span class="kabini-payment-method-label">
+
+                        <i class="fas fa-credit-card"></i>
+
+                        Card Payments
+
+                    </span>
+
+
+                    <span class="kabini-payment-method-label">
+
+                        <i class="fas fa-university"></i>
+
+                        Bank Transfer
+
+                    </span>
+
+
+                    <span class="kabini-payment-method-label">
+
+                        <i class="fas fa-wallet"></i>
+
+                        Available Payment Options
+
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+
+    <!-- =====================================================
+         FOOTER BOTTOM
+    ====================================================== -->
+
+    <div class="kabini-footer-bottom">
+
+        <div class="kabini-container">
+
+
+            <div class="kabini-footer-bottom-inner">
+
+
+                <div class="kabini-footer-copyright">
+
+                    <p>
+
+                        &copy; <span id="kabiniFooterYear">2026</span>
+
+                        <strong>
+                            KABINI LTD.
+                        </strong>
+
+                        All rights reserved.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="kabini-footer-bottom-links">
+
+                    <a href="privacy.html">
+                        Privacy
+                    </a>
+
+                    <span>
+                        |
+                    </span>
+
+                    <a href="terms.html">
+                        Terms
+                    </a>
+
+                    <span>
+                        |
+                    </span>
+
+                    <a href="contact.html">
+                        Support
+                    </a>
+
+                </div>
+
+
+
+                <div class="kabini-footer-back-to-top">
+
+                    <button type="button"
+                            id="kabiniBackToTop"
+                            aria-label="Back to top">
+
+                        <span>
+                            Back to Top
+                        </span>
+
+                        <i class="fas fa-arrow-up"></i>
+
+                    </button>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
 
 </footer>
 
+
+<!-- END OF PART 7 -->
+<!-- =========================================================
+     KABINI PRODUCT DETAILS
+     PART 8: INTERACTIVE OVERLAYS AND GLOBAL UI
+========================================================= -->
+
+
+<!-- =========================================================
+     PRODUCT IMAGE LIGHTBOX
+========================================================= -->
+
+<div class="kabini-image-lightbox"
+     id="kabiniImageLightbox"
+     aria-hidden="true">
+
+    <div class="kabini-lightbox-backdrop"
+         id="kabiniLightboxBackdrop"></div>
+
+
+    <div class="kabini-lightbox-content"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Product image viewer">
+
+
+        <button type="button"
+                class="kabini-lightbox-close"
+                id="kabiniLightboxClose"
+                aria-label="Close image viewer">
+
+            <i class="fas fa-times"></i>
+
+        </button>
+
+
+        <button type="button"
+                class="kabini-lightbox-navigation kabini-lightbox-previous"
+                id="kabiniLightboxPrevious"
+                aria-label="Previous image">
+
+            <i class="fas fa-chevron-left"></i>
+
+        </button>
+
+
+        <div class="kabini-lightbox-image-wrapper">
+
+            <img
+                src="assets/products/product-placeholder.jpg"
+                alt="Expanded product image"
+                id="kabiniLightboxImage"
+            >
+
+        </div>
+
+
+        <button type="button"
+                class="kabini-lightbox-navigation kabini-lightbox-next"
+                id="kabiniLightboxNext"
+                aria-label="Next image">
+
+            <i class="fas fa-chevron-right"></i>
+
+        </button>
+
+
+        <div class="kabini-lightbox-caption">
+
+            <p id="kabiniLightboxProductName">
+                Product Image
+            </p>
+
+
+            <span id="kabiniLightboxImageCount">
+                1 / 1
+            </span>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+
+<!-- =========================================================
+     PRODUCT SHARE MODAL
+========================================================= -->
+
+<div class="kabini-share-modal"
+     id="kabiniShareModal"
+     aria-hidden="true">
+
+    <div class="kabini-share-modal-backdrop"
+         id="kabiniShareBackdrop"></div>
+
+
+    <div class="kabini-share-modal-content"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="kabiniShareModalTitle">
+
+
+        <div class="kabini-share-modal-header">
+
+            <div>
+
+                <span class="kabini-share-modal-eyebrow">
+                    SPREAD THE WORD
+                </span>
+
+                <h3 id="kabiniShareModalTitle">
+                    Share This Product
+                </h3>
+
+            </div>
+
+
+            <button type="button"
+                    id="kabiniShareModalClose"
+                    aria-label="Close share window">
+
+                <i class="fas fa-times"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <p class="kabini-share-description">
+
+            Share this product with friends and family.
+
+        </p>
+
+
+
+        <!-- SHARE OPTIONS -->
+
+        <div class="kabini-share-options">
+
+
+            <button type="button"
+                    class="kabini-share-option"
+                    id="shareProductWhatsApp">
+
+                <span class="kabini-share-option-icon whatsapp">
+
+                    <i class="fab fa-whatsapp"></i>
+
+                </span>
+
+                <span>
+                    WhatsApp
+                </span>
+
+            </button>
+
+
+
+            <button type="button"
+                    class="kabini-share-option"
+                    id="shareProductFacebook">
+
+                <span class="kabini-share-option-icon facebook">
+
+                    <i class="fab fa-facebook-f"></i>
+
+                </span>
+
+                <span>
+                    Facebook
+                </span>
+
+            </button>
+
+
+
+            <button type="button"
+                    class="kabini-share-option"
+                    id="shareProductX">
+
+                <span class="kabini-share-option-icon twitter">
+
+                    <i class="fab fa-x-twitter"></i>
+
+                </span>
+
+                <span>
+                    X
+                </span>
+
+            </button>
+
+
+
+            <button type="button"
+                    class="kabini-share-option"
+                    id="shareProductEmail">
+
+                <span class="kabini-share-option-icon email">
+
+                    <i class="fas fa-envelope"></i>
+
+                </span>
+
+                <span>
+                    Email
+                </span>
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- COPY PRODUCT LINK -->
+
+        <div class="kabini-share-copy-section">
+
+            <label for="kabiniProductShareLink">
+
+                Product Link
+
+            </label>
+
+
+            <div class="kabini-share-copy-input">
+
+                <input
+                    type="text"
+                    id="kabiniProductShareLink"
+                    readonly
+                    value=""
+                    placeholder="Product link will appear here"
+                >
+
+
+                <button type="button"
+                        id="kabiniCopyProductLink">
+
+                    <i class="fas fa-copy"></i>
+
+                    <span>
+                        Copy
+                    </span>
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+
+<!-- =========================================================
+     KABINI NOTIFICATION TOAST
+========================================================= -->
+
+<div class="kabini-toast-container"
+     id="kabiniToastContainer"
+     aria-live="polite"
+     aria-atomic="true">
+
+
+    <div class="kabini-toast"
+         id="kabiniGlobalToast"
+         role="status"
+         hidden>
+
+
+        <div class="kabini-toast-icon"
+             id="kabiniToastIcon">
+
+            <i class="fas fa-check"></i>
+
+        </div>
+
+
+        <div class="kabini-toast-content">
+
+            <strong id="kabiniToastTitle">
+                Notification
+            </strong>
+
+
+            <p id="kabiniToastMessage">
+                Your action has been received.
+            </p>
+
+        </div>
+
+
+        <button type="button"
+                id="kabiniToastClose"
+                aria-label="Dismiss notification">
+
+            <i class="fas fa-times"></i>
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+
+
+<!-- =========================================================
+     GLOBAL LOADING OVERLAY
+========================================================= -->
+
+<div class="kabini-loading-overlay"
+     id="kabiniLoadingOverlay"
+     aria-hidden="true"
+     hidden>
+
+
+    <div class="kabini-loading-content">
+
+
+        <div class="kabini-loading-spinner">
+
+            <span></span>
+
+            <span></span>
+
+            <span></span>
+
+        </div>
+
+
+        <h3>
+            KABINI
+        </h3>
+
+
+        <p id="kabiniLoadingMessage">
+
+            Please wait...
+
+        </p>
+
+
+    </div>
+
+</div>
+
+
+
+
+<!-- =========================================================
+     ACCESSIBILITY: SCREEN READER ANNOUNCEMENT
+========================================================= -->
+
+<div class="kabini-screen-reader-only"
+     id="kabiniAnnouncement"
+     aria-live="polite"
+     aria-atomic="true">
+
+</div>
+
+
+
+
+<!-- =========================================================
+     PRODUCT PAGE FLOATING ACTIONS
+========================================================= -->
+
+<div class="kabini-product-floating-actions"
+     id="kabiniProductFloatingActions">
+
+
+    <button type="button"
+            id="kabiniFloatingWishlist"
+            aria-label="Add product to wishlist">
+
+        <i class="far fa-heart"></i>
+
+    </button>
+
+
+    <button type="button"
+            id="kabiniFloatingShare"
+            aria-label="Share this product">
+
+        <i class="fas fa-share-alt"></i>
+
+    </button>
+
+
+    <button type="button"
+            id="kabiniFloatingBackToTop"
+            aria-label="Scroll to top">
+
+        <i class="fas fa-arrow-up"></i>
+
+    </button>
+
+
+</div>
+
+
+
+
+<!-- =========================================================
+     PRODUCT DETAILS PAGE ENDING MARKER
+========================================================= -->
+<!-- =========================================================
+     KABINI PRODUCT DETAILS
+     PART 9: JAVASCRIPT CONNECTIONS
+========================================================= -->
+
+
+<!-- =========================================================
+     EXTERNAL ICON LIBRARY
+========================================================= -->
+
+<script
+    src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"
+    crossorigin="anonymous">
+</script>
+
+
+
+<!-- =========================================================
+     PRODUCT DATABASE
+========================================================= -->
+
+<script src="js/products.js"></script>
+
+
+
+<!-- =========================================================
+     CORE WEBSITE FUNCTIONALITY
+========================================================= -->
+
+<script src="js/app.js"></script>
+
+
+
+<!-- =========================================================
+     PRODUCT DETAILS FUNCTIONALITY
+========================================================= -->
+
+<script src="js/product-details.js"></script>
+
+
+
+<!-- =========================================================
+     SHOPPING CART
+========================================================= -->
+
+<script src="js/cart.js"></script>
+
+
+
+<!-- =========================================================
+     WISHLIST
+========================================================= -->
+
+<script src="js/wishlist.js"></script>
+
+
+
+<!-- =========================================================
+     PRODUCT SEARCH
+========================================================= -->
+
+<script src="js/search.js"></script>
+
+
+
+<!-- =========================================================
+     PRODUCT FILTERS
+========================================================= -->
+
+<script src="js/filters.js"></script>
+
+
+
+<!-- =========================================================
+     KABINI AI ASSISTANT
+========================================================= -->
+
+<script src="js/chatbot.js"></script>
+
+
+
+<!-- =========================================================
+     WHATSAPP INTEGRATION
+========================================================= -->
+
+<script src="js/whatsapp.js"></script>
+
+
+
+<!-- =========================================================
+     INSTAGRAM INTEGRATION
+========================================================= -->
+
+<script src="js/instagram.js"></script>
+
+
+
+<!-- =========================================================
+     WEBSITE ANIMATIONS
+========================================================= -->
+
+<script src="js/animations.js"></script>
+
+<!-- KABINI PRODUCT ENGINE -->
+<script src="js/products.js"></script>
+
+<!-- SHARED MARKETPLACE SYSTEMS -->
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/wishlist.js"></script>
+<script src="js/search.js"></script>
+<script src="js/filters.js"></script>
+
+<!-- CUSTOMER EXPERIENCE -->
+<script src="js/chatbot.js"></script>
+<script src="js/whatsapp.js"></script>
+<script src="js/instagram.js"></script>
+<script src="js/animations.js"></script>
+
+<!-- =========================================================
+     BASIC PRODUCT PAGE UTILITIES
+========================================================= -->
+
 <script>
 
-/* MENU */
-function toggleMenu(){
-document.getElementById("menu").classList.toggle("open");
-}
+document.addEventListener("DOMContentLoaded", function () {
 
-/* PRODUCT DATA */
-let products = {
-1:{name:"KABINI STOCKS",price:200000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/IMG-20260323-WA0001.jpg"},
-2:{name:"KABINI BEVARAGES",price:1500,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/images/IMG-20260331-WA0013.jpg"},
-3:{name:"KABINI CRUNCHY",price:1500,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/images/IMG-20260331-WA0014.jpg"},
-4:{name:"KABINI FINAL SOYA OIL",price:25000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/IMG-20260325-WA0027.jpg"},
-5:{name:"KABINI STOCKS",price:150000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/IMG-20260325-WA0028.jpg"},
-6:{name:"KABINI FINAL SOYA OIL",price:3500,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/images/IMG-20260331-WA0005.jpg"},
-7:{name:"KABINI TABLE WATER",price:1500,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/images/IMG-20260331-WA0012(1).jpg"},
-8:{name:"CHICKENS",price:15000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/tmp-1589792989118857216-mQ4lIS.jpg"},
-9:{name:"KABINI FINAL SOYA OIL",price:3500,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/images/IMG-20260331-WA0003.jpg"},
-10:{name:"GOATS",price:150000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/5b538c0521fb05c889c0239139e561da.jpg"},
-11:{name:"EGGS",price:150000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/9e1da69742169f6f7000be2ecf9ad2d8.jpg"},
-12:{name:"COWS",price:1500000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/images%202/8dc40fc8fbbe300fbfaae586b25b1cdb.jpg"},
-13:{name:"CABAGES",price:3500,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/86d55b649d06acde6e6960105f8eec1e.jpg"},
-14:{name:"CARROTS",price:1500,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/62470630b6689e1431a3a29d64cfaf93.jpg"},
-15:{name:"VEGETABLES",price:2500,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/d4a2526b8193401d65afa6644f645bcc.jpg"},
-16:{name:"PLANTAINS",price:5500,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/d811290e405d2bb747927bee7f5c4026.jpg"},
-17:{name:"VEGETABLES",price:2500,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/front-view-smiley-woman-with-harvest.jpg"},
-18:{name:"KABINI SALAD",price:150000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/8c814da10ef8dcd65105c9ade7b091fa.jpg"},
-19:{name:"GRAINS",price:15000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/images%202/7f891149e176e075049f485dd324f3f9.jpg"},
-20:{name:"CORN FLOURS",price:45000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/images%202/8ab7039d0808648f526af6d56d6f9fc5.jpg"},
-21:{name:"RICE",price:65000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/images%202/8b47efa4bea6682e6dafdde9136ec64b.jpg"},
-22:{name:"SALAD",price:3500,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/5feed2ae3bd94816976793f280b0e1d3.jpg"},
-23:{name:"SPICES",price:150000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/images%202/9a903c36a5b21e89f30087c31d861835.jpg"},
-24:{name:"GINGER",price:1500,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/27c2e119e1339e11a8fc278733dce845.jpg"},
-25:{name:"RED COWS",price:1500000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/47b551b04a66cdd9039b46c01076b164.jpg"},
-26:{name:"COCOA",price:15000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/51bd903723da533f3f9c445cb80c5204.jpg"},
-27:{name:"GREEN PEPPERS",price:1500,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/b7276f133ed34934857af0b153d375c4.jpg"},
-28:{name:"BAG OF GRAINS",price:55000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/61bcc7efeeff2db822393dc36b61740d.jpg"},
-29:{name:"TATASHI",price:2000,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/53c923642878481c4ce9bb0dd5702818.jpg"},
-30:{name:"ONIONS",price:3500,img:"https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/images%202/4e4330e84a34c8b756ad08d98f5244a6.jpg"}
-};
 
-let id = new URLSearchParams(window.location.search).get("id");
-let p = products[id];
+    /* =========================================
+       AUTOMATIC FOOTER YEAR
+    ========================================== */
 
-document.getElementById("name").innerText = p.name;
-document.getElementById("price").innerText = "₦" + p.price;
-document.getElementById("img").src = p.img;
+    const footerYear = document.getElementById(
+        "kabiniFooterYear"
+    );
 
-/* QUANTITY */
-let qty = 1;
+    if (footerYear) {
 
-function plus(){
-qty++;
-document.getElementById("qty").innerText = qty;
-}
+        footerYear.textContent = new Date().getFullYear();
 
-function minus(){
-if(qty > 1){
-qty--;
-document.getElementById("qty").innerText = qty;
-}
-}
+    }
 
-/* CART */
-function addCart(){
-let cart = JSON.parse(localStorage.getItem("kabiniCart")) || [];
-cart.push({...p, qty});
-localStorage.setItem("kabiniCart", JSON.stringify(cart));
-alert("Added to cart");
-}
 
-/* BUY */
-function buyNow(){
-window.location.href="checkout.html";
-}
 
-/* WHATSAPP */
-function whatsappOrder(){
-let msg = `Order: ${p.name} x${qty} - ₦${p.price*qty}`;
-window.open("https://wa.me/2348107808968?text="+encodeURIComponent(msg));
-}
+    /* =========================================
+       BACK TO TOP BUTTONS
+    ========================================== */
 
-/* SOCIAL */
-function wa(){window.open("https://wa.me/2348107808968")}
-function ig(){window.open("https://instagram.com")}
+    const backToTopButtons = [
+
+        document.getElementById("kabiniBackToTop"),
+
+        document.getElementById("kabiniFloatingBackToTop")
+
+    ];
+
+
+    backToTopButtons.forEach(function (button) {
+
+        if (!button) return;
+
+
+        button.addEventListener("click", function () {
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "smooth"
+
+            });
+
+        });
+
+    });
+
+
+
+    /* =========================================
+       PRODUCT FLOATING ACTION VISIBILITY
+    ========================================== */
+
+    const floatingActions = document.getElementById(
+        "kabiniProductFloatingActions"
+    );
+
+
+    function updateFloatingActions() {
+
+        if (!floatingActions) return;
+
+
+        if (window.scrollY > 450) {
+
+            floatingActions.classList.add("is-visible");
+
+        } else {
+
+            floatingActions.classList.remove("is-visible");
+
+        }
+
+    }
+
+
+    window.addEventListener(
+        "scroll",
+        updateFloatingActions,
+        { passive: true }
+    );
+
+
+    updateFloatingActions();
+
+
+
+    /* =========================================
+       ACCESSIBILITY ANNOUNCEMENT HELPER
+    ========================================== */
+
+    window.kabiniAnnounce = function (message) {
+
+        const announcement = document.getElementById(
+            "kabiniAnnouncement"
+        );
+
+
+        if (!announcement) return;
+
+
+        announcement.textContent = "";
+
+
+        window.setTimeout(function () {
+
+            announcement.textContent = message;
+
+        }, 50);
+
+    };
+
+
+
+    /* =========================================
+       GLOBAL TOAST CLOSE BUTTON
+    ========================================== */
+
+    const toastClose = document.getElementById(
+        "kabiniToastClose"
+    );
+
+
+    const globalToast = document.getElementById(
+        "kabiniGlobalToast"
+    );
+
+
+    if (toastClose && globalToast) {
+
+        toastClose.addEventListener("click", function () {
+
+            globalToast.hidden = true;
+
+        });
+
+    }
+
+
+
+    /* =========================================
+       FLOATING SHARE BUTTON
+    ========================================== */
+
+    const floatingShare = document.getElementById(
+        "kabiniFloatingShare"
+    );
+
+
+    const productShareButton = document.getElementById(
+        "shareProductButton"
+    );
+
+
+    if (floatingShare && productShareButton) {
+
+        floatingShare.addEventListener("click", function () {
+
+            productShareButton.click();
+
+        });
+
+    }
+
+
+
+    /* =========================================
+       FLOATING WISHLIST BUTTON
+    ========================================== */
+
+    const floatingWishlist = document.getElementById(
+        "kabiniFloatingWishlist"
+    );
+
+
+    const productWishlistButton = document.getElementById(
+        "addProductToWishlist"
+    );
+
+
+    if (floatingWishlist && productWishlistButton) {
+
+        floatingWishlist.addEventListener("click", function () {
+
+            productWishlistButton.click();
+
+        });
+
+    }
+
+
+
+    /* =========================================
+       IMAGE LIGHTBOX CLOSE CONTROLS
+    ========================================== */
+
+    const lightbox = document.getElementById(
+        "kabiniImageLightbox"
+    );
+
+
+    const lightboxClose = document.getElementById(
+        "kabiniLightboxClose"
+    );
+
+
+    const lightboxBackdrop = document.getElementById(
+        "kabiniLightboxBackdrop"
+    );
+
+
+    function closeProductLightbox() {
+
+        if (!lightbox) return;
+
+
+        lightbox.classList.remove("is-open");
+
+        lightbox.setAttribute("aria-hidden", "true");
+
+        document.body.classList.remove(
+            "kabini-modal-open"
+        );
+
+    }
+
+
+    if (lightboxClose) {
+
+        lightboxClose.addEventListener(
+            "click",
+            closeProductLightbox
+        );
+
+    }
+
+
+    if (lightboxBackdrop) {
+
+        lightboxBackdrop.addEventListener(
+            "click",
+            closeProductLightbox
+        );
+
+    }
+
+
+
+    /* =========================================
+       SHARE MODAL CLOSE CONTROLS
+    ========================================== */
+
+    const shareModal = document.getElementById(
+        "kabiniShareModal"
+    );
+
+
+    const shareModalClose = document.getElementById(
+        "kabiniShareModalClose"
+    );
+
+
+    const shareBackdrop = document.getElementById(
+        "kabiniShareBackdrop"
+    );
+
+
+    function closeShareModal() {
+
+        if (!shareModal) return;
+
+
+        shareModal.classList.remove("is-open");
+
+        shareModal.setAttribute("aria-hidden", "true");
+
+        document.body.classList.remove(
+            "kabini-modal-open"
+        );
+
+    }
+
+
+    if (shareModalClose) {
+
+        shareModalClose.addEventListener(
+            "click",
+            closeShareModal
+        );
+
+    }
+
+
+    if (shareBackdrop) {
+
+        shareBackdrop.addEventListener(
+            "click",
+            closeShareModal
+        );
+
+    }
+
+
+
+    /* =========================================
+       ESCAPE KEY MODAL CLOSING
+    ========================================== */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key !== "Escape") return;
+
+
+        closeProductLightbox();
+
+        closeShareModal();
+
+    });
+
+
+
+});
 
 </script>
+
+
+<!-- =========================================================
+     END OF KABINI PRODUCT DETAILS PAGE
+========================================================= -->
 
 </body>
 </html>
