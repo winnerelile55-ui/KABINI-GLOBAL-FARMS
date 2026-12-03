@@ -1,825 +1,6071 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About Us | Kabini Global</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<head>
+
+    <!-- =====================================================
+         KABINI GLOBAL MARKETPLACE
+         ABOUT US PAGE
+    ====================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Discover KABINI Global Marketplace, its vision, mission and commitment to making product discovery and online shopping more convenient.">
+
+    <meta name="keywords"
+          content="KABINI, KABINI LTD, KABINI Global Marketplace, about KABINI, online marketplace Nigeria">
+
+    <meta name="author"
+          content="KABINI LTD">
+
+    <meta name="theme-color"
+          content="#0057B8">
+
+    <title>About KABINI | KABINI Global Marketplace</title>
+
+
+    <!-- =====================================================
+         FAVICON
+    ====================================================== -->
+
+    <link rel="icon"
+          type="image/png"
+          href="assets/logo/kabini-logo.png">
+
+
+    <!-- =====================================================
+         GOOGLE FONTS
+    ====================================================== -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Montserrat:wght@500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+
+    <!-- =====================================================
+         FONT AWESOME
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- =====================================================
+         KABINI SHARED CSS
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <link rel="stylesheet"
+          href="css/components.css">
+
+    <link rel="stylesheet"
+          href="css/responsive.css">
+
+    <link rel="stylesheet"
+          href="css/animations.css">
+
+
+    <!-- =====================================================
+         ABOUT PAGE FOUNDATION STYLES
+    ====================================================== -->
+
+    <style>
+
+        /* =================================================
+           GLOBAL ABOUT PAGE FOUNDATION
+        ================================================= */
+
+        :root {
+
+            --kabini-blue: #0057B8;
+
+            --kabini-red: #E31B23;
+
+            --kabini-navy: #071A33;
+
+            --kabini-white: #FFFFFF;
+
+            --kabini-background: #F4F6F8;
+
+            --kabini-text: #172033;
+
+            --kabini-muted: #6B7280;
+
+            --kabini-border: #E5EAF0;
+
+            --kabini-light-blue: #EAF3FF;
+
+            --kabini-radius: 12px;
+
+            --kabini-shadow:
+                0 8px 28px rgba(7, 26, 51, .07);
+
+        }
+
+
+        * {
+
+            box-sizing: border-box;
+
+        }
+
+
+        html {
+
+            scroll-behavior: smooth;
+
+        }
+
+
+        body.kabini-about-page {
+
+            margin: 0;
+
+            background: var(--kabini-background);
+
+            color: var(--kabini-text);
+
+            font-family: "DM Sans", sans-serif;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            overflow-x: hidden;
+
+        }
+
+
+        .kabini-about-page img {
+
+            max-width: 100%;
+
+            display: block;
+
+        }
+
+
+        .kabini-about-page a {
+
+            color: inherit;
+
+        }
+
+
+        .kabini-about-page button,
+        .kabini-about-page input {
+
+            font: inherit;
+
+        }
+
+
+        .about-page-shell {
+
+            width: 100%;
+
+            min-height: 100vh;
+
+            overflow: hidden;
+
+        }
+
+
+        .about-container {
+
+            width: min(1200px, calc(100% - 40px));
+
+            margin: 0 auto;
+
+        }
+
+
+        /* =================================================
+           ANNOUNCEMENT BAR
+        ================================================= */
+
+        .about-announcement-bar {
+
+            min-height: 34px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 6px 15px;
+
+            background: var(--kabini-navy);
+
+            color: #FFFFFF;
+
+            text-align: center;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: .2px;
+
+        }
+
+
+        .about-announcement-bar i {
+
+            margin-right: 7px;
+
+            color: #8BC5FF;
+
+        }
+
+
+        /* =================================================
+           MAIN HEADER
+        ================================================= */
+
+        .about-header {
+
+            position: relative;
+
+            z-index: 100;
+
+            background: #FFFFFF;
+
+            border-bottom: 1px solid var(--kabini-border);
+
+        }
+
+
+        .about-header-inner {
+
+            width: min(1200px, calc(100% - 40px));
+
+            min-height: 82px;
+
+            margin: 0 auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 25px;
+
+        }
+
+
+        .about-logo {
+
+            display: flex;
+
+            align-items: center;
+
+            flex-shrink: 0;
+
+            text-decoration: none;
+
+        }
+
+
+        .about-logo img {
+
+            width: 145px;
+
+            max-height: 55px;
+
+            object-fit: contain;
+
+        }
+
+
+        .about-header-navigation {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+        }
+
+
+        .about-header-navigation a {
+
+            color: #39465A;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            text-decoration: none;
+
+            transition: color .2s ease;
+
+        }
+
+
+        .about-header-navigation a:hover,
+        .about-header-navigation a.active {
+
+            color: var(--kabini-blue);
+
+        }
+
+
+        .about-header-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 17px;
+
+        }
+
+
+        .about-header-action {
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            color: var(--kabini-navy);
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            text-decoration: none;
+
+        }
+
+
+        .about-header-action i {
+
+            font-size: 17px;
+
+        }
+
+
+        .about-header-count {
+
+            position: absolute;
+
+            top: -9px;
+
+            right: -10px;
+
+            min-width: 16px;
+
+            height: 16px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 0 4px;
+
+            background: var(--kabini-red);
+
+            color: #FFFFFF;
+
+            border-radius: 20px;
+
+            font-size: 9px;
+
+            font-weight: 900;
+
+        }
+
+
+        .about-mobile-menu-button {
+
+            display: none;
+
+            width: 38px;
+
+            height: 38px;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border: 1px solid var(--kabini-border);
+
+            border-radius: 8px;
+
+            background: #FFFFFF;
+
+            color: var(--kabini-navy);
+
+            cursor: pointer;
+
+        }
+
+
+        /* =================================================
+           SECONDARY MARKETPLACE NAVIGATION
+        ================================================= */
+
+        .about-marketplace-nav {
+
+            background: #FFFFFF;
+
+            border-bottom: 1px solid var(--kabini-border);
+
+        }
+
+
+        .about-marketplace-nav-inner {
+
+            width: min(1200px, calc(100% - 40px));
+
+            min-height: 42px;
+
+            margin: 0 auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+        }
+
+
+        .about-marketplace-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 23px;
+
+            overflow-x: auto;
+
+            scrollbar-width: none;
+
+        }
+
+
+        .about-marketplace-links::-webkit-scrollbar {
+
+            display: none;
+
+        }
+
+
+        .about-marketplace-links a {
+
+            flex-shrink: 0;
+
+            color: #5D6878;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            text-decoration: none;
+
+        }
+
+
+        .about-marketplace-links a:hover {
+
+            color: var(--kabini-blue);
+
+        }
+
+
+        .about-marketplace-links a:first-child {
+
+            color: var(--kabini-blue);
+
+        }
+
+
+        .about-nav-support {
+
+            flex-shrink: 0;
+
+            color: var(--kabini-blue);
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            text-decoration: none;
+
+        }
+
+
+        /* =================================================
+           BREADCRUMB
+        ================================================= */
+
+        .about-breadcrumb-section {
+
+            padding: 17px 0 12px;
+
+        }
+
+
+        .about-breadcrumb {
+
+            display: flex;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 9px;
+
+            color: #8791A0;
+
+            font-size: 10px;
+
+        }
+
+
+        .about-breadcrumb a {
+
+            color: var(--kabini-blue);
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+        }
+
+
+        .about-breadcrumb i {
+
+            font-size: 8px;
+
+        }
+
+
+        .about-breadcrumb span:last-child {
+
+            color: var(--kabini-text);
+
+            font-weight: 800;
+
+        }
+
+
+        /* =================================================
+           RESPONSIVE HEADER FOUNDATION
+        ================================================= */
+
+        @media (max-width: 900px) {
+
+            .about-header-navigation {
+
+                gap: 14px;
+
+            }
+
+            .about-header-navigation a {
+
+                font-size: 10px;
+
+            }
+
+            .about-header-actions {
+
+                gap: 12px;
+
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .about-header-inner {
+
+                min-height: 68px;
+
+                gap: 12px;
+
+            }
+
+            .about-logo img {
+
+                width: 120px;
+
+            }
+
+            .about-header-navigation {
+
+                display: none;
+
+            }
+
+            .about-mobile-menu-button {
+
+                display: flex;
+
+            }
+
+            .about-header-action span.action-label {
+
+                display: none;
+
+            }
+
+            .about-marketplace-nav-inner {
+
+                min-height: 39px;
+
+            }
+
+            .about-marketplace-links {
+
+                gap: 17px;
+
+            }
+
+            .about-nav-support {
+
+                display: none;
+
+            }
+
+        }
+
+
+        @media (max-width: 420px) {
+
+            .about-container,
+            .about-header-inner,
+            .about-marketplace-nav-inner {
+
+                width: calc(100% - 28px);
+
+            }
+
+            .about-header-actions {
+
+                gap: 13px;
+
+            }
+
+            .about-logo img {
+
+                width: 105px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="kabini-about-page"
+      id="aboutPageTop">
+
+
+<div class="about-page-shell">
+
+
+    <!-- =====================================================
+         ANNOUNCEMENT BAR
+    ====================================================== -->
+
+    <div class="about-announcement-bar">
+
+        <span>
+
+            <i class="fas fa-store"></i>
+
+            Welcome to KABINI Global Marketplace
+
+        </span>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MAIN HEADER
+    ====================================================== -->
+
+    <header class="about-header"
+            id="aboutHeader">
+
+
+        <div class="about-header-inner">
+
+
+            <!-- LOGO -->
+
+            <a href="index.html"
+               class="about-logo"
+               aria-label="KABINI homepage">
+
+                <img
+                    src="assets/logo/kabini-logo.png"
+                    alt="KABINI Global Marketplace">
+
+            </a>
+
+
+
+            <!-- MAIN NAVIGATION -->
+
+            <nav class="about-header-navigation"
+                 aria-label="Main navigation">
+
+
+                <a href="index.html">
+
+                    Home
+
+                </a>
+
+
+                <a href="categories.html">
+
+                    Categories
+
+                </a>
+
+
+                <a href="product.html">
+
+                    Shop
+
+                </a>
+
+
+                <a href="about.html"
+                   class="active">
+
+                    About Us
+
+                </a>
+
+
+                <a href="contact.html">
+
+                    Contact
+
+                </a>
+
+
+            </nav>
+
+
+
+            <!-- HEADER ACTIONS -->
+
+            <div class="about-header-actions">
+
+
+                <a href="search.html"
+                   class="about-header-action"
+                   aria-label="Search products">
+
+                    <i class="fas fa-search"></i>
+
+                    <span class="action-label">
+
+                        Search
+
+                    </span>
+
+                </a>
+
+
+
+                <a href="wishlist.html"
+                   class="about-header-action"
+                   aria-label="Wishlist">
+
+                    <i class="far fa-heart"></i>
+
+                    <span class="about-header-count"
+                          id="wishlistCount">
+
+                        0
+
+                    </span>
+
+                </a>
+
+
+
+                <a href="cart.html"
+                   class="about-header-action"
+                   aria-label="Shopping cart">
+
+                    <i class="fas fa-shopping-cart"></i>
+
+                    <span class="about-header-count"
+                          id="cartCount">
+
+                        0
+
+                    </span>
+
+                </a>
+
+
+
+                <a href="account.html"
+                   class="about-header-action"
+                   aria-label="My account">
+
+                    <i class="far fa-user"></i>
+
+                    <span class="action-label">
+
+                        Account
+
+                    </span>
+
+                </a>
+
+
+
+                <button
+                    type="button"
+                    class="about-mobile-menu-button"
+                    id="aboutMobileMenuButton"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+
+                    <i class="fas fa-bars"></i>
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MARKETPLACE NAVIGATION
+    ====================================================== -->
+
+    <nav class="about-marketplace-nav"
+         aria-label="Marketplace navigation">
+
+
+        <div class="about-marketplace-nav-inner">
+
+
+            <div class="about-marketplace-links">
+
+
+                <a href="categories.html">
+
+                    All Categories
+
+                </a>
+
+
+                <a href="categories.html?category=electronics">
+
+                    Electronics
+
+                </a>
+
+
+                <a href="categories.html?category=computing">
+
+                    Computing
+
+                </a>
+
+
+                <a href="categories.html?category=phones">
+
+                    Phones & Tablets
+
+                </a>
+
+
+                <a href="categories.html?category=home-appliances">
+
+                    Home Appliances
+
+                </a>
+
+
+                <a href="categories.html?category=power">
+
+                    Power Solutions
+
+                </a>
+
+
+                <a href="categories.html?category=gaming">
+
+                    Gaming
+
+                </a>
+
+
+            </div>
+
+
+            <a href="contact.html"
+               class="about-nav-support">
+
+                <i class="fas fa-headset"></i>
+
+                Customer Support
+
+            </a>
+
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         BREADCRUMB
+    ====================================================== -->
+
+    <section class="about-breadcrumb-section">
+
+        <div class="about-container">
+
+
+            <nav class="about-breadcrumb"
+                 aria-label="Breadcrumb">
+
+
+                <a href="index.html">
+
+                    Home
+
+                </a>
+
+
+                <i class="fas fa-chevron-right"></i>
+
+
+                <span>
+
+                    About KABINI
+
+                </span>
+
+
+            </nav>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         MAIN ABOUT CONTENT
+    ====================================================== -->
+
+    <main class="about-main"
+          id="aboutMainContent">
+
+
+        <div class="about-container">
+
+
+            <!-- PART 2 CONTINUES HERE -->
+             <!-- =========================================================
+     KABINI ABOUT PAGE — PART 2
+     HERO SECTION & BRAND INTRODUCTION
+========================================================= -->
 
 <style>
 
-:root{
---green:#0B3D2E;
---gold:#D4AF37;
---dark:#050505;
---light:#f5f7fb;
---white:#ffffff;
---shadow:0 15px 40px rgba(0,0,0,.12);
---glow:0 0 20px rgba(255,255,255,.6);
+/* =========================================================
+   ABOUT HERO
+========================================================= */
+
+.about-hero {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 1.05fr .95fr;
+
+    align-items: center;
+
+    gap: 35px;
+
+    min-height: 430px;
+
+    padding: 48px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            115deg,
+            #071A33 0%,
+            #0B3260 60%,
+            #0057B8 100%
+        );
+
+    border-radius: 16px;
+
+    color: #FFFFFF;
+
 }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
+
+.about-hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 360px;
+
+    height: 360px;
+
+    right: -100px;
+
+    top: -150px;
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    border-radius: 50%;
+
 }
 
-html{
-scroll-behavior:smooth;
+
+.about-hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+
+    height: 250px;
+
+    right: 50px;
+
+    bottom: -160px;
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    border-radius: 50%;
+
 }
 
-body{
-background:#f8fafc;
-overflow-x:hidden;
+
+.about-hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 580px;
+
 }
 
-/* ================= TOP BAR ================= */
 
-.topbar{
-background:#050505;
-color:white;
-padding:10px 20px;
-display:flex;
-justify-content:space-between;
-font-size:13px;
+.about-hero-eyebrow {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 17px;
+
+    padding: 8px 13px;
+
+    background: rgba(255,255,255,.11);
+
+    border: 1px solid rgba(255,255,255,.16);
+
+    border-radius: 30px;
+
+    color: #C8E3FF;
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
 }
 
-/* ================= NAVBAR ================= */
 
-nav{
-position:sticky;
-top:0;
-z-index:1000;
-background:white;
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:15px 20px;
-box-shadow:var(--shadow);
+.about-hero-eyebrow i {
+
+    color: #FF7379;
+
 }
 
-.logo{
-display:flex;
-align-items:center;
-gap:10px;
+
+.about-hero-content h1 {
+
+    margin: 0 0 18px;
+
+    color: #FFFFFF;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: clamp(30px, 4.2vw, 49px);
+
+    font-weight: 900;
+
+    line-height: 1.17;
+
+    letter-spacing: -1.7px;
+
 }
 
-.logo img{
-width:55px;
-height:55px;
-border-radius:50%;
-object-fit:cover;
+
+.about-hero-content h1 span {
+
+    color: #83C3FF;
+
 }
 
-.logo h2{
-font-size:20px;
-font-weight:800;
-color:var(--green);
+
+.about-hero-content > p {
+
+    max-width: 510px;
+
+    margin: 0 0 24px;
+
+    color: rgba(255,255,255,.78);
+
+    font-size: 13px;
+
+    line-height: 1.95;
+
 }
 
-.hamburger{
-font-size:28px;
-cursor:pointer;
-color:var(--green);
+
+.about-hero-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
 }
 
-.nav-icons{
-display:flex;
-gap:15px;
-font-size:22px;
-color:var(--green);
+
+.about-hero-primary-button,
+.about-hero-secondary-button {
+
+    min-height: 43px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 0 19px;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    text-decoration: none;
+
+    transition: .2s ease;
+
 }
 
-/* ================= MENU ================= */
 
-#overlay{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:rgba(0,0,0,.7);
-opacity:0;
-visibility:hidden;
-transition:.4s;
-z-index:1999;
+.about-hero-primary-button {
+
+    background: #FFFFFF;
+
+    color: #0057B8;
+
 }
 
-#menu{
-position:fixed;
-left:-100%;
-top:0;
-width:320px;
-height:100%;
-overflow-y:auto;
-padding:25px;
-background:linear-gradient(135deg,#051a13,#0B3D2E,#143e2f);
-transition:.5s;
-z-index:2000;
+
+.about-hero-primary-button:hover {
+
+    background: #EAF3FF;
+
+    transform: translateY(-2px);
+
 }
 
-.menu-title{
-font-size:26px;
-font-weight:900;
-color:white;
-margin-bottom:25px;
-text-align:center;
+
+.about-hero-secondary-button {
+
+    border: 1px solid rgba(255,255,255,.35);
+
+    color: #FFFFFF;
+
 }
 
-.menu-item{
-display:block;
-padding:16px;
-margin-bottom:14px;
-border-radius:15px;
-background:rgba(255,255,255,.08);
-backdrop-filter:blur(10px);
-border:1px solid rgba(255,255,255,.2);
-color:white;
-text-decoration:none;
-font-weight:700;
-box-shadow:
-0 0 15px rgba(255,255,255,.4),
-0 0 25px rgba(255,255,255,.2);
-transition:.4s;
+
+.about-hero-secondary-button:hover {
+
+    background: rgba(255,255,255,.1);
+
 }
 
-.menu-item:hover{
-transform:translateX(10px);
-box-shadow:
-0 0 25px white,
-0 0 45px var(--gold);
+
+.about-hero-visual {
+
+    position: relative;
+
+    z-index: 2;
+
+    min-height: 300px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
 }
 
-/* ================= HERO ================= */
 
-.hero{
-min-height:85vh;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:40px;
-background:
-linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
-url('https://images.unsplash.com/photo-1500595046743-cd271d694d30');
-background-size:cover;
-background-position:center;
+.about-hero-image-wrapper {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 430px;
+
 }
 
-.hero-content h1{
-font-size:60px;
-color:white;
-margin-bottom:20px;
+
+.about-hero-image {
+
+    width: 100%;
+
+    height: 295px;
+
+    object-fit: cover;
+
+    border: 5px solid rgba(255,255,255,.14);
+
+    border-radius: 15px;
+
+    box-shadow: 0 20px 55px rgba(0,0,0,.25);
+
 }
 
-.hero-content p{
-max-width:900px;
-margin:auto;
-color:#eee;
-font-size:18px;
-line-height:1.8;
+
+.about-hero-floating-card {
+
+    position: absolute;
+
+    left: -20px;
+
+    bottom: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 13px 16px;
+
+    background: #FFFFFF;
+
+    border-radius: 9px;
+
+    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+
+    color: #172033;
+
 }
 
-.hero-btn{
-margin-top:25px;
-padding:15px 35px;
-border:none;
-background:var(--gold);
-border-radius:40px;
-font-weight:800;
-cursor:pointer;
+
+.about-hero-floating-icon {
+
+    width: 37px;
+
+    height: 37px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #EAF3FF;
+
+    color: #0057B8;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
 }
 
-/* ================= SECTIONS ================= */
 
-.section{
-padding:80px 8%;
+.about-hero-floating-card strong {
+
+    display: block;
+
+    margin-bottom: 2px;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
 }
 
-.section-title{
-text-align:center;
-font-size:42px;
-margin-bottom:50px;
-color:var(--green);
-font-weight:900;
+
+.about-hero-floating-card span {
+
+    display: block;
+
+    color: #6B7280;
+
+    font-size: 9px;
+
 }
 
-.about-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:40px;
-align-items:center;
+
+/* =========================================================
+   BRAND INTRODUCTION
+========================================================= */
+
+.about-introduction {
+
+    display: grid;
+
+    grid-template-columns: .85fr 1.15fr;
+
+    gap: 45px;
+
+    align-items: start;
+
+    padding: 65px 0 48px;
+
 }
 
-.about-grid img{
-width:100%;
-border-radius:20px;
-box-shadow:var(--shadow);
+
+.about-section-label {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 13px;
+
+    color: #0057B8;
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: 1.1px;
+
+    text-transform: uppercase;
+
 }
 
-.about-card{
-background:white;
-padding:35px;
-border-radius:20px;
-box-shadow:var(--shadow);
+
+.about-section-label::before {
+
+    content: "";
+
+    width: 22px;
+
+    height: 2px;
+
+    background: #E31B23;
+
 }
 
-/* ================= CARDS ================= */
 
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:25px;
+.about-introduction-heading h2 {
+
+    max-width: 390px;
+
+    margin: 0;
+
+    color: #071A33;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: clamp(24px, 3vw, 34px);
+
+    font-weight: 900;
+
+    line-height: 1.3;
+
 }
 
-.card{
-background:white;
-padding:30px;
-border-radius:20px;
-text-align:center;
-box-shadow:var(--shadow);
-transition:.4s;
+
+.about-introduction-heading h2 span {
+
+    color: #0057B8;
+
 }
 
-.card:hover{
-transform:translateY(-10px);
+
+.about-introduction-content p {
+
+    margin: 0 0 16px;
+
+    color: #657184;
+
+    font-size: 12px;
+
+    line-height: 2;
+
 }
 
-.card i{
-font-size:45px;
-color:var(--gold);
-margin-bottom:15px;
+
+.about-introduction-content p:last-child {
+
+    margin-bottom: 0;
+
 }
 
-/* ================= AI ================= */
 
-.ai-section{
-background:linear-gradient(135deg,#071d15,#0B3D2E);
-color:white;
+.about-introduction-highlight {
+
+    margin-top: 19px;
+
+    padding: 17px 19px;
+
+    background: #FFFFFF;
+
+    border-left: 4px solid #0057B8;
+
+    border-radius: 0 9px 9px 0;
+
+    box-shadow: 0 5px 20px rgba(7,26,51,.04);
+
 }
 
-.ai-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:25px;
+
+.about-introduction-highlight p {
+
+    margin: 0;
+
+    color: #172033;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    line-height: 1.8;
+
 }
 
-.ai-box{
-padding:25px;
-border-radius:20px;
-background:rgba(255,255,255,.08);
-border:1px solid rgba(255,255,255,.1);
+
+/* =========================================================
+   RESPONSIVE HERO
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .about-hero {
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+        padding: 35px;
+
+    }
+
+    .about-hero-content {
+
+        max-width: 650px;
+
+    }
+
+    .about-hero-visual {
+
+        min-height: 250px;
+
+    }
+
+    .about-hero-image-wrapper {
+
+        max-width: 520px;
+
+    }
+
+    .about-hero-image {
+
+        height: 270px;
+
+    }
+
+    .about-introduction {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+        padding-top: 48px;
+
+    }
+
 }
 
-/* ================= STATS ================= */
 
-.stats{
-background:var(--green);
-color:white;
-padding:80px 8%;
-}
+@media (max-width: 520px) {
 
-.stats-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:25px;
-text-align:center;
-}
+    .about-hero {
 
-.stats h2{
-font-size:50px;
-color:var(--gold);
-}
+        min-height: auto;
 
-/* ================= FOOTER ================= */
+        padding: 27px 20px;
 
-footer{
-background:#051a13;
-color:white;
-padding:80px 8% 30px;
-}
+        border-radius: 11px;
 
-.footer-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:35px;
-}
+    }
 
-.footer-grid h3{
-color:var(--gold);
-margin-bottom:15px;
-}
+    .about-hero-content h1 {
 
-.footer-grid a{
-display:block;
-color:#ddd;
-text-decoration:none;
-margin:8px 0;
-}
+        font-size: 31px;
 
-.footer-grid a:hover{
-color:var(--gold);
-}
+        letter-spacing: -1px;
 
-.footer-bottom{
-margin-top:40px;
-padding-top:25px;
-border-top:1px solid rgba(255,255,255,.15);
-text-align:center;
-}
+    }
 
-/* ================= FLOATING BUTTONS ================= */
+    .about-hero-content > p {
 
-.float{
-position:fixed;
-right:20px;
-width:60px;
-height:60px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:25px;
-cursor:pointer;
-z-index:999;
-}
+        font-size: 11px;
 
-.whatsapp{
-bottom:20px;
-background:#25D366;
-color:white;
-}
+    }
 
-.instagram{
-bottom:95px;
-background:#E1306C;
-color:white;
-}
+    .about-hero-primary-button,
+    .about-hero-secondary-button {
 
-.ai{
-bottom:170px;
-background:var(--gold);
-color:black;
-}
+        min-height: 41px;
 
-/* ================= CHATBOT ================= */
+        padding: 0 13px;
 
-#chatbot{
-position:fixed;
-right:20px;
-bottom:240px;
-width:350px;
-height:500px;
-background:white;
-border-radius:20px;
-box-shadow:0 20px 50px rgba(0,0,0,.25);
-display:none;
-flex-direction:column;
-overflow:hidden;
-z-index:9999;
-}
+        font-size: 10px;
 
-.chat-header{
-background:var(--green);
-color:white;
-padding:15px;
-}
+    }
 
-.chat-body{
-flex:1;
-padding:15px;
-overflow-y:auto;
-}
+    .about-hero-visual {
 
-.chat-input{
-padding:10px;
-border-top:1px solid #ddd;
-}
+        min-height: 210px;
 
-.chat-input input{
-width:100%;
-padding:12px;
-border-radius:10px;
-border:1px solid #ccc;
-}
+    }
 
-.chat-input button{
-width:100%;
-margin-top:10px;
-padding:12px;
-background:var(--green);
-color:white;
-border:none;
-border-radius:10px;
-}
+    .about-hero-image {
 
-/* ================= MOBILE ================= */
+        height: 210px;
 
-@media(max-width:768px){
+    }
 
-.hero-content h1{
-font-size:35px;
-}
+    .about-hero-floating-card {
 
-.about-grid{
-grid-template-columns:1fr;
-}
+        left: -7px;
 
-.section{
-padding:60px 20px;
-}
+        bottom: 10px;
 
-.section-title{
-font-size:30px;
-}
+        padding: 10px;
 
-#menu{
-width:85%;
-}
+    }
 
-#chatbot{
-width:95%;
-right:2.5%;
-height:450px;
-}
+    .about-introduction {
 
-.logo h2{
-font-size:16px;
-}
+        padding: 40px 0 30px;
+
+    }
+
+    .about-introduction-heading h2 {
+
+        font-size: 25px;
+
+    }
 
 }
 
 </style>
-</head>
-<body>
 
-<div class="topbar">
-<div id="clock"></div>
-<div>KABINI GLOBAL • AI AGRICULTURE PLATFORM</div>
-</div>
 
-<nav>
 
-<div class="hamburger" onclick="openMenu()">
-<i class="fas fa-bars"></i>
-</div>
+<!-- =========================================================
+     ABOUT HERO SECTION
+========================================================= -->
 
-<div class="logo">
-<img src="https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/IMG-20260323-WA0001.jpg" alt="">
-<h2>KABINI LTD</h2>
-</div>
+<section class="about-hero"
+         aria-labelledby="aboutHeroTitle">
 
-<div class="nav-icons">
-<i class="fas fa-cart-shopping"></i>
-</div>
 
-</nav>
+    <div class="about-hero-content">
 
-<div id="overlay" onclick="closeMenu()"></div>
 
-<div id="menu">
+        <div class="about-hero-eyebrow">
 
-<div class="menu-title">
-KABINI LTD
-</div>
+            <i class="fas fa-star"></i>
 
-<a href="index.htmll" class="menu-item">🏠 Home</a>
+            Discover KABINI
 
-<a href="product.html" class="menu-item">🛒 Products</a>
+        </div>
 
-<a href="contact.html" class="menu-item">📞 Contact Us</a>
 
-<a href="cart.html" class="menu-item">🛍 Cart</a>
 
-<a href="ai.html" class="menu-item">🤖 AI CHATBOT</a>
+        <h1 id="aboutHeroTitle">
 
-<a href="register.html" class="menu-item">👤 Register</a>
+            More Than Shopping.
 
-<a href="invoice.html" class="menu-item">🧾 Invoice</a>
+            <span>A Marketplace Built Around You.</span>
 
-<a href="order.html" class="menu-item">📦 Orders</a>
+        </h1>
 
-<a href="checkout.html" class="menu-item">📦 checkout</a>
 
-<a href="receipt.html" class="menu-item">📦 receipt</a>
 
-</div>
+        <p>
 
-<section class="hero">
+            Welcome to KABINI Global Marketplace,
+            a digital shopping destination designed
+            to bring product discovery, shopping
+            convenience and a connected marketplace
+            experience together.
 
-<div class="hero-content">
+        </p>
 
-<h1>ABOUT KABINI GLOBAL</h1>
 
-<p>
-Kabini Global is a next-generation agricultural technology and commerce platform combining artificial intelligence, automation, digital trade, smart logistics, and global agricultural commerce.
-</p>
 
-<button class="hero-btn">
-Explore More
-</button>
+        <div class="about-hero-actions">
 
-</div>
 
-</section>
+            <a href="product.html"
+               class="about-hero-primary-button">
 
-<section class="section">
+                Explore Products
 
-<h2 class="section-title">
-Our Story
-</h2>
+                <i class="fas fa-arrow-right"></i>
 
-<div class="about-grid">
+            </a>
 
-<img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854">
 
-<div class="about-card">
 
-<h3>Transforming Agriculture Through Innovation</h3>
+            <a href="contact.html"
+               class="about-hero-secondary-button">
 
-<br>
+                Get in Touch
 
-<p>
-Kabini Global was established to connect farmers, suppliers, exporters, and consumers through one intelligent digital ecosystem.
-</p>
+                <i class="fas fa-headset"></i>
 
-<br>
+            </a>
 
-<p>
-Our platform combines AI, automation, logistics, commerce, and smart agricultural technologies to create a modern future for African agriculture.
-</p>
 
-</div>
+        </div>
 
-</div>
 
-</section>
+    </div>
 
-<section class="section">
 
-<h2 class="section-title">
-Mission • Vision • Values
-</h2>
 
-<div class="cards">
+    <div class="about-hero-visual">
 
-<div class="card">
-<i class="fas fa-bullseye"></i>
-<h3>Mission</h3>
-<p>Empowering agriculture through technology and innovation.</p>
-</div>
 
-<div class="card">
-<i class="fas fa-eye"></i>
-<h3>Vision</h3>
-<p>To become Africa's leading AI-powered agricultural marketplace.</p>
-</div>
+        <div class="about-hero-image-wrapper">
 
-<div class="card">
-<i class="fas fa-star"></i>
-<h3>Values</h3>
-<p>Innovation, Integrity, Sustainability, Excellence.</p>
-</div>
 
-</div>
+            <img
+                class="about-hero-image"
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1100&q=85"
+                alt="Modern retail shopping environment"
+                loading="lazy">
+
+
+
+            <div class="about-hero-floating-card">
+
+
+                <div class="about-hero-floating-icon">
+
+                    <i class="fas fa-shopping-bag"></i>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+
+                        One Marketplace
+
+                    </strong>
+
+
+                    <span>
+
+                        Multiple shopping categories
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
 
 </section>
 
-<section class="section ai-section">
 
-<h2 class="section-title" style="color:white;">
-AI AUTOMATION & INTEGRATION
-</h2>
 
-<div class="ai-grid">
+<!-- =========================================================
+     BRAND INTRODUCTION
+========================================================= -->
 
-<div class="ai-box">
-🤖 AI Customer Support
-</div>
+<section class="about-introduction"
+         aria-labelledby="aboutIntroductionTitle">
 
-<div class="ai-box">
-📦 AI Inventory Management
-</div>
 
-<div class="ai-box">
-🚚 Smart Logistics Tracking
-</div>
+    <div class="about-introduction-heading">
 
-<div class="ai-box">
-📈 AI Analytics
-</div>
 
-<div class="ai-box">
-📱 WhatsApp Commerce
-</div>
+        <span class="about-section-label">
 
-<div class="ai-box">
-📸 Instagram Commerce
-</div>
+            Who We Are
 
-</div>
+        </span>
+
+
+
+        <h2 id="aboutIntroductionTitle">
+
+            Introducing
+
+            <span>KABINI Global Marketplace.</span>
+
+        </h2>
+
+
+    </div>
+
+
+
+    <div class="about-introduction-content">
+
+
+        <p>
+
+            KABINI is a marketplace initiative developed
+            under KABINI LTD, with a focus on creating
+            a convenient digital environment where
+            customers can discover products across
+            different shopping categories.
+
+        </p>
+
+
+
+        <p>
+
+            Our platform is being developed to bring
+            product browsing, product information,
+            shopping tools and customer account
+            experiences together in one organised
+            online destination.
+
+        </p>
+
+
+
+        <p>
+
+            From electronics and computing to home
+            appliances, phones, power solutions,
+            gaming and everyday lifestyle categories,
+            KABINI is designed to make discovering
+            products easier and more organised.
+
+        </p>
+
+
+
+        <div class="about-introduction-highlight">
+
+
+            <p>
+
+                Our direction is simple: build a marketplace
+                that makes product discovery more accessible,
+                shopping more convenient and the customer
+                experience easier to navigate.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
 
 </section>
 
-<section class="stats">
 
-<div class="stats-grid">
 
-<div>
-<h2>10K+</h2>
-<p>Customers</p>
-</div>
+<!-- =========================================================
+     PART 3 CONTINUES HERE
+========================================================= -->
+<!-- =========================================================
+     KABINI ABOUT PAGE — PART 3
+     MISSION, VISION & CORE VALUES
+========================================================= -->
 
-<div>
-<h2>500+</h2>
-<p>Farmers</p>
-</div>
+<style>
 
-<div>
-<h2>50+</h2>
-<p>Export Partners</p>
-</div>
+/* =========================================================
+   MISSION AND VISION SECTION
+========================================================= */
 
-<div>
-<h2>24/7</h2>
-<p>Support</p>
-</div>
+.about-purpose-section {
 
-</div>
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    padding: 25px 0 55px;
+
+}
+
+
+.about-purpose-card {
+
+    position: relative;
+
+    min-height: 230px;
+
+    padding: 29px;
+
+    overflow: hidden;
+
+    background: #FFFFFF;
+
+    border: 1px solid #E7EDF4;
+
+    border-radius: 13px;
+
+    box-shadow: 0 5px 22px rgba(7,26,51,.035);
+
+}
+
+
+.about-purpose-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: -45px;
+
+    bottom: -75px;
+
+    width: 180px;
+
+    height: 180px;
+
+    border: 1px solid rgba(0,87,184,.09);
+
+    border-radius: 50%;
+
+}
+
+
+.about-purpose-card.vision {
+
+    background: #071A33;
+
+    border-color: #071A33;
+
+}
+
+
+.about-purpose-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    background: #EAF3FF;
+
+    color: #0057B8;
+
+    border-radius: 11px;
+
+    font-size: 19px;
+
+}
+
+
+.about-purpose-card.vision .about-purpose-icon {
+
+    background: rgba(255,255,255,.12);
+
+    color: #83C3FF;
+
+}
+
+
+.about-purpose-card h3 {
+
+    position: relative;
+
+    z-index: 1;
+
+    margin: 0 0 11px;
+
+    color: #071A33;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 19px;
+
+    font-weight: 900;
+
+}
+
+
+.about-purpose-card.vision h3 {
+
+    color: #FFFFFF;
+
+}
+
+
+.about-purpose-card p {
+
+    position: relative;
+
+    z-index: 1;
+
+    max-width: 460px;
+
+    margin: 0;
+
+    color: #6B7280;
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+}
+
+
+.about-purpose-card.vision p {
+
+    color: rgba(255,255,255,.72);
+
+}
+
+
+.about-purpose-number {
+
+    position: absolute;
+
+    top: 22px;
+
+    right: 25px;
+
+    color: rgba(0,87,184,.09);
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 55px;
+
+    font-weight: 900;
+
+}
+
+
+.about-purpose-card.vision .about-purpose-number {
+
+    color: rgba(255,255,255,.08);
+
+}
+
+
+/* =========================================================
+   CORE VALUES INTRODUCTION
+========================================================= */
+
+.about-values-section {
+
+    padding: 48px 0 65px;
+
+    background: #FFFFFF;
+
+}
+
+
+.about-values-heading {
+
+    max-width: 650px;
+
+    margin: 0 auto 32px;
+
+    text-align: center;
+
+}
+
+
+.about-values-heading .about-section-label {
+
+    justify-content: center;
+
+}
+
+
+.about-values-heading h2 {
+
+    margin: 0 0 11px;
+
+    color: #071A33;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: clamp(23px, 3vw, 32px);
+
+    font-weight: 900;
+
+    line-height: 1.3;
+
+}
+
+
+.about-values-heading p {
+
+    margin: 0;
+
+    color: #778294;
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+}
+
+
+/* =========================================================
+   CORE VALUES GRID
+========================================================= */
+
+.about-values-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 15px;
+
+}
+
+
+.about-value-card {
+
+    min-height: 205px;
+
+    padding: 22px 18px;
+
+    background: #F8FAFC;
+
+    border: 1px solid #EDF1F5;
+
+    border-radius: 11px;
+
+    transition: transform .25s ease,
+                box-shadow .25s ease,
+                border-color .25s ease;
+
+}
+
+
+.about-value-card:hover {
+
+    transform: translateY(-5px);
+
+    border-color: #B8D7F7;
+
+    box-shadow: 0 12px 28px rgba(7,26,51,.07);
+
+}
+
+
+.about-value-icon {
+
+    width: 43px;
+
+    height: 43px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 17px;
+
+    background: #EAF3FF;
+
+    color: #0057B8;
+
+    border-radius: 10px;
+
+    font-size: 17px;
+
+}
+
+
+.about-value-card h3 {
+
+    margin: 0 0 8px;
+
+    color: #172033;
+
+    font-size: 13px;
+
+    font-weight: 900;
+
+}
+
+
+.about-value-card p {
+
+    margin: 0;
+
+    color: #738093;
+
+    font-size: 10px;
+
+    line-height: 1.85;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE VALUES
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .about-values-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .about-purpose-section {
+
+        grid-template-columns: 1fr;
+
+        gap: 13px;
+
+        padding-bottom: 35px;
+
+    }
+
+    .about-purpose-card {
+
+        min-height: 205px;
+
+        padding: 23px;
+
+    }
+
+    .about-values-section {
+
+        padding: 38px 0 45px;
+
+    }
+
+    .about-values-grid {
+
+        gap: 11px;
+
+    }
+
+    .about-value-card {
+
+        min-height: 190px;
+
+        padding: 16px 13px;
+
+    }
+
+    .about-value-card h3 {
+
+        font-size: 12px;
+
+    }
+
+    .about-value-card p {
+
+        font-size: 10px;
+
+    }
+
+}
+
+</style>
+
+
+
+<!-- =========================================================
+     MISSION AND VISION
+========================================================= -->
+
+<section class="about-purpose-section"
+         aria-label="KABINI mission and vision">
+
+
+    <!-- MISSION -->
+
+    <article class="about-purpose-card">
+
+
+        <span class="about-purpose-number">
+
+            01
+
+        </span>
+
+
+
+        <div class="about-purpose-icon">
+
+            <i class="fas fa-bullseye"></i>
+
+        </div>
+
+
+
+        <h3>
+
+            Our Mission
+
+        </h3>
+
+
+
+        <p>
+
+            To develop an accessible and organised
+            digital marketplace that helps customers
+            discover products, explore shopping
+            categories and interact with convenient
+            online shopping tools.
+
+        </p>
+
+
+    </article>
+
+
+
+    <!-- VISION -->
+
+    <article class="about-purpose-card vision">
+
+
+        <span class="about-purpose-number">
+
+            02
+
+        </span>
+
+
+
+        <div class="about-purpose-icon">
+
+            <i class="fas fa-eye"></i>
+
+        </div>
+
+
+
+        <h3>
+
+            Our Vision
+
+        </h3>
+
+
+
+        <p>
+
+            To build a recognised marketplace ecosystem
+            that connects product discovery, digital
+            commerce and customer convenience while
+            growing with the changing needs of shoppers.
+
+        </p>
+
+
+    </article>
+
 
 </section>
 
-<footer>
 
-<div class="footer-grid">
 
-<div>
-<h3>Company</h3>
-<a href="about.html">About Us</a>
-<a href="products.html">Products</a>
-<a href="contact.html">Contact</a>
-<a href="register.html">Register</a>
-</div>
+<!-- =========================================================
+     CORE VALUES
+========================================================= -->
 
-<div>
-<h3>AI Automation</h3>
-<p>AI Assistant</p>
-<p>AI Analytics</p>
-<p>AI Logistics</p>
-<p>AI Commerce</p>
-</div>
+<section class="about-values-section"
+         aria-labelledby="aboutValuesTitle">
 
-<div>
-<h3>Support</h3>
-<p>24/7 Customer Care</p>
-<p>Order Tracking</p>
-<p>Delivery Support</p>
-<p>Export Assistance</p>
-</div>
 
-<div>
-<h3>Contact</h3>
-<p>Abuja, Nigeria</p>
-<p>+234 810 780 8968</p>
-<p>support@kabiniglobal.com</p>
-</div>
+    <div class="about-container">
 
-</div>
 
-<div class="footer-bottom">
-© 2026 Kabini Global. All Rights Reserved.
-</div>
+        <div class="about-values-heading">
+
+
+            <span class="about-section-label">
+
+                What Guides Us
+
+            </span>
+
+
+
+            <h2 id="aboutValuesTitle">
+
+                The Values Behind KABINI
+
+            </h2>
+
+
+
+            <p>
+
+                The principles that guide how we approach
+                marketplace development, customer
+                experience and long-term growth.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="about-values-grid">
+
+
+            <!-- CUSTOMER FOCUS -->
+
+            <article class="about-value-card">
+
+
+                <div class="about-value-icon">
+
+                    <i class="fas fa-users"></i>
+
+                </div>
+
+
+                <h3>
+
+                    Customer Focus
+
+                </h3>
+
+
+                <p>
+
+                    We place customer convenience
+                    and usability at the centre
+                    of marketplace development.
+
+                </p>
+
+
+            </article>
+
+
+
+            <!-- INNOVATION -->
+
+            <article class="about-value-card">
+
+
+                <div class="about-value-icon">
+
+                    <i class="fas fa-lightbulb"></i>
+
+                </div>
+
+
+                <h3>
+
+                    Innovation
+
+                </h3>
+
+
+                <p>
+
+                    We explore practical digital
+                    ideas that can improve product
+                    discovery and online shopping.
+
+                </p>
+
+
+            </article>
+
+
+
+            <!-- TRANSPARENCY -->
+
+            <article class="about-value-card">
+
+
+                <div class="about-value-icon">
+
+                    <i class="fas fa-handshake"></i>
+
+                </div>
+
+
+                <h3>
+
+                    Transparency
+
+                </h3>
+
+
+                <p>
+
+                    We value clear product information,
+                    honest communication and
+                    understandable customer policies.
+
+                </p>
+
+
+            </article>
+
+
+
+            <!-- CONTINUOUS IMPROVEMENT -->
+
+            <article class="about-value-card">
+
+
+                <div class="about-value-icon">
+
+                    <i class="fas fa-chart-line"></i>
+
+                </div>
+
+
+                <h3>
+
+                    Continuous Improvement
+
+                </h3>
+
+
+                <p>
+
+                    We aim to improve our marketplace
+                    experience as technology and
+                    customer expectations evolve.
+
+                </p>
+
+
+            </article>
+
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================================================
+     PART 4 CONTINUES HERE
+========================================================= -->
+<!-- =========================================================
+     ABOUT PAGE — PART 4
+     KABINI MARKETPLACE ECOSYSTEM
+========================================================= -->
+
+<style>
+    /* =====================================================
+       MARKETPLACE ECOSYSTEM
+    ===================================================== */
+
+    .about-ecosystem-section {
+        position: relative;
+        padding: 90px 0;
+        background: #F4F6F8;
+        overflow: hidden;
+    }
+
+    .about-ecosystem-section::before {
+        content: "";
+        position: absolute;
+        top: -150px;
+        right: -150px;
+        width: 380px;
+        height: 380px;
+        border-radius: 50%;
+        background: rgba(0, 87, 184, 0.045);
+        pointer-events: none;
+    }
+
+    .about-ecosystem-section .about-container-inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    .about-section-heading {
+        max-width: 760px;
+        margin: 0 auto 42px;
+        text-align: center;
+    }
+
+    .about-section-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 15px;
+        color: #0057B8;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+    }
+
+    .about-section-eyebrow::before,
+    .about-section-eyebrow::after {
+        content: "";
+        width: 23px;
+        height: 2px;
+        background: #E31B23;
+    }
+
+    .about-section-heading h2 {
+        margin: 0 0 15px;
+        color: #071A33;
+        font-family: "Montserrat", sans-serif;
+        font-size: clamp(27px, 4vw, 39px);
+        font-weight: 850;
+        line-height: 1.2;
+        letter-spacing: -1.2px;
+    }
+
+    .about-section-heading p {
+        max-width: 650px;
+        margin: 0 auto;
+        color: #6B7280;
+        font-size: 15px;
+        line-height: 1.85;
+    }
+
+    .about-category-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 19px;
+    }
+
+    .about-category-card {
+        position: relative;
+        min-height: 235px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        overflow: hidden;
+        border-radius: 15px;
+        background: #071A33;
+        text-decoration: none;
+        isolation: isolate;
+        box-shadow: 0 8px 25px rgba(7, 26, 51, 0.09);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .about-category-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 17px 35px rgba(7, 26, 51, 0.17);
+    }
+
+    .about-category-card img {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.55s ease;
+    }
+
+    .about-category-card:hover img {
+        transform: scale(1.08);
+    }
+
+    .about-category-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+            180deg,
+            rgba(7, 26, 51, 0.02) 0%,
+            rgba(7, 26, 51, 0.32) 42%,
+            rgba(7, 26, 51, 0.94) 100%
+        );
+    }
+
+    .about-category-content {
+        padding: 22px;
+        color: #FFFFFF;
+    }
+
+    .about-category-icon {
+        width: 39px;
+        height: 39px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 13px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.16);
+        color: #FFFFFF;
+        font-size: 17px;
+        backdrop-filter: blur(8px);
+    }
+
+    .about-category-content h3 {
+        margin: 0 0 7px;
+        color: #FFFFFF;
+        font-family: "Montserrat", sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .about-category-content p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.83);
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+    .about-category-arrow {
+        position: absolute;
+        top: 19px;
+        right: 19px;
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        color: #FFFFFF;
+        font-size: 14px;
+        transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .about-category-card:hover .about-category-arrow {
+        background: #E31B23;
+        transform: translateX(3px);
+    }
+
+    .about-ecosystem-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 35px;
+        text-align: center;
+    }
+
+    .about-ecosystem-bottom p {
+        margin: 0;
+        color: #6B7280;
+        font-size: 14px;
+    }
+
+    .about-ecosystem-bottom a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #0057B8;
+        font-size: 14px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .about-ecosystem-bottom a:hover {
+        color: #E31B23;
+    }
+
+    /* =====================================================
+       HOW KABINI WORKS
+    ===================================================== */
+
+    .about-how-section {
+        padding: 90px 0;
+        background: #FFFFFF;
+    }
+
+    .about-how-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
+        margin-top: 48px;
+    }
+
+    .about-how-card {
+        position: relative;
+        padding: 29px 23px;
+        border: 1px solid #E7ECF2;
+        border-radius: 15px;
+        background: #FFFFFF;
+        transition: transform 0.3s ease, border-color 0.3s ease,
+                    box-shadow 0.3s ease;
+    }
+
+    .about-how-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(0, 87, 184, 0.35);
+        box-shadow: 0 15px 35px rgba(7, 26, 51, 0.07);
+    }
+
+    .about-how-number {
+        position: absolute;
+        top: 18px;
+        right: 20px;
+        color: #E8EEF5;
+        font-family: "Montserrat", sans-serif;
+        font-size: 36px;
+        font-weight: 900;
+        line-height: 1;
+    }
+
+    .about-how-icon {
+        width: 53px;
+        height: 53px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 22px;
+        border-radius: 14px;
+        background: #EAF3FF;
+        color: #0057B8;
+        font-size: 21px;
+    }
+
+    .about-how-card:nth-child(even) .about-how-icon {
+        background: #FFF0F0;
+        color: #E31B23;
+    }
+
+    .about-how-card h3 {
+        margin: 0 0 11px;
+        color: #071A33;
+        font-family: "Montserrat", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .about-how-card p {
+        margin: 0;
+        color: #6B7280;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .about-how-note {
+        max-width: 780px;
+        margin: 35px auto 0;
+        padding: 17px 20px;
+        border-left: 4px solid #0057B8;
+        border-radius: 8px;
+        background: #F4F8FD;
+        color: #526174;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .about-how-note strong {
+        color: #071A33;
+    }
+
+    /* =====================================================
+       RESPONSIVE ECOSYSTEM
+    ===================================================== */
+
+    @media (max-width: 1100px) {
+        .about-category-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .about-how-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 700px) {
+        .about-ecosystem-section,
+        .about-how-section {
+            padding: 65px 0;
+        }
+
+        .about-category-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .about-category-card {
+            min-height: 205px;
+            border-radius: 12px;
+        }
+
+        .about-category-content {
+            padding: 15px;
+        }
+
+        .about-category-content h3 {
+            font-size: 14px;
+        }
+
+        .about-category-content p {
+            font-size: 11px;
+        }
+
+        .about-category-icon {
+            width: 34px;
+            height: 34px;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .about-category-arrow {
+            top: 12px;
+            right: 12px;
+            width: 29px;
+            height: 29px;
+        }
+
+        .about-how-grid {
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .about-how-card {
+            padding: 22px 16px;
+        }
+
+        .about-how-card h3 {
+            font-size: 14px;
+        }
+
+        .about-how-card p {
+            font-size: 12px;
+        }
+
+        .about-how-number {
+            top: 14px;
+            right: 14px;
+            font-size: 28px;
+        }
+
+        .about-ecosystem-bottom {
+            flex-direction: column;
+            gap: 8px;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .about-category-grid,
+        .about-how-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .about-category-card {
+            min-height: 220px;
+        }
+    }
+</style>
+
+<!-- =====================================================
+     MARKETPLACE ECOSYSTEM SECTION
+===================================================== -->
+
+<section class="about-ecosystem-section" id="aboutMarketplaceEcosystem">
+
+    <div class="about-container-inner">
+
+        <div class="about-section-heading">
+
+            <span class="about-section-eyebrow">
+                Explore Our Marketplace
+            </span>
+
+            <h2>
+                One Marketplace.
+                <span style="color:#0057B8;">Multiple Possibilities.</span>
+            </h2>
+
+            <p>
+                KABINI brings different shopping interests together in one
+                organised marketplace experience. Explore product categories
+                designed to help customers discover technology, everyday
+                essentials, power solutions and more.
+            </p>
+
+        </div>
+
+
+        <div class="about-category-grid">
+
+            <!-- ELECTRONICS -->
+
+            <a href="categories.html?category=electronics"
+               class="about-category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=85"
+                    alt="Consumer electronics and technology products"
+                    loading="lazy">
+
+                <span class="about-category-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </span>
+
+                <div class="about-category-content">
+
+                    <div class="about-category-icon">
+                        <i class="fas fa-tv"></i>
+                    </div>
+
+                    <h3>Electronics</h3>
+
+                    <p>
+                        Discover televisions, audio equipment,
+                        accessories and everyday electronics.
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- COMPUTING -->
+
+            <a href="categories.html?category=computing"
+               class="about-category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85"
+                    alt="Laptop computer and computing equipment"
+                    loading="lazy">
+
+                <span class="about-category-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </span>
+
+                <div class="about-category-content">
+
+                    <div class="about-category-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+
+                    <h3>Computing</h3>
+
+                    <p>
+                        Explore laptops, desktop computers,
+                        storage devices and accessories.
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- PHONES AND TABLETS -->
+
+            <a href="categories.html?category=phones"
+               class="about-category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85"
+                    alt="Smartphone and mobile technology"
+                    loading="lazy">
+
+                <span class="about-category-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </span>
+
+                <div class="about-category-content">
+
+                    <div class="about-category-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+
+                    <h3>Phones & Tablets</h3>
+
+                    <p>
+                        Browse smartphones, tablets,
+                        mobile accessories and related devices.
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- HOME APPLIANCES -->
+
+            <a href="categories.html?category=home-appliances"
+               class="about-category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85"
+                    alt="Modern home appliances and kitchen equipment"
+                    loading="lazy">
+
+                <span class="about-category-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </span>
+
+                <div class="about-category-content">
+
+                    <div class="about-category-icon">
+                        <i class="fas fa-blender"></i>
+                    </div>
+
+                    <h3>Home Appliances</h3>
+
+                    <p>
+                        Explore practical appliances and
+                        equipment for modern living.
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- POWER AND SOLAR -->
+
+            <a href="categories.html?category=power"
+               class="about-category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85"
+                    alt="Solar panels and renewable energy technology"
+                    loading="lazy">
+
+                <span class="about-category-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </span>
+
+                <div class="about-category-content">
+
+                    <div class="about-category-icon">
+                        <i class="fas fa-solar-panel"></i>
+                    </div>
+
+                    <h3>Power & Solar</h3>
+
+                    <p>
+                        Explore solar equipment, inverters,
+                        batteries and power accessories.
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- GAMING -->
+
+            <a href="categories.html?category=gaming"
+               class="about-category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=900&q=85"
+                    alt="Gaming equipment and entertainment setup"
+                    loading="lazy">
+
+                <span class="about-category-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </span>
+
+                <div class="about-category-content">
+
+                    <div class="about-category-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+
+                    <h3>Gaming</h3>
+
+                    <p>
+                        Find gaming equipment, consoles,
+                        accessories and entertainment products.
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- NETWORKING -->
+
+            <a href="categories.html?category=networking"
+               class="about-category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85"
+                    alt="Networking equipment and digital infrastructure"
+                    loading="lazy">
+
+                <span class="about-category-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </span>
+
+                <div class="about-category-content">
+
+                    <div class="about-category-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+
+                    <h3>Networking</h3>
+
+                    <p>
+                        Explore routers, connectivity devices,
+                        networking tools and accessories.
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- FITNESS AND LIFESTYLE -->
+
+            <a href="categories.html?category=fitness"
+               class="about-category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+                    alt="Fitness equipment and active lifestyle"
+                    loading="lazy">
+
+                <span class="about-category-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </span>
+
+                <div class="about-category-content">
+
+                    <div class="about-category-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+
+                    <h3>Fitness & Lifestyle</h3>
+
+                    <p>
+                        Discover fitness equipment and
+                        products for everyday activities.
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <div class="about-ecosystem-bottom">
+
+            <p>
+                Looking for something beyond these featured categories?
+            </p>
+
+            <a href="categories.html">
+                Explore All Categories
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     HOW KABINI WORKS SECTION
+===================================================== -->
+
+<section class="about-how-section" id="aboutHowItWorks">
+
+    <div class="about-container-inner">
+
+        <div class="about-section-heading">
+
+            <span class="about-section-eyebrow">
+                A Connected Shopping Experience
+            </span>
+
+            <h2>
+                Shopping Should Feel
+                <span style="color:#0057B8;">Simple and Organised.</span>
+            </h2>
+
+            <p>
+                The KABINI marketplace experience is designed around
+                a straightforward journey: discover products, understand
+                your options, organise your selections and find the
+                support information you need.
+            </p>
+
+        </div>
+
+
+        <div class="about-how-grid">
+
+            <!-- STEP 01 -->
+
+            <article class="about-how-card">
+
+                <span class="about-how-number">01</span>
+
+                <div class="about-how-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <h3>Discover Products</h3>
+
+                <p>
+                    Browse categories, explore product collections
+                    and use search to find items that match your
+                    shopping interests.
+                </p>
+
+            </article>
+
+
+            <!-- STEP 02 -->
+
+            <article class="about-how-card">
+
+                <span class="about-how-number">02</span>
+
+                <div class="about-how-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+
+                <h3>Explore Product Details</h3>
+
+                <p>
+                    Review product descriptions, specifications,
+                    images and available information before
+                    making a purchasing decision.
+                </p>
+
+            </article>
+
+
+            <!-- STEP 03 -->
+
+            <article class="about-how-card">
+
+                <span class="about-how-number">03</span>
+
+                <div class="about-how-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+
+                <h3>Organise Your Shopping</h3>
+
+                <p>
+                    Use shopping tools such as the cart and wishlist
+                    to organise products you are considering.
+                </p>
+
+            </article>
+
+
+            <!-- STEP 04 -->
+
+            <article class="about-how-card">
+
+                <span class="about-how-number">04</span>
+
+                <div class="about-how-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+
+                <h3>Find Support</h3>
+
+                <p>
+                    Visit the contact and help pages for relevant
+                    information about the marketplace and
+                    available customer support channels.
+                </p>
+
+            </article>
+
+        </div>
+
+
+        <div class="about-how-note">
+
+            <strong>Important platform information:</strong>
+            Some shopping, account, payment, delivery, AI and support
+            features may require additional backend services or third-party
+            integrations before they can operate fully. The final
+            availability of each service will depend on its implementation
+            and operational readiness.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     END OF PART 4
+     PART 5 CONTINUES HERE
+========================================================= -->
+<!-- =========================================================
+     ABOUT PAGE — PART 5
+     MARKETPLACE FEATURES AND DIGITAL EXPERIENCE
+========================================================= -->
+
+<style>
+    /* =====================================================
+       PLATFORM FEATURES SECTION
+    ===================================================== */
+
+    .about-features-section {
+        padding: 90px 0;
+        background: #F4F6F8;
+    }
+
+    .about-features-layout {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: center;
+        gap: 65px;
+    }
+
+    .about-features-intro {
+        max-width: 490px;
+    }
+
+    .about-features-intro .about-section-eyebrow {
+        justify-content: flex-start;
+    }
+
+    .about-features-intro h2 {
+        margin: 0 0 20px;
+        color: #071A33;
+        font-family: "Montserrat", sans-serif;
+        font-size: clamp(29px, 4vw, 43px);
+        font-weight: 850;
+        line-height: 1.2;
+        letter-spacing: -1.3px;
+    }
+
+    .about-features-intro h2 span {
+        color: #0057B8;
+    }
+
+    .about-features-intro > p {
+        margin: 0 0 25px;
+        color: #6B7280;
+        font-size: 14px;
+        line-height: 1.95;
+    }
+
+    .about-features-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 19px;
+        border-radius: 7px;
+        background: #0057B8;
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .about-features-link:hover {
+        background: #071A33;
+        transform: translateY(-2px);
+    }
+
+    .about-features-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .about-feature-card {
+        padding: 25px 22px;
+        border: 1px solid #E7ECF2;
+        border-radius: 13px;
+        background: #FFFFFF;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .about-feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 13px 30px rgba(7, 26, 51, 0.08);
+    }
+
+    .about-feature-icon {
+        width: 46px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 19px;
+        border-radius: 12px;
+        background: #EAF3FF;
+        color: #0057B8;
+        font-size: 19px;
+    }
+
+    .about-feature-card:nth-child(2) .about-feature-icon,
+    .about-feature-card:nth-child(4) .about-feature-icon {
+        background: #FFF0F0;
+        color: #E31B23;
+    }
+
+    .about-feature-card h3 {
+        margin: 0 0 9px;
+        color: #071A33;
+        font-family: "Montserrat", sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .about-feature-card p {
+        margin: 0;
+        color: #6B7280;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    /* =====================================================
+       KABINI AI SECTION
+    ===================================================== */
+
+    .about-ai-section {
+        padding: 85px 0;
+        background: #071A33;
+        color: #FFFFFF;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .about-ai-section::before {
+        content: "";
+        position: absolute;
+        top: -180px;
+        right: -130px;
+        width: 480px;
+        height: 480px;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .about-ai-section::after {
+        content: "";
+        position: absolute;
+        bottom: -240px;
+        left: -130px;
+        width: 470px;
+        height: 470px;
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .about-ai-layout {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr 0.85fr;
+        align-items: center;
+        gap: 65px;
+    }
+
+    .about-ai-content {
+        max-width: 610px;
+    }
+
+    .about-ai-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 20px;
+        padding: 8px 13px;
+        border: 1px solid rgba(255,255,255,0.17);
+        border-radius: 30px;
+        background: rgba(255,255,255,0.07);
+        color: #D9E9FF;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+    }
+
+    .about-ai-label i {
+        color: #70B5FF;
+    }
+
+    .about-ai-content h2 {
+        margin: 0 0 19px;
+        color: #FFFFFF;
+        font-family: "Montserrat", sans-serif;
+        font-size: clamp(29px, 4vw, 44px);
+        font-weight: 850;
+        line-height: 1.2;
+        letter-spacing: -1.2px;
+    }
+
+    .about-ai-content h2 span {
+        color: #70B5FF;
+    }
+
+    .about-ai-content > p {
+        margin: 0 0 25px;
+        color: #C4D0DF;
+        font-size: 14px;
+        line-height: 1.95;
+    }
+
+    .about-ai-capabilities {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px 20px;
+        margin-bottom: 28px;
+    }
+
+    .about-ai-capability {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: #E4EDF8;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .about-ai-capability i {
+        margin-top: 3px;
+        color: #70B5FF;
+        font-size: 13px;
+    }
+
+    .about-ai-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 19px;
+        border-radius: 7px;
+        background: #FFFFFF;
+        color: #071A33;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .about-ai-link:hover {
+        background: #70B5FF;
+        transform: translateY(-2px);
+    }
+
+    .about-ai-visual {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 350px;
+    }
+
+    .about-ai-orbit {
+        width: 300px;
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(112,181,255,0.35);
+        border-radius: 50%;
+        background:
+            radial-gradient(
+                circle,
+                rgba(0,87,184,0.34) 0%,
+                rgba(0,87,184,0.10) 48%,
+                transparent 72%
+            );
+        box-shadow: 0 0 75px rgba(0,87,184,0.15);
+    }
+
+    .about-ai-core {
+        width: 155px;
+        height: 155px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 32px;
+        background: linear-gradient(145deg, #0057B8, #003B7D);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .about-ai-core i {
+        margin-bottom: 12px;
+        color: #FFFFFF;
+        font-size: 36px;
+    }
+
+    .about-ai-core strong {
+        color: #FFFFFF;
+        font-family: "Montserrat", sans-serif;
+        font-size: 19px;
+        font-weight: 900;
+        letter-spacing: 1px;
+    }
+
+    .about-ai-core small {
+        margin-top: 5px;
+        color: #D6E9FF;
+        font-size: 9px;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+    }
+
+    .about-ai-orbit-tag {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 14px;
+        border: 1px solid rgba(255,255,255,0.13);
+        border-radius: 9px;
+        background: #102B4C;
+        color: #FFFFFF;
+        font-size: 11px;
+        font-weight: 700;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+    }
+
+    .about-ai-orbit-tag i {
+        color: #70B5FF;
+    }
+
+    .about-ai-tag-one {
+        top: 20px;
+        left: 0;
+    }
+
+    .about-ai-tag-two {
+        top: 90px;
+        right: -5px;
+    }
+
+    .about-ai-tag-three {
+        bottom: 55px;
+        left: -5px;
+    }
+
+    .about-ai-tag-four {
+        right: 0;
+        bottom: 15px;
+    }
+
+    .about-ai-disclaimer {
+        position: relative;
+        z-index: 1;
+        max-width: 850px;
+        margin: 35px auto 0;
+        padding: 15px 18px;
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 8px;
+        background: rgba(255,255,255,0.055);
+        color: #C4D0DF;
+        font-size: 11px;
+        line-height: 1.8;
+        text-align: center;
+    }
+
+    .about-ai-disclaimer strong {
+        color: #FFFFFF;
+    }
+
+    /* =====================================================
+       RESPONSIVE FEATURES AND AI
+    ===================================================== */
+
+    @media (max-width: 1000px) {
+        .about-features-layout,
+        .about-ai-layout {
+            grid-template-columns: 1fr;
+            gap: 45px;
+        }
+
+        .about-features-intro {
+            max-width: 720px;
+        }
+
+        .about-ai-content {
+            max-width: 760px;
+        }
+
+        .about-ai-visual {
+            min-height: 330px;
+        }
+    }
+
+    @media (max-width: 650px) {
+        .about-features-section,
+        .about-ai-section {
+            padding: 65px 0;
+        }
+
+        .about-features-grid {
+            gap: 11px;
+        }
+
+        .about-feature-card {
+            padding: 19px 15px;
+        }
+
+        .about-feature-card h3 {
+            font-size: 13px;
+        }
+
+        .about-feature-card p {
+            font-size: 11px;
+        }
+
+        .about-feature-icon {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 14px;
+            font-size: 16px;
+        }
+
+        .about-ai-capabilities {
+            gap: 12px;
+        }
+
+        .about-ai-visual {
+            min-height: 290px;
+        }
+
+        .about-ai-orbit {
+            width: 230px;
+            height: 230px;
+        }
+
+        .about-ai-core {
+            width: 125px;
+            height: 125px;
+            border-radius: 25px;
+        }
+
+        .about-ai-core i {
+            font-size: 28px;
+        }
+
+        .about-ai-core strong {
+            font-size: 16px;
+        }
+
+        .about-ai-orbit-tag {
+            padding: 8px 10px;
+            font-size: 9px;
+        }
+
+        .about-ai-tag-one {
+            top: 12px;
+            left: 0;
+        }
+
+        .about-ai-tag-two {
+            top: 65px;
+            right: 0;
+        }
+
+        .about-ai-tag-three {
+            bottom: 45px;
+            left: 0;
+        }
+
+        .about-ai-tag-four {
+            right: 0;
+            bottom: 10px;
+        }
+    }
+
+    @media (max-width: 390px) {
+        .about-features-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .about-ai-capabilities {
+            grid-template-columns: 1fr;
+        }
+
+        .about-ai-orbit-tag {
+            font-size: 8px;
+            padding: 7px 8px;
+        }
+    }
+</style>
+
+
+<!-- =====================================================
+     PLATFORM FEATURES
+===================================================== -->
+
+<section class="about-features-section" id="aboutPlatformFeatures">
+
+    <div class="about-container-inner">
+
+        <div class="about-features-layout">
+
+            <div class="about-features-intro">
+
+                <span class="about-section-eyebrow">
+                    Built Around Your Shopping Journey
+                </span>
+
+                <h2>
+                    More Than a Catalogue.
+                    <span>A Connected Experience.</span>
+                </h2>
+
+                <p>
+                    A marketplace should do more than display products.
+                    It should help people find what they need, understand
+                    their options and organise their shopping journey.
+                    KABINI is being structured around these important
+                    parts of the customer experience.
+                </p>
+
+                <p>
+                    From product discovery to shopping tools and customer
+                    information, our goal is to create a consistent digital
+                    environment that is straightforward to navigate.
+                </p>
+
+                <a href="categories.html" class="about-features-link">
+                    Explore the Marketplace
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="about-features-grid">
+
+                <article class="about-feature-card">
+
+                    <div class="about-feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+
+                    <h3>Product Discovery</h3>
+
+                    <p>
+                        Organised categories, product collections
+                        and search tools designed to make browsing
+                        more convenient.
+                    </p>
+
+                </article>
+
+
+                <article class="about-feature-card">
+
+                    <div class="about-feature-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+
+                    <h3>Product Information</h3>
+
+                    <p>
+                        Product pages designed to present descriptions,
+                        specifications, images and other relevant
+                        purchasing information.
+                    </p>
+
+                </article>
+
+
+                <article class="about-feature-card">
+
+                    <div class="about-feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+
+                    <h3>Wishlist & Shopping Cart</h3>
+
+                    <p>
+                        Shopping tools designed to help customers
+                        save products of interest and organise
+                        potential purchases.
+                    </p>
+
+                </article>
+
+
+                <article class="about-feature-card">
+
+                    <div class="about-feature-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+
+                    <h3>Customer Account</h3>
+
+                    <p>
+                        An account interface designed to bring
+                        relevant customer and shopping information
+                        into one place.
+                    </p>
+
+                </article>
+
+
+                <article class="about-feature-card">
+
+                    <div class="about-feature-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+
+                    <h3>Search & Filtering</h3>
+
+                    <p>
+                        Product discovery tools designed to help
+                        customers narrow down catalogue results
+                        using relevant criteria.
+                    </p>
+
+                </article>
+
+
+                <article class="about-feature-card">
+
+                    <div class="about-feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+
+                    <h3>Support Information</h3>
+
+                    <p>
+                        Dedicated information pages to help visitors
+                        understand the marketplace and locate
+                        available support channels.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     KABINI AI CONCEPT SECTION
+===================================================== -->
+
+<section class="about-ai-section" id="aboutKabiniAI">
+
+    <div class="about-container-inner">
+
+        <div class="about-ai-layout">
+
+            <div class="about-ai-content">
+
+                <span class="about-ai-label">
+                    <i class="fas fa-brain"></i>
+                    Intelligent Shopping Concept
+                </span>
+
+                <h2>
+                    Introducing the Vision for
+                    <span>KABINI AI.</span>
+                </h2>
+
+                <p>
+                    We see an opportunity to make product discovery
+                    more helpful through intelligent digital assistance.
+                    KABINI AI represents our vision for a shopping
+                    assistant that can help visitors navigate the
+                    marketplace and find relevant information.
+                </p>
+
+                <div class="about-ai-capabilities">
+
+                    <div class="about-ai-capability">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Help visitors navigate product categories.</span>
+                    </div>
+
+                    <div class="about-ai-capability">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Assist with product discovery.</span>
+                    </div>
+
+                    <div class="about-ai-capability">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Provide general marketplace information.</span>
+                    </div>
+
+                    <div class="about-ai-capability">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Guide visitors towards relevant support pages.</span>
+                    </div>
+
+                </div>
+
+                <a href="contact.html" class="about-ai-link">
+                    Contact KABINI
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="about-ai-visual" aria-label="KABINI AI concept illustration">
+
+                <div class="about-ai-orbit">
+
+                    <div class="about-ai-core">
+
+                        <i class="fas fa-brain"></i>
+
+                        <strong>KABINI AI</strong>
+
+                        <small>Smart Assistance</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="about-ai-orbit-tag about-ai-tag-one">
+                    <i class="fas fa-search"></i>
+                    Discovery
+                </div>
+
+
+                <div class="about-ai-orbit-tag about-ai-tag-two">
+                    <i class="fas fa-lightbulb"></i>
+                    Guidance
+                </div>
+
+
+                <div class="about-ai-orbit-tag about-ai-tag-three">
+                    <i class="fas fa-comments"></i>
+                    Assistance
+                </div>
+
+
+                <div class="about-ai-orbit-tag about-ai-tag-four">
+                    <i class="fas fa-layer-group"></i>
+                    Marketplace
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="about-ai-disclaimer">
+
+            <strong>Development transparency:</strong>
+            KABINI AI is a platform concept and interface direction.
+            Actual AI-powered responses and integrations depend on
+            backend development, configuration and testing. The
+            visual presentation of this concept should not be taken
+            as a claim that every AI capability is already operational.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     END OF PART 5
+     PART 6 CONTINUES HERE
+========================================================= -->
+<!-- =========================================================
+     ABOUT PAGE — PART 6
+     BUSINESS DIRECTION, COMMITMENT AND FUTURE VISION
+========================================================= -->
+
+<style>
+    /* =====================================================
+       BUSINESS DIRECTION SECTION
+    ===================================================== */
+
+    .about-direction-section {
+        padding: 90px 0;
+        background: #FFFFFF;
+    }
+
+    .about-direction-header {
+        max-width: 760px;
+        margin: 0 auto 45px;
+        text-align: center;
+    }
+
+    .about-direction-header h2 {
+        margin: 0 0 15px;
+        color: #071A33;
+        font-family: "Montserrat", sans-serif;
+        font-size: clamp(28px, 4vw, 40px);
+        font-weight: 850;
+        line-height: 1.2;
+        letter-spacing: -1px;
+    }
+
+    .about-direction-header h2 span {
+        color: #0057B8;
+    }
+
+    .about-direction-header p {
+        margin: 0;
+        color: #6B7280;
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .about-direction-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .about-direction-card {
+        padding: 29px 25px;
+        border: 1px solid #E7ECF2;
+        border-radius: 14px;
+        background: #FFFFFF;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .about-direction-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(7, 26, 51, 0.07);
+    }
+
+    .about-direction-icon {
+        width: 52px;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        border-radius: 13px;
+        background: #EAF3FF;
+        color: #0057B8;
+        font-size: 21px;
+    }
+
+    .about-direction-card:nth-child(2) .about-direction-icon,
+    .about-direction-card:nth-child(5) .about-direction-icon {
+        background: #FFF0F0;
+        color: #E31B23;
+    }
+
+    .about-direction-card h3 {
+        margin: 0 0 11px;
+        color: #071A33;
+        font-family: "Montserrat", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .about-direction-card p {
+        margin: 0;
+        color: #6B7280;
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    /* =====================================================
+       CUSTOMER COMMITMENT SECTION
+    ===================================================== */
+
+    .about-commitment-section {
+        padding: 85px 0;
+        background: #F4F6F8;
+    }
+
+    .about-commitment-layout {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        align-items: center;
+        gap: 60px;
+    }
+
+    .about-commitment-image {
+        position: relative;
+        min-height: 420px;
+        overflow: hidden;
+        border-radius: 17px;
+        background: #DCE8F5;
+    }
+
+    .about-commitment-image img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .about-commitment-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            180deg,
+            transparent 45%,
+            rgba(7, 26, 51, 0.72) 100%
+        );
+    }
+
+    .about-commitment-image-caption {
+        position: absolute;
+        right: 25px;
+        bottom: 25px;
+        left: 25px;
+        z-index: 1;
+        color: #FFFFFF;
+    }
+
+    .about-commitment-image-caption strong {
+        display: block;
+        margin-bottom: 7px;
+        font-family: "Montserrat", sans-serif;
+        font-size: 21px;
+        font-weight: 850;
+    }
+
+    .about-commitment-image-caption span {
+        color: rgba(255,255,255,0.85);
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .about-commitment-content .about-section-eyebrow {
+        justify-content: flex-start;
+    }
+
+    .about-commitment-content h2 {
+        margin: 0 0 17px;
+        color: #071A33;
+        font-family: "Montserrat", sans-serif;
+        font-size: clamp(28px, 4vw, 39px);
+        font-weight: 850;
+        line-height: 1.2;
+        letter-spacing: -1px;
+    }
+
+    .about-commitment-content h2 span {
+        color: #0057B8;
+    }
+
+    .about-commitment-content > p {
+        margin: 0 0 23px;
+        color: #6B7280;
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .about-commitment-list {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .about-commitment-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .about-commitment-check {
+        flex: 0 0 25px;
+        width: 25px;
+        height: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #E3F2E9;
+        color: #16834B;
+        font-size: 11px;
+    }
+
+    .about-commitment-list strong {
+        display: block;
+        margin-bottom: 4px;
+        color: #071A33;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    .about-commitment-list span {
+        display: block;
+        color: #6B7280;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    /* =====================================================
+       FUTURE VISION SECTION
+    ===================================================== */
+
+    .about-future-section {
+        position: relative;
+        padding: 85px 0;
+        overflow: hidden;
+        background: linear-gradient(120deg, #0057B8 0%, #07366B 55%, #071A33 100%);
+    }
+
+    .about-future-section::before {
+        content: "";
+        position: absolute;
+        top: -180px;
+        right: -110px;
+        width: 440px;
+        height: 440px;
+        border: 1px solid rgba(255,255,255,0.13);
+        border-radius: 50%;
+    }
+
+    .about-future-section::after {
+        content: "";
+        position: absolute;
+        bottom: -240px;
+        left: -110px;
+        width: 470px;
+        height: 470px;
+        border: 1px solid rgba(255,255,255,0.10);
+        border-radius: 50%;
+    }
+
+    .about-future-content {
+        position: relative;
+        z-index: 1;
+        max-width: 850px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .about-future-eyebrow {
+        display: inline-block;
+        margin-bottom: 17px;
+        color: #D5E9FF;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .about-future-content h2 {
+        margin: 0 0 20px;
+        color: #FFFFFF;
+        font-family: "Montserrat", sans-serif;
+        font-size: clamp(29px, 5vw, 47px);
+        font-weight: 900;
+        line-height: 1.2;
+        letter-spacing: -1.4px;
+    }
+
+    .about-future-content > p {
+        max-width: 720px;
+        margin: 0 auto 30px;
+        color: rgba(255,255,255,0.83);
+        font-size: 14px;
+        line-height: 1.95;
+    }
+
+    .about-future-pillars {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 31px;
+    }
+
+    .about-future-pillars span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 15px;
+        border: 1px solid rgba(255,255,255,0.22);
+        border-radius: 30px;
+        background: rgba(255,255,255,0.08);
+        color: #FFFFFF;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .about-future-pillars i {
+        color: #A8D2FF;
+    }
+
+    .about-future-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 23px;
+        border-radius: 7px;
+        background: #FFFFFF;
+        color: #0057B8;
+        font-size: 13px;
+        font-weight: 850;
+        text-decoration: none;
+        transition: background 0.25s ease, color 0.25s ease,
+                    transform 0.25s ease;
+    }
+
+    .about-future-button:hover {
+        transform: translateY(-3px);
+        background: #E31B23;
+        color: #FFFFFF;
+    }
+
+    /* =====================================================
+       RESPONSIVE BUSINESS DIRECTION
+    ===================================================== */
+
+    @media (max-width: 1000px) {
+        .about-commitment-layout {
+            grid-template-columns: 1fr;
+            gap: 38px;
+        }
+
+        .about-commitment-image {
+            min-height: 360px;
+        }
+    }
+
+    @media (max-width: 750px) {
+        .about-direction-section,
+        .about-commitment-section,
+        .about-future-section {
+            padding: 65px 0;
+        }
+
+        .about-direction-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .about-direction-card {
+            padding: 22px 17px;
+        }
+
+        .about-direction-card h3 {
+            font-size: 14px;
+        }
+
+        .about-direction-card p {
+            font-size: 12px;
+        }
+
+        .about-commitment-image {
+            min-height: 300px;
+        }
+    }
+
+    @media (max-width: 430px) {
+        .about-direction-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .about-commitment-image {
+            min-height: 250px;
+        }
+
+        .about-future-pillars {
+            gap: 8px;
+        }
+
+        .about-future-pillars span {
+            padding: 9px 11px;
+            font-size: 10px;
+        }
+    }
+</style>
+
+
+<!-- =====================================================
+     BUSINESS DIRECTION
+===================================================== -->
+
+<section class="about-direction-section" id="aboutBusinessDirection">
+
+    <div class="about-container-inner">
+
+        <div class="about-direction-header">
+
+            <span class="about-section-eyebrow">
+                Our Business Direction
+            </span>
+
+            <h2>
+                Creating Value Through
+                <span>Better Digital Commerce.</span>
+            </h2>
+
+            <p>
+                KABINI is being developed around a practical approach
+                to digital commerce: organised product discovery,
+                useful shopping tools, accessible information and
+                a marketplace structure that can grow responsibly.
+            </p>
+
+        </div>
+
+
+        <div class="about-direction-grid">
+
+            <article class="about-direction-card">
+
+                <div class="about-direction-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+
+                <h3>Marketplace Accessibility</h3>
+
+                <p>
+                    We aim to make product categories and marketplace
+                    information easier to explore through a clear
+                    and organised digital interface.
+                </p>
+
+            </article>
+
+
+            <article class="about-direction-card">
+
+                <div class="about-direction-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+
+                <h3>Customer-Centred Design</h3>
+
+                <p>
+                    We prioritise understandable navigation,
+                    meaningful product information and shopping
+                    experiences designed around customer needs.
+                </p>
+
+            </article>
+
+
+            <article class="about-direction-card">
+
+                <div class="about-direction-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+
+                <h3>Category Expansion</h3>
+
+                <p>
+                    Our marketplace structure is designed to
+                    accommodate different product categories
+                    as the catalogue develops.
+                </p>
+
+            </article>
+
+
+            <article class="about-direction-card">
+
+                <div class="about-direction-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+
+                <h3>Technology and Innovation</h3>
+
+                <p>
+                    We see technology as an opportunity to improve
+                    product discovery, information access and
+                    the wider digital shopping experience.
+                </p>
+
+            </article>
+
+
+            <article class="about-direction-card">
+
+                <div class="about-direction-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+
+                <h3>Responsible Commerce</h3>
+
+                <p>
+                    We value clear communication, accurate
+                    information and responsible implementation
+                    of marketplace services.
+                </p>
+
+            </article>
+
+
+            <article class="about-direction-card">
+
+                <div class="about-direction-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+
+                <h3>Sustainable Development</h3>
+
+                <p>
+                    We intend to build the platform progressively,
+                    improving its systems and capabilities as
+                    operational requirements evolve.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CUSTOMER COMMITMENT
+===================================================== -->
+
+<section class="about-commitment-section" id="aboutCustomerCommitment">
+
+    <div class="about-container-inner">
+
+        <div class="about-commitment-layout">
+
+            <div class="about-commitment-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=85"
+                    alt="Customer using a digital shopping experience"
+                    loading="lazy">
+
+                <div class="about-commitment-image-caption">
+
+                    <strong>Designed With Customers in Mind.</strong>
+
+                    <span>
+                        A marketplace experience built around
+                        clarity, accessibility and useful information.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="about-commitment-content">
+
+                <span class="about-section-eyebrow">
+                    Our Customer Commitment
+                </span>
+
+                <h2>
+                    Trust Begins With
+                    <span>Transparency.</span>
+                </h2>
+
+                <p>
+                    A good marketplace should help customers make
+                    informed decisions. We believe this starts with
+                    clear product information, understandable policies
+                    and honest communication about the services
+                    available on the platform.
+                </p>
+
+                <ul class="about-commitment-list">
+
+                    <li>
+
+                        <div class="about-commitment-check">
+                            <i class="fas fa-check"></i>
+                        </div>
+
+                        <div>
+                            <strong>Clear Product Information</strong>
+
+                            <span>
+                                Product descriptions and specifications
+                                should help visitors understand what
+                                they are considering.
+                            </span>
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <div class="about-commitment-check">
+                            <i class="fas fa-check"></i>
+                        </div>
+
+                        <div>
+                            <strong>Understandable Marketplace Policies</strong>
+
+                            <span>
+                                Important information about terms,
+                                privacy, orders and customer support
+                                should be accessible.
+                            </span>
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <div class="about-commitment-check">
+                            <i class="fas fa-check"></i>
+                        </div>
+
+                        <div>
+                            <strong>Honest Service Information</strong>
+
+                            <span>
+                                We aim to communicate service availability
+                                and platform capabilities accurately.
+                            </span>
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <div class="about-commitment-check">
+                            <i class="fas fa-check"></i>
+                        </div>
+
+                        <div>
+                            <strong>Continuous Improvement</strong>
+
+                            <span>
+                                We intend to refine the marketplace
+                                experience as the platform develops
+                                and customer needs become clearer.
+                            </span>
+                        </div>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FUTURE VISION
+===================================================== -->
+
+<section class="about-future-section" id="aboutFutureVision">
+
+    <div class="about-container-inner">
+
+        <div class="about-future-content">
+
+            <span class="about-future-eyebrow">
+                The Road Ahead
+            </span>
+
+            <h2>
+                Building the Next Chapter
+                of Digital Commerce.
+            </h2>
+
+            <p>
+                Our ambition is to develop KABINI into a useful,
+                organised and adaptable digital marketplace.
+                We are focused on building a strong foundation
+                that can support better product discovery,
+                improved customer experiences and responsible
+                expansion over time.
+            </p>
+
+            <div class="about-future-pillars">
+
+                <span>
+                    <i class="fas fa-shopping-bag"></i>
+                    Better Shopping
+                </span>
+
+                <span>
+                    <i class="fas fa-microchip"></i>
+                    Useful Technology
+                </span>
+
+                <span>
+                    <i class="fas fa-globe-africa"></i>
+                    Digital Accessibility
+                </span>
+
+                <span>
+                    <i class="fas fa-seedling"></i>
+                    Responsible Growth
+                </span>
+
+            </div>
+
+            <a href="categories.html" class="about-future-button">
+                Explore KABINI
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     END OF PART 6
+     PART 7 CONTINUES HERE
+========================================================= -->
+<!-- =========================================================
+     ABOUT PAGE — PART 7
+     CONTACT CTA, MARKETPLACE LINKS AND FOOTER
+========================================================= -->
+
+<style>
+    /* =====================================================
+       ABOUT CONTACT CTA
+    ===================================================== */
+
+    .about-contact-cta {
+        position: relative;
+        padding: 75px 0;
+        overflow: hidden;
+        background: #FFFFFF;
+    }
+
+    .about-contact-cta-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 35px;
+        padding: 48px 50px;
+        overflow: hidden;
+        border-radius: 17px;
+        background: linear-gradient(115deg, #0057B8, #071A33);
+        box-shadow: 0 18px 45px rgba(7, 26, 51, 0.15);
+    }
+
+    .about-contact-cta-box::before {
+        content: "";
+        position: absolute;
+        top: -110px;
+        right: 150px;
+        width: 300px;
+        height: 300px;
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 50%;
+    }
+
+    .about-contact-cta-box::after {
+        content: "";
+        position: absolute;
+        right: -100px;
+        bottom: -190px;
+        width: 350px;
+        height: 350px;
+        border: 1px solid rgba(255,255,255,0.10);
+        border-radius: 50%;
+    }
+
+    .about-contact-cta-content {
+        position: relative;
+        z-index: 1;
+        max-width: 620px;
+    }
+
+    .about-contact-cta-content span {
+        display: inline-block;
+        margin-bottom: 13px;
+        color: #C7E2FF;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+    }
+
+    .about-contact-cta-content h2 {
+        margin: 0 0 13px;
+        color: #FFFFFF;
+        font-family: "Montserrat", sans-serif;
+        font-size: clamp(25px, 4vw, 35px);
+        font-weight: 850;
+        line-height: 1.25;
+    }
+
+    .about-contact-cta-content p {
+        margin: 0;
+        color: rgba(255,255,255,0.82);
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    .about-contact-cta-actions {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex-shrink: 0;
+    }
+
+    .about-cta-primary,
+    .about-cta-secondary {
+        min-width: 175px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 14px 19px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 850;
+        text-decoration: none;
+        transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .about-cta-primary {
+        background: #FFFFFF;
+        color: #0057B8;
+    }
+
+    .about-cta-primary:hover {
+        transform: translateY(-3px);
+        background: #E31B23;
+        color: #FFFFFF;
+    }
+
+    .about-cta-secondary {
+        border: 1px solid rgba(255,255,255,0.4);
+        background: transparent;
+        color: #FFFFFF;
+    }
+
+    .about-cta-secondary:hover {
+        transform: translateY(-3px);
+        background: rgba(255,255,255,0.12);
+    }
+
+    /* =====================================================
+       ABOUT PAGE FOOTER
+    ===================================================== */
+
+    .kabini-footer {
+        background: #071A33;
+        color: #FFFFFF;
+    }
+
+    .kabini-footer-main {
+        padding: 65px 0 48px;
+    }
+
+    .kabini-footer-grid {
+        display: grid;
+        grid-template-columns: 1.45fr 1fr 1fr 1fr;
+        gap: 42px;
+    }
+
+    .kabini-footer-brand {
+        max-width: 300px;
+    }
+
+    .kabini-footer-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 19px;
+        color: #FFFFFF;
+        font-family: "Montserrat", sans-serif;
+        font-size: 24px;
+        font-weight: 900;
+        letter-spacing: -0.8px;
+        text-decoration: none;
+    }
+
+    .kabini-footer-logo-mark {
+        width: 39px;
+        height: 39px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        background: #0057B8;
+        color: #FFFFFF;
+        font-size: 18px;
+    }
+
+    .kabini-footer-logo span span {
+        color: #E31B23;
+    }
+
+    .kabini-footer-brand > p {
+        margin: 0 0 21px;
+        color: #B8C5D5;
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .kabini-footer-socials {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .kabini-footer-socials a {
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255,255,255,0.16);
+        border-radius: 50%;
+        color: #FFFFFF;
+        font-size: 13px;
+        text-decoration: none;
+        transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .kabini-footer-socials a:hover {
+        border-color: #0057B8;
+        background: #0057B8;
+    }
+
+    .kabini-footer-column h3 {
+        margin: 4px 0 21px;
+        color: #FFFFFF;
+        font-family: "Montserrat", sans-serif;
+        font-size: 13px;
+        font-weight: 850;
+    }
+
+    .kabini-footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .kabini-footer-links a {
+        color: #B8C5D5;
+        font-size: 12px;
+        text-decoration: none;
+        transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .kabini-footer-links a:hover {
+        padding-left: 4px;
+        color: #FFFFFF;
+    }
+
+    .kabini-footer-bottom {
+        padding: 21px 0;
+        border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .kabini-footer-bottom-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .kabini-footer-copyright {
+        margin: 0;
+        color: #A9B8CA;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .kabini-footer-legal {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 19px;
+    }
+
+    .kabini-footer-legal a {
+        color: #A9B8CA;
+        font-size: 11px;
+        text-decoration: none;
+    }
+
+    .kabini-footer-legal a:hover {
+        color: #FFFFFF;
+    }
+
+    /* =====================================================
+       RESPONSIVE CTA AND FOOTER
+    ===================================================== */
+
+    @media (max-width: 1000px) {
+        .kabini-footer-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 38px;
+        }
+    }
+
+    @media (max-width: 750px) {
+        .about-contact-cta {
+            padding: 60px 0;
+        }
+
+        .about-contact-cta-box {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 35px 25px;
+        }
+
+        .about-contact-cta-actions {
+            width: 100%;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        .about-cta-primary,
+        .about-cta-secondary {
+            flex: 1 1 150px;
+        }
+
+        .kabini-footer-main {
+            padding: 50px 0 35px;
+        }
+
+        .kabini-footer-bottom-inner {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .kabini-footer-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 30px 20px;
+        }
+
+        .kabini-footer-brand {
+            grid-column: 1 / -1;
+            max-width: 100%;
+        }
+
+        .kabini-footer-column h3 {
+            font-size: 12px;
+        }
+
+        .kabini-footer-links {
+            gap: 11px;
+        }
+
+        .kabini-footer-links a {
+            font-size: 11px;
+        }
+
+        .kabini-footer-legal {
+            gap: 12px;
+        }
+
+        .about-contact-cta-box {
+            padding: 30px 20px;
+        }
+
+        .about-contact-cta-actions {
+            flex-direction: column;
+        }
+
+        .about-cta-primary,
+        .about-cta-secondary {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<!-- =====================================================
+     FINAL CONTACT CALL TO ACTION
+===================================================== -->
+
+<section class="about-contact-cta" id="aboutContactCTA">
+
+    <div class="about-container-inner">
+
+        <div class="about-contact-cta-box">
+
+            <div class="about-contact-cta-content">
+
+                <span>Let's Connect</span>
+
+                <h2>
+                    Have a Question About KABINI?
+                </h2>
+
+                <p>
+                    Whether you want to learn more about the marketplace,
+                    explore available categories or make an enquiry,
+                    visit our contact page to find the appropriate
+                    communication options.
+                </p>
+
+            </div>
+
+
+            <div class="about-contact-cta-actions">
+
+                <a href="contact.html" class="about-cta-primary">
+                    Contact Us
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+                <a href="faq.html" class="about-cta-secondary">
+                    Visit Help Centre
+                    <i class="fas fa-question-circle"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     KABINI GLOBAL MARKETPLACE FOOTER
+===================================================== -->
+
+<footer class="kabini-footer" id="kabiniFooter">
+
+    <div class="kabini-footer-main">
+
+        <div class="about-container-inner">
+
+            <div class="kabini-footer-grid">
+
+                <!-- BRAND COLUMN -->
+
+                <div class="kabini-footer-brand">
+
+                    <a href="index.html" class="kabini-footer-logo">
+
+                        <span class="kabini-footer-logo-mark">
+                            <i class="fas fa-shopping-bag"></i>
+                        </span>
+
+                        <span>
+                            KABINI<span>.</span>
+                        </span>
+
+                    </a>
+
+                    <p>
+                        KABINI is a digital marketplace concept
+                        developed to bring product discovery,
+                        shopping tools and diverse product categories
+                        together in one organised online experience.
+                    </p>
+
+                    <div class="kabini-footer-socials">
+
+                        <!-- Replace placeholder social destinations
+                             with official KABINI profiles when available. -->
+
+                        <a href="contact.html"
+                           aria-label="KABINI contact information">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+
+                        <a href="contact.html"
+                           aria-label="KABINI customer enquiries">
+                            <i class="fas fa-headset"></i>
+                        </a>
+
+                        <a href="about.html"
+                           aria-label="About KABINI">
+                            <i class="fas fa-info"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MARKETPLACE COLUMN -->
+
+                <div class="kabini-footer-column">
+
+                    <h3>Marketplace</h3>
+
+                    <ul class="kabini-footer-links">
+
+                        <li>
+                            <a href="index.html">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="categories.html">
+                                All Categories
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="product.html">
+                                Browse Products
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="search.html">
+                                Search Products
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="wishlist.html">
+                                My Wishlist
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="cart.html">
+                                Shopping Cart
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- CUSTOMER COLUMN -->
+
+                <div class="kabini-footer-column">
+
+                    <h3>Customer Centre</h3>
+
+                    <ul class="kabini-footer-links">
+
+                        <li>
+                            <a href="contact.html">
+                                Contact Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="faq.html">
+                                Frequently Asked Questions
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="account.html">
+                                My Account
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="login.html">
+                                Sign In
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="register.html">
+                                Create Account
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="about.html">
+                                About KABINI
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- INFORMATION COLUMN -->
+
+                <div class="kabini-footer-column">
+
+                    <h3>Information</h3>
+
+                    <ul class="kabini-footer-links">
+
+                        <li>
+                            <a href="privacy.html">
+                                Privacy Policy
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="terms.html">
+                                Terms & Conditions
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="contact.html">
+                                Enquiries
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="about.html#aboutMission">
+                                Our Mission
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="about.html#aboutValues">
+                                Our Values
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER COPYRIGHT -->
+
+    <div class="kabini-footer-bottom">
+
+        <div class="about-container-inner">
+
+            <div class="kabini-footer-bottom-inner">
+
+                <p class="kabini-footer-copyright">
+                    &copy; <span id="kabiniFooterYear">2026</span>
+                    KABINI LTD. All rights reserved.
+                </p>
+
+                <div class="kabini-footer-legal">
+
+                    <a href="privacy.html">
+                        Privacy Policy
+                    </a>
+
+                    <a href="terms.html">
+                        Terms of Use
+                    </a>
+
+                    <a href="contact.html">
+                        Contact
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </footer>
 
-<div class="float whatsapp" onclick="openWhatsApp()">
-<i class="fab fa-whatsapp"></i>
-</div>
 
-<div class="float instagram" onclick="openInstagram()">
-<i class="fab fa-instagram"></i>
-</div>
+<!-- =========================================================
+     END OF PART 7
+     PART 8 CONTINUES HERE
+========================================================= -->
+<!-- =========================================================
+     ABOUT PAGE — PART 8
+     FLOATING CONTROLS, MOBILE NAVIGATION AND SCRIPTS
+========================================================= -->
 
-<div class="float ai" onclick="toggleChat()">
-<i class="fas fa-robot"></i>
-</div>
+<style>
+    /* =====================================================
+       BACK TO TOP BUTTON
+    ===================================================== */
 
-<div id="chatbot">
+    .about-back-to-top {
+        position: fixed;
+        right: 22px;
+        bottom: 28px;
+        z-index: 999;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: 50%;
+        background: #0057B8;
+        color: #FFFFFF;
+        font-size: 15px;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(12px);
+        box-shadow: 0 6px 18px rgba(0, 87, 184, 0.25);
+        transition: opacity 0.25s ease, visibility 0.25s ease,
+                    transform 0.25s ease, background 0.25s ease;
+    }
 
-<div class="chat-header">
-🤖 Kabini AI Assistant
-</div>
+    .about-back-to-top.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
 
-<div class="chat-body" id="messages">
-<div><b>AI:</b> Welcome to Kabini Global. Ask me about products, exports, delivery, farming, or services.</div>
-</div>
+    .about-back-to-top:hover {
+        background: #E31B23;
+    }
 
-<div class="chat-input">
+    /* =====================================================
+       MOBILE BOTTOM NAVIGATION
+    ===================================================== */
 
-<input id="userInput" placeholder="Ask Kabini AI...">
+    .kabini-mobile-bottom-nav {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 998;
+        display: none;
+        grid-template-columns: repeat(5, 1fr);
+        padding: 9px 5px calc(9px + env(safe-area-inset-bottom));
+        border-top: 1px solid #E5EAF0;
+        background: #FFFFFF;
+        box-shadow: 0 -5px 20px rgba(7, 26, 51, 0.07);
+    }
 
-<button onclick="sendMessage()">
-Send Message
+    .kabini-mobile-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-width: 0;
+        color: #718096;
+        font-size: 9px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .kabini-mobile-nav-item i {
+        font-size: 17px;
+    }
+
+    .kabini-mobile-nav-item.active,
+    .kabini-mobile-nav-item:hover {
+        color: #0057B8;
+    }
+
+    .kabini-mobile-nav-item.active i {
+        color: #E31B23;
+    }
+
+    .kabini-mobile-nav-icon {
+        position: relative;
+    }
+
+    .kabini-mobile-nav-count {
+        position: absolute;
+        top: -7px;
+        right: -10px;
+        min-width: 15px;
+        height: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 3px;
+        border-radius: 20px;
+        background: #E31B23;
+        color: #FFFFFF;
+        font-size: 8px;
+        font-weight: 800;
+    }
+
+    /* =====================================================
+       RESPONSIVE BOTTOM NAVIGATION
+    ===================================================== */
+
+    @media (max-width: 768px) {
+        .kabini-mobile-bottom-nav {
+            display: grid;
+        }
+
+        .about-back-to-top {
+            right: 15px;
+            bottom: 82px;
+            width: 40px;
+            height: 40px;
+        }
+
+        body.kabini-about-page {
+            padding-bottom: 65px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .about-back-to-top,
+        .kabini-mobile-nav-item {
+            transition: none;
+        }
+
+        html {
+            scroll-behavior: auto;
+        }
+    }
+</style>
+
+
+<!-- =====================================================
+     BACK TO TOP
+===================================================== -->
+
+<button
+    type="button"
+    class="about-back-to-top"
+    id="aboutBackToTop"
+    aria-label="Back to top"
+    title="Back to top">
+
+    <i class="fas fa-arrow-up"></i>
+
 </button>
 
-</div>
 
-</div>
+<!-- =====================================================
+     MOBILE BOTTOM NAVIGATION
+===================================================== -->
+
+<nav class="kabini-mobile-bottom-nav"
+     id="kabiniMobileBottomNav"
+     aria-label="Mobile marketplace navigation">
+
+    <a href="index.html" class="kabini-mobile-nav-item">
+
+        <i class="fas fa-home"></i>
+
+        <span>HOME</span>
+
+    </a>
+
+
+    <a href="categories.html" class="kabini-mobile-nav-item">
+
+        <i class="fas fa-th-large"></i>
+
+        <span>CATEGORIES</span>
+
+    </a>
+
+
+    <a href="search.html" class="kabini-mobile-nav-item">
+
+        <i class="fas fa-search"></i>
+
+        <span>SEARCH</span>
+
+    </a>
+
+
+    <a href="cart.html" class="kabini-mobile-nav-item">
+
+        <span class="kabini-mobile-nav-icon">
+
+            <i class="fas fa-shopping-cart"></i>
+
+            <span class="kabini-mobile-nav-count"
+                  id="mobileCartCount">0</span>
+
+        </span>
+
+        <span>CART</span>
+
+    </a>
+
+
+    <a href="account.html" class="kabini-mobile-nav-item">
+
+        <i class="fas fa-user"></i>
+
+        <span>ACCOUNT</span>
+
+    </a>
+
+</nav>
+
+
+<!-- =====================================================
+     ABOUT PAGE INLINE JAVASCRIPT
+===================================================== -->
 
 <script>
+document.addEventListener("DOMContentLoaded", function () {
 
-setInterval(()=>{
-document.getElementById("clock").innerHTML=
-new Date().toLocaleTimeString();
-},1000);
+    "use strict";
 
-const menu=document.getElementById("menu");
-const overlay=document.getElementById("overlay");
+    /* =====================================================
+       FOOTER YEAR
+    ===================================================== */
 
-function openMenu(){
-menu.style.left="0";
-overlay.style.opacity="1";
-overlay.style.visibility="visible";
-}
+    const footerYear = document.getElementById("kabiniFooterYear");
 
-function closeMenu(){
-menu.style.left="-100%";
-overlay.style.opacity="0";
-overlay.style.visibility="hidden";
-}
+    if (footerYear) {
+        footerYear.textContent = new Date().getFullYear();
+    }
 
-function openWhatsApp(){
-window.open(
-"https://wa.me/2348107808968?text=Hello%20Kabini%20Global",
-"_blank"
-);
-}
 
-function openInstagram(){
-window.open(
-"https://instagram.com",
-"_blank"
-);
-}
+    /* =====================================================
+       BACK TO TOP
+    ===================================================== */
 
-function toggleChat(){
-const bot=document.getElementById("chatbot");
+    const backToTopButton = document.getElementById("aboutBackToTop");
 
-if(bot.style.display==="flex"){
-bot.style.display="none";
-}else{
-bot.style.display="flex";
-}
-}
+    if (backToTopButton) {
 
-function sendMessage(){
+        function updateBackToTopVisibility() {
 
-let input=document.getElementById("userInput");
-let messages=document.getElementById("messages");
+            if (window.scrollY > 450) {
+                backToTopButton.classList.add("is-visible");
+            } else {
+                backToTopButton.classList.remove("is-visible");
+            }
 
-let text=input.value.trim();
+        }
 
-if(!text)return;
+        window.addEventListener(
+            "scroll",
+            updateBackToTopVisibility,
+            { passive: true }
+        );
 
-messages.innerHTML +=
-"<div><b>You:</b> "+text+"</div>";
+        updateBackToTopVisibility();
 
-let reply="I can help you with products, farming, exports, logistics and Kabini Global services.";
+        backToTopButton.addEventListener("click", function () {
 
-if(text.toLowerCase().includes("product"))
-reply="Kabini Global offers agricultural products and export services.";
+            window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches ? "auto" : "smooth"
+            });
 
-if(text.toLowerCase().includes("delivery"))
-reply="We provide nationwide delivery services.";
+        });
 
-if(text.toLowerCase().includes("contact"))
-reply="You can contact us through WhatsApp support.";
+    }
 
-if(text.toLowerCase().includes("export"))
-reply="We support local and international agricultural exports.";
 
-messages.innerHTML +=
-"<div><b>AI:</b> "+reply+"</div>";
+    /* =====================================================
+       ACTIVE MOBILE NAVIGATION
+    ===================================================== */
 
-messages.scrollTop=messages.scrollHeight;
+    const mobileNavigation = document.getElementById(
+        "kabiniMobileBottomNav"
+    );
 
-input.value="";
+    if (mobileNavigation) {
 
-}
+        const navigationLinks = mobileNavigation.querySelectorAll(
+            ".kabini-mobile-nav-item"
+        );
 
-document.getElementById("userInput")
-.addEventListener("keypress",function(e){
+        navigationLinks.forEach(function (link) {
+            link.classList.remove("active");
+        });
 
-if(e.key==="Enter"){
-sendMessage();
-}
+        const aboutNavigationLink = mobileNavigation.querySelector(
+            'a[href="account.html"]'
+        );
+
+        /*
+         * About is not one of the five primary shopping tabs.
+         * No shopping tab is marked active on this page.
+         */
+
+    }
+
+
+    /* =====================================================
+       UPDATE CART COUNT FROM LOCAL STORAGE
+    ===================================================== */
+
+    function updateAboutCartCount() {
+
+        const cartCountElement = document.getElementById(
+            "mobileCartCount"
+        );
+
+        if (!cartCountElement) {
+            return;
+        }
+
+        try {
+
+            const storedCart = localStorage.getItem("kabiniCart");
+
+            const cartItems = storedCart
+                ? JSON.parse(storedCart)
+                : [];
+
+            let totalQuantity = 0;
+
+            if (Array.isArray(cartItems)) {
+
+                totalQuantity = cartItems.reduce(
+                    function (total, item) {
+
+                        const quantity = Number(item.quantity) || 1;
+
+                        return total + Math.max(0, quantity);
+
+                    },
+                    0
+                );
+
+            }
+
+            cartCountElement.textContent = totalQuantity > 99
+                ? "99+"
+                : String(totalQuantity);
+
+        } catch (error) {
+
+            cartCountElement.textContent = "0";
+
+        }
+
+    }
+
+    updateAboutCartCount();
+
+
+    /* =====================================================
+       UPDATE CART COUNT WHEN STORAGE CHANGES
+    ===================================================== */
+
+    window.addEventListener("storage", function (event) {
+
+        if (event.key === "kabiniCart") {
+            updateAboutCartCount();
+        }
+
+    });
+
+
+    /* =====================================================
+       LAZY IMAGE FALLBACK
+    ===================================================== */
+
+    const aboutImages = document.querySelectorAll(
+        ".about-page-shell img"
+    );
+
+    aboutImages.forEach(function (image) {
+
+        image.addEventListener("error", function () {
+
+            image.classList.add("about-image-unavailable");
+
+            image.style.backgroundColor = "#E8EEF5";
+            image.style.objectFit = "contain";
+
+            image.removeAttribute("src");
+
+        });
+
+    });
+
+
+    /* =====================================================
+       ABOUT PAGE INITIALISATION
+    ===================================================== */
+
+    document.documentElement.classList.add(
+        "about-page-initialised"
+    );
 
 });
-
 </script>
+
+
+<!-- =====================================================
+     SHARED KABINI JAVASCRIPT FILES
+===================================================== -->
+
+<script src="js/products.js"></script>
+
+<script src="js/app.js"></script>
+
+<script src="js/cart.js"></script>
+
+<script src="js/wishlist.js"></script>
+
+<script src="js/search.js"></script>
+
+<script src="js/filters.js"></script>
+
+<script src="js/chatbot.js"></script>
+
+<script src="js/whatsapp.js"></script>
+
+<script src="js/instagram.js"></script>
+
+<script src="js/animations.js"></script>
+
+
+<!-- =====================================================
+     CLOSE ABOUT PAGE CONTAINERS
+===================================================== -->
+
+        </div>
+        <!-- END .about-container -->
+
+    </main>
+    <!-- END .about-main -->
+
+</div>
+<!-- END .about-page-shell -->
+
 
 </body>
 </html>
