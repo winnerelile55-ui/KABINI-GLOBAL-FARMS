@@ -1,194 +1,2254 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-NG">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kabini Global | Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Login to Your Account | KABINI Global Marketplace</title>
 
-<style>
+    <meta
+        name="description"
+        content="Sign in to your KABINI Global Marketplace account to manage your orders, wishlist, shopping cart and account details."
+    >
 
-:root{
---green:#0B3D2E;
---gold:#D4AF37;
---dark:#050505;
---light:#f5f7fb;
---white:#ffffff;
---shadow:0 15px 40px rgba(0,0,0,.12);
-}
+    <meta name="theme-color" content="#0057B8">
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-}
+    <link rel="icon" href="assets/logo/kabini-logo.png" type="image/png">
 
-body{
-background:
-linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
-url('https://images.unsplash.com/photo-1521791136064-7986c2920216');
-background-size:cover;
-background-position:center;
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-/* ================= LOGIN BOX ================= */
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
 
-.login-box{
-width:100%;
-max-width:420px;
-background:white;
-padding:35px;
-border-radius:20px;
-box-shadow:var(--shadow);
-text-align:center;
-}
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/components.css">
 
-.login-box img{
-width:80px;
-height:80px;
-border-radius:50%;
-margin-bottom:10px;
-}
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
 
-.login-box h2{
-color:var(--green);
-margin-bottom:20px;
-font-weight:900;
-}
+    <style>
 
-.input-box{
-margin-bottom:15px;
-text-align:left;
-}
+        /* =========================================
+           KABINI LOGIN DESIGN SYSTEM
+        ========================================= */
 
-.input-box label{
-font-weight:600;
-font-size:14px;
-}
+        :root {
+            --kabini-blue: #0057B8;
+            --kabini-blue-dark: #004494;
+            --kabini-blue-light: #EAF3FF;
 
-.input-box input{
-width:100%;
-padding:14px;
-margin-top:6px;
-border-radius:10px;
-border:1px solid #ddd;
-}
+            --kabini-red: #E31B23;
+            --kabini-navy: #071A33;
 
-.btn{
-width:100%;
-padding:15px;
-border:none;
-border-radius:12px;
-font-weight:700;
-cursor:pointer;
-margin-top:10px;
-}
+            --kabini-white: #FFFFFF;
+            --kabini-bg: #F4F6F8;
 
-.btn-green{
-background:var(--green);
-color:white;
-}
+            --kabini-text: #172033;
+            --kabini-muted: #6B7280;
 
-.btn-gold{
-background:var(--gold);
-color:black;
-}
+            --kabini-border: #E2E8F0;
+            --kabini-success: #138A52;
+            --kabini-warning: #B7791F;
 
-.link{
-margin-top:15px;
-font-size:14px;
-}
+            --login-shadow:
+                0 15px 45px rgba(7, 26, 51, 0.08);
 
-.link a{
-color:var(--green);
-font-weight:700;
-text-decoration:none;
-}
+            --login-radius: 12px;
 
-/* ================= MOBILE ================= */
+            --login-transition: all 0.25s ease;
+        }
 
-@media(max-width:500px){
-.login-box{
-margin:20px;
-}
-}
 
-</style>
+        /* =========================================
+           GLOBAL RESET
+        ========================================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--kabini-bg);
+            color: var(--kabini-text);
+            font-family: "DM Sans", sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .kabini-container {
+            width: min(1240px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .kabini-visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+
+        /* =========================================
+           TOP INFORMATION BAR
+        ========================================= */
+
+        .kabini-topbar {
+            background: var(--kabini-navy);
+            color: #FFFFFF;
+            font-size: 11px;
+        }
+
+        .kabini-topbar-inner {
+            min-height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .kabini-topbar-message {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .kabini-topbar-message i {
+            margin-right: 5px;
+            color: #8FC4FF;
+        }
+
+        .kabini-topbar-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .kabini-topbar-links a {
+            color: rgba(255,255,255,0.8);
+            transition: var(--login-transition);
+        }
+
+        .kabini-topbar-links a:hover {
+            color: #FFFFFF;
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .kabini-header {
+            position: relative;
+            z-index: 20;
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--kabini-border);
+        }
+
+        .kabini-header-main {
+            min-height: 80px;
+            display: grid;
+            grid-template-columns: 205px minmax(250px, 1fr) auto;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .kabini-logo {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+        }
+
+        .kabini-logo img {
+            width: 175px;
+            max-height: 55px;
+            object-fit: contain;
+        }
+
+        .kabini-header-search {
+            height: 46px;
+            display: flex;
+            overflow: hidden;
+            border: 1px solid #D9E1EA;
+            border-radius: 7px;
+            background: #FFFFFF;
+        }
+
+        .kabini-header-search input {
+            flex: 1;
+            min-width: 0;
+            padding: 0 15px;
+            border: 0;
+            outline: none;
+            color: var(--kabini-text);
+            font-size: 13px;
+        }
+
+        .kabini-header-search button {
+            width: 58px;
+            border: 0;
+            background: var(--kabini-blue);
+            color: #FFFFFF;
+            transition: var(--login-transition);
+        }
+
+        .kabini-header-search button:hover {
+            background: var(--kabini-blue-dark);
+        }
+
+        .kabini-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .kabini-header-action {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--kabini-text);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .kabini-header-action i {
+            color: var(--kabini-navy);
+            font-size: 19px;
+        }
+
+        .kabini-header-action:hover,
+        .kabini-header-action:hover i {
+            color: var(--kabini-blue);
+        }
+
+        .kabini-count {
+            position: absolute;
+            top: -9px;
+            left: 12px;
+            min-width: 17px;
+            height: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            border-radius: 20px;
+            background: var(--kabini-red);
+            color: #FFFFFF;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+
+        /* =========================================
+           PRIMARY NAVIGATION
+        ========================================= */
+
+        .kabini-navigation {
+            border-top: 1px solid #F0F2F5;
+            background: #FFFFFF;
+        }
+
+        .kabini-navigation-inner {
+            min-height: 43px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .kabini-navigation a {
+            color: #354052;
+            font-size: 12px;
+            font-weight: 700;
+            transition: var(--login-transition);
+        }
+
+        .kabini-navigation a:hover,
+        .kabini-navigation a.active {
+            color: var(--kabini-blue);
+        }
+
+
+        /* =========================================
+           LOGIN PAGE BREADCRUMB
+        ========================================= */
+
+        .kabini-breadcrumb {
+            padding: 18px 0;
+            color: var(--kabini-muted);
+            font-size: 12px;
+        }
+
+        .kabini-breadcrumb-inner {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .kabini-breadcrumb a:hover {
+            color: var(--kabini-blue);
+        }
+
+        .kabini-breadcrumb i {
+            color: #A0A9B5;
+            font-size: 9px;
+        }
+
+        .kabini-breadcrumb .current {
+            color: var(--kabini-text);
+            font-weight: 700;
+        }
+
+
+        /* =========================================
+           LOGIN PAGE FOUNDATION
+        ========================================= */
+
+        .kabini-login-page {
+            position: relative;
+            overflow: hidden;
+            padding: 30px 0 75px;
+            background:
+                radial-gradient(
+                    circle at 8% 15%,
+                    rgba(0,87,184,0.06),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 92% 85%,
+                    rgba(227,27,35,0.035),
+                    transparent 27%
+                ),
+                var(--kabini-bg);
+        }
+
+        .kabini-login-layout {
+            position: relative;
+            z-index: 1;
+            width: min(1060px, 100%);
+            min-height: 610px;
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            margin: 0 auto;
+            overflow: hidden;
+            border: 1px solid var(--kabini-border);
+            border-radius: 15px;
+            background: #FFFFFF;
+            box-shadow: var(--login-shadow);
+        }
+
+
+        /* =========================================
+           RESPONSIVE HEADER
+        ========================================= */
+
+        @media (max-width: 1050px) {
+
+            .kabini-header-main {
+                grid-template-columns: 175px minmax(200px, 1fr) auto;
+                gap: 18px;
+            }
+
+            .kabini-logo img {
+                width: 155px;
+            }
+
+            .kabini-header-actions {
+                gap: 14px;
+            }
+
+        }
+
+        @media (max-width: 760px) {
+
+            .kabini-container {
+                width: min(100% - 28px, 600px);
+            }
+
+            .kabini-topbar-inner {
+                justify-content: center;
+            }
+
+            .kabini-topbar-links {
+                display: none;
+            }
+
+            .kabini-header-main {
+                min-height: auto;
+                grid-template-columns: 1fr auto;
+                gap: 13px;
+                padding: 14px 0;
+            }
+
+            .kabini-logo img {
+                width: 145px;
+            }
+
+            .kabini-header-search {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                height: 42px;
+            }
+
+            .kabini-header-actions {
+                gap: 16px;
+            }
+
+            .kabini-header-action span:not(.kabini-count) {
+                display: none;
+            }
+
+            .kabini-header-action i {
+                font-size: 18px;
+            }
+
+            .kabini-navigation {
+                overflow-x: auto;
+            }
+
+            .kabini-navigation-inner {
+                width: max-content;
+                min-height: 40px;
+                padding: 0 14px;
+                gap: 23px;
+            }
+
+            .kabini-breadcrumb {
+                padding: 14px 0;
+            }
+
+            .kabini-login-page {
+                padding: 12px 0 45px;
+            }
+
+            .kabini-login-layout {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                border-radius: 11px;
+            }
+
+        }
+
+        @media (max-width: 420px) {
+
+            .kabini-topbar {
+                font-size: 10px;
+            }
+
+            .kabini-header-actions {
+                gap: 12px;
+            }
+
+        }
+
+    </style>
 </head>
+
 <body>
 
-<div class="login-box">
 
-<img src="https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/IMG-20260323-WA0001.jpg">
+    <!-- =========================================
+         TOP INFORMATION BAR
+    ========================================= -->
 
-<h2>Login to Kabini</h2>
+    <div class="kabini-topbar">
 
-<div class="input-box">
-<label>Email</label>
-<input id="email" type="email" placeholder="Enter email">
-</div>
+        <div class="kabini-container kabini-topbar-inner">
 
-<div class="input-box">
-<label>Password</label>
-<input id="password" type="password" placeholder="Enter password">
-</div>
+            <div class="kabini-topbar-message">
 
-<button class="btn btn-green" onclick="login()">
-Login
-</button>
+                <span>
+                    <i class="fa-solid fa-truck-fast"></i>
+                    Welcome to KABINI Global Marketplace
+                </span>
 
-<button class="btn btn-gold" onclick="goRegister()">
-Create Account
-</button>
+                <span>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Your shopping experience matters
+                </span>
 
-<div class="link">
-<a href="index.html">Back to Home</a>
-</div>
+            </div>
 
-</div>
+
+            <div class="kabini-topbar-links">
+
+                <a href="contact.html">Contact Support</a>
+
+                <a href="faq.html">Help Centre</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         MAIN HEADER
+    ========================================= -->
+
+    <header class="kabini-header">
+
+        <div class="kabini-container kabini-header-main">
+
+            <a
+                href="index.html"
+                class="kabini-logo"
+                aria-label="KABINI Home"
+            >
+
+                <img
+                    src="assets/logo/kabini-logo.png"
+                    alt="KABINI Global Marketplace"
+                >
+
+            </a>
+
+
+            <form
+                class="kabini-header-search"
+                action="search.html"
+                method="GET"
+            >
+
+                <label
+                    for="kabiniHeaderSearch"
+                    class="kabini-visually-hidden"
+                >
+                    Search products
+                </label>
+
+                <input
+                    type="search"
+                    id="kabiniHeaderSearch"
+                    name="q"
+                    placeholder="Search products, brands and categories..."
+                >
+
+                <button type="submit" aria-label="Search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+            </form>
+
+
+            <div class="kabini-header-actions">
+
+                <a
+                    href="account.html"
+                    class="kabini-header-action"
+                >
+
+                    <i class="fa-regular fa-user"></i>
+
+                    <span>Account</span>
+
+                </a>
+
+
+                <a
+                    href="wishlist.html"
+                    class="kabini-header-action"
+                >
+
+                    <i class="fa-regular fa-heart"></i>
+
+                    <span>Wishlist</span>
+
+                </a>
+
+
+                <a
+                    href="cart.html"
+                    class="kabini-header-action"
+                >
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <span>Cart</span>
+
+                    <span class="kabini-count" id="cartCount">0</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             PRIMARY NAVIGATION
+        ====================================== -->
+
+        <nav
+            class="kabini-navigation"
+            aria-label="Main navigation"
+        >
+
+            <div class="kabini-container kabini-navigation-inner">
+
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+
+                <a href="categories.html">
+                    Categories
+                </a>
+
+                <a href="product.html">
+                    Shop Products
+                </a>
+
+                <a href="about.html">
+                    About Us
+                </a>
+
+                <a href="contact.html">
+                    Contact Us
+                </a>
+
+                <a href="faq.html">
+                    Help Centre
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================================
+         BREADCRUMB
+    ========================================= -->
+
+    <div class="kabini-container kabini-breadcrumb">
+
+        <div class="kabini-breadcrumb-inner">
+
+            <a href="index.html">Home</a>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <a href="account.html">My Account</a>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <span class="current">Login</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         LOGIN PAGE
+    ========================================= -->
+
+    <main class="kabini-login-page">
+
+        <div class="kabini-container">
+
+            <div class="kabini-login-layout">
+
+
+                <!-- =================================
+                     LOGIN BRAND PANEL
+                ================================== -->
+
+                <section class="kabini-login-brand-panel">
+
+                    <!-- BRAND PANEL CONTINUES IN PART 2 -->
+
+                </section>
+
+
+                <!-- =================================
+                     LOGIN FORM PANEL
+                ================================== -->
+
+                <section class="kabini-login-form-panel">
+
+                    <!-- LOGIN FORM CONTINUES IN PART 2 -->
+
+                </section>
+
+
+            </div>
+
+        </div>
+
+    </main>
+    <!-- LEFT BRAND PANEL -->
+<section class="kabini-login-brand-panel">
+
+    <div class="login-brand-content">
+
+        <a href="index.html" class="login-brand-logo">
+            <img src="assets/logo/kabini-logo.png" alt="KABINI Global Marketplace">
+        </a>
+
+        <span class="login-brand-eyebrow">
+            YOUR MARKETPLACE. YOUR WORLD.
+        </span>
+
+        <h1>
+            Everything You Need.
+            <span>All in One Place.</span>
+        </h1>
+
+        <p class="login-brand-description">
+            Welcome to KABINI Global Marketplace. Sign in to access your
+            account, manage your orders, save your favourite products and
+            enjoy a more convenient shopping experience.
+        </p>
+
+        <div class="login-benefits">
+
+            <div class="login-benefit-item">
+                <span class="login-benefit-icon">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </span>
+
+                <div>
+                    <h3>Manage Your Orders</h3>
+                    <p>Keep track of your shopping activity and purchases.</p>
+                </div>
+            </div>
+
+            <div class="login-benefit-item">
+                <span class="login-benefit-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </span>
+
+                <div>
+                    <h3>Your Favourite Products</h3>
+                    <p>Save products and access your wishlist anytime.</p>
+                </div>
+            </div>
+
+            <div class="login-benefit-item">
+                <span class="login-benefit-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </span>
+
+                <div>
+                    <h3>Personalised Shopping</h3>
+                    <p>Enjoy a shopping experience organised around your account.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="login-brand-bottom">
+            <span class="login-brand-bottom-line"></span>
+            <p>Discover more. Shop smarter. Live better.</p>
+        </div>
+
+    </div>
+
+    <div class="login-decoration login-decoration-one"></div>
+    <div class="login-decoration login-decoration-two"></div>
+    <div class="login-decoration login-decoration-three"></div>
+
+</section>
+
+
+<!-- RIGHT LOGIN FORM PANEL -->
+<section class="kabini-login-form-panel">
+
+    <div class="login-form-container">
+
+        <div class="login-form-heading">
+
+            <span class="login-form-eyebrow">
+                CUSTOMER ACCOUNT
+            </span>
+
+            <h2>Welcome Back</h2>
+
+            <p>
+                Sign in to your KABINI account to continue shopping.
+            </p>
+
+        </div>
+
+
+        <!-- LOGIN STATUS MESSAGE -->
+        <div
+            class="login-alert"
+            id="loginAlert"
+            role="status"
+            aria-live="polite"
+            hidden
+        ></div>
+
+
+        <!-- LOGIN FORM -->
+        <form
+            class="kabini-login-form"
+            id="kabiniLoginForm"
+            novalidate
+        >
+
+            <div class="login-field-group">
+
+                <label for="loginIdentity">
+                    Email Address or Phone Number
+                </label>
+
+                <div class="login-input-wrapper">
+
+                    <span class="login-input-icon">
+                        <i class="fa-regular fa-user"></i>
+                    </span>
+
+                    <input
+                        type="text"
+                        id="loginIdentity"
+                        name="identity"
+                        placeholder="Enter your email or phone number"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+                <small class="login-field-error" id="identityError"></small>
+
+            </div>
+
+
+            <div class="login-field-group">
+
+                <div class="login-password-label-row">
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <a href="contact.html?topic=password-reset">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <div class="login-input-wrapper">
+
+                    <span class="login-input-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="login-password-toggle"
+                        id="toggleLoginPassword"
+                        aria-label="Show password"
+                        aria-pressed="false"
+                    >
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+
+                </div>
+
+                <small class="login-field-error" id="passwordError"></small>
+
+            </div>
+
+
+            <div class="login-form-options">
+
+                <label class="login-remember-label">
+
+                    <input
+                        type="checkbox"
+                        id="rememberLogin"
+                        name="remember"
+                    >
+
+                    <span class="login-custom-checkbox"></span>
+
+                    <span>Remember me</span>
+
+                </label>
+
+                <span class="login-session-note">
+                    Use only on trusted devices
+                </span>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="kabini-login-submit"
+                id="loginSubmitButton"
+            >
+
+                <span>Sign In</span>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+
+            <div class="login-form-divider">
+                <span>NEW TO KABINI?</span>
+            </div>
+
+
+            <a href="register.html" class="kabini-register-link">
+
+                <span>Create Your Account</span>
+
+                <i class="fa-solid fa-user-plus"></i>
+
+            </a>
+
+
+            <div class="login-security-note">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <p>
+                    Your account security matters. Never share your password
+                    or verification details with anyone.
+                </p>
+
+            </div>
+
+        </form>
+
+
+        <div class="login-form-footer">
+
+            <p>
+                Need assistance?
+                <a href="contact.html">Contact KABINI Support</a>
+            </p>
+
+            <p class="login-terms-note">
+                By using KABINI, you acknowledge our
+                <a href="terms.html">Terms and Conditions</a>
+                and
+                <a href="privacy.html">Privacy Policy</a>.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<style>
+/* =========================================
+   KABINI LOGIN PAGE — BRAND PANEL
+========================================= */
+
+.kabini-login-brand-panel {
+    position: relative;
+    overflow: hidden;
+    min-height: 680px;
+    padding: 55px 48px;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    background: linear-gradient(145deg, #071A33 0%, #063C79 65%, #0057B8 100%);
+    border-radius: 18px;
+    isolation: isolate;
+}
+
+.login-brand-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
+}
+
+.login-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 55px;
+}
+
+.login-brand-logo img {
+    display: block;
+    width: 165px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+.login-brand-eyebrow,
+.login-form-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.login-brand-eyebrow {
+    color: #A9D1FF;
+    margin-bottom: 17px;
+}
+
+.login-brand-content h1 {
+    max-width: 430px;
+    margin: 0 0 20px;
+    color: #ffffff;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.17;
+    letter-spacing: -1.5px;
+}
+
+.login-brand-content h1 span {
+    display: block;
+    color: #80B9FF;
+}
+
+.login-brand-description {
+    max-width: 440px;
+    margin: 0 0 36px;
+    color: rgba(255,255,255,.78);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.login-benefits {
+    display: grid;
+    gap: 24px;
+}
+
+.login-benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.login-benefit-icon {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 12px;
+    font-size: 17px;
+}
+
+.login-benefit-item h3 {
+    margin: 1px 0 5px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.login-benefit-item p {
+    margin: 0;
+    color: rgba(255,255,255,.7);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.login-brand-bottom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 42px;
+}
+
+.login-brand-bottom-line {
+    width: 34px;
+    height: 3px;
+    background: #E31B23;
+    border-radius: 5px;
+}
+
+.login-brand-bottom p {
+    margin: 0;
+    color: rgba(255,255,255,.78);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.login-decoration {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.login-decoration-one {
+    width: 340px;
+    height: 340px;
+    right: -150px;
+    top: -110px;
+}
+
+.login-decoration-two {
+    width: 260px;
+    height: 260px;
+    right: -100px;
+    top: -70px;
+}
+
+.login-decoration-three {
+    width: 420px;
+    height: 420px;
+    right: -220px;
+    bottom: -240px;
+    background: rgba(255,255,255,.035);
+}
+
+
+/* =========================================
+   KABINI LOGIN FORM PANEL
+========================================= */
+
+.kabini-login-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 45px 35px;
+    background: #ffffff;
+    border: 1px solid #E9EDF2;
+    border-radius: 18px;
+}
+
+.login-form-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+.login-form-heading {
+    margin-bottom: 30px;
+}
+
+.login-form-eyebrow {
+    margin-bottom: 12px;
+    color: #0057B8;
+}
+
+.login-form-heading h2 {
+    margin: 0 0 10px;
+    color: #071A33;
+    font-family: 'Manrope', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.login-form-heading p {
+    margin: 0;
+    color: #6B7280;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   FORM ALERTS
+========================================= */
+
+.login-alert {
+    margin-bottom: 20px;
+    padding: 13px 15px;
+    color: #9F2424;
+    background: #FFF0F0;
+    border: 1px solid #F5CACA;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.login-alert[hidden] {
+    display: none;
+}
+
+.login-alert.success {
+    color: #176B3A;
+    background: #ECFDF3;
+    border-color: #B7E4C7;
+}
+
+
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
+.kabini-login-form {
+    width: 100%;
+}
+
+.login-field-group {
+    margin-bottom: 23px;
+}
+
+.login-field-group > label,
+.login-password-label-row > label {
+    display: block;
+    margin-bottom: 10px;
+    color: #172033;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.login-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 53px;
+    background: #ffffff;
+    border: 1px solid #DCE2EA;
+    border-radius: 9px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.login-input-wrapper:focus-within {
+    border-color: #0057B8;
+    box-shadow: 0 0 0 3px rgba(0,87,184,.09);
+}
+
+.login-input-icon {
+    width: 46px;
+    flex: 0 0 46px;
+    display: grid;
+    place-items: center;
+    color: #8B96A7;
+    font-size: 15px;
+}
+
+.login-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    height: 51px;
+    padding: 0 12px 0 0;
+    color: #172033;
+    background: transparent;
+    border: 0;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.login-input-wrapper input::placeholder {
+    color: #A0A9B7;
+}
+
+.login-password-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.login-password-label-row a {
+    margin-bottom: 10px;
+    color: #0057B8;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-password-label-row a:hover {
+    color: #E31B23;
+    text-decoration: underline;
+}
+
+.login-password-toggle {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    display: grid;
+    place-items: center;
+    color: #7A8494;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.login-password-toggle:hover {
+    color: #0057B8;
+}
+
+.login-field-error {
+    display: block;
+    min-height: 0;
+    margin-top: 6px;
+    color: #D52A2A;
+    font-size: 11px;
+}
+
+.login-field-error:empty {
+    display: none;
+}
+
+
+/* =========================================
+   REMEMBER ME
+========================================= */
+
+.login-form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 2px 0 25px;
+}
+
+.login-remember-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #475467;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.login-remember-label input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.login-custom-checkbox {
+    position: relative;
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    background: #ffffff;
+    border: 1px solid #C8D0DB;
+    border-radius: 4px;
+}
+
+.login-remember-label input:checked + .login-custom-checkbox {
+    background: #0057B8;
+    border-color: #0057B8;
+}
+
+.login-remember-label input:checked + .login-custom-checkbox::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.login-remember-label input:focus-visible + .login-custom-checkbox {
+    outline: 3px solid rgba(0,87,184,.2);
+}
+
+.login-session-note {
+    color: #98A2B3;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   LOGIN BUTTON
+========================================= */
+
+.kabini-login-submit {
+    width: 100%;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 20px;
+    color: #ffffff;
+    background: #0057B8;
+    border: 0;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.kabini-login-submit:hover {
+    background: #00448F;
+    transform: translateY(-1px);
+}
+
+.kabini-login-submit:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================
+   REGISTER LINK AND DIVIDER
+========================================= */
+
+.login-form-divider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 28px 0 20px;
+}
+
+.login-form-divider::before,
+.login-form-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #E8ECF1;
+}
+
+.login-form-divider span {
+    padding: 0 13px;
+    color: #98A2B3;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.kabini-register-link {
+    width: 100%;
+    min-height: 51px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    color: #0057B8;
+    background: #F2F7FD;
+    border: 1px solid #C9DDF3;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.kabini-register-link:hover {
+    background: #E6F1FE;
+    border-color: #0057B8;
+}
+
+
+/* =========================================
+   SECURITY AND FOOTER NOTES
+========================================= */
+
+.login-security-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 25px;
+    padding: 14px;
+    background: #F7F9FC;
+    border: 1px solid #E9EEF4;
+    border-radius: 9px;
+}
+
+.login-security-note > i {
+    margin-top: 2px;
+    color: #0057B8;
+    font-size: 15px;
+}
+
+.login-security-note p {
+    margin: 0;
+    color: #6B7280;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.login-form-footer {
+    margin-top: 27px;
+    text-align: center;
+}
+
+.login-form-footer p {
+    margin: 0 0 12px;
+    color: #7B8493;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.login-form-footer a {
+    color: #0057B8;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-form-footer a:hover {
+    color: #E31B23;
+    text-decoration: underline;
+}
+
+.login-terms-note {
+    font-size: 10px !important;
+}
+
+
+/* =========================================
+   RESPONSIVE LOGIN DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    .kabini-login-brand-panel {
+        padding: 42px 32px;
+    }
+
+    .kabini-login-form-panel {
+        padding: 40px 25px;
+    }
+
+    .login-brand-content h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 850px) {
+    .kabini-login-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .kabini-login-brand-panel {
+        min-height: auto;
+        padding: 38px 30px;
+    }
+
+    .login-brand-logo {
+        margin-bottom: 30px;
+    }
+
+    .login-brand-content h1 {
+        max-width: 550px;
+        font-size: 36px;
+    }
+
+    .login-brand-description {
+        max-width: 600px;
+    }
+
+    .login-benefits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .login-brand-bottom {
+        margin-top: 30px;
+    }
+
+    .kabini-login-form-panel {
+        padding: 40px 25px;
+    }
+}
+
+@media (max-width: 560px) {
+    .kabini-login-brand-panel {
+        padding: 30px 23px;
+        border-radius: 13px;
+    }
+
+    .login-brand-logo {
+        margin-bottom: 25px;
+    }
+
+    .login-brand-logo img {
+        width: 140px;
+    }
+
+    .login-brand-content h1 {
+        font-size: 31px;
+    }
+
+    .login-brand-description {
+        font-size: 12px;
+    }
+
+    .login-benefits {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .login-benefit-icon {
+        width: 39px;
+        height: 39px;
+        flex-basis: 39px;
+    }
+
+    .kabini-login-form-panel {
+        padding: 32px 19px;
+        border-radius: 13px;
+    }
+
+    .login-form-heading h2 {
+        font-size: 29px;
+    }
+
+    .login-form-options {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .login-session-note {
+        padding-left: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kabini-login-submit,
+    .login-input-wrapper,
+    .kabini-register-link {
+        transition: none;
+    }
+}
+</style>
+<script>
+/* =========================================
+   KABINI LOGIN PAGE ENGINE
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    "use strict";
+
+    const loginForm = document.getElementById("kabiniLoginForm");
+    const identityInput = document.getElementById("loginIdentity");
+    const passwordInput = document.getElementById("loginPassword");
+    const rememberInput = document.getElementById("rememberLogin");
+    const togglePassword = document.getElementById("toggleLoginPassword");
+    const submitButton = document.getElementById("loginSubmitButton");
+    const loginAlert = document.getElementById("loginAlert");
+
+    const identityError = document.getElementById("identityError");
+    const passwordError = document.getElementById("passwordError");
+
+    if (!loginForm) return;
+
+
+    /* =====================================
+       SAFE LOCAL STORAGE HELPERS
+    ===================================== */
+
+    function readStorage(key) {
+        try {
+            return localStorage.getItem(key);
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function writeStorage(key, value) {
+        try {
+            localStorage.setItem(key, value);
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
+
+
+    /* =====================================
+       REMEMBER-ME PREFERENCE
+       Stores preference only, never password
+    ===================================== */
+
+    const savedPreference = readStorage("kabiniRememberLogin");
+
+    if (savedPreference === "true") {
+        rememberInput.checked = true;
+    }
+
+
+    rememberInput.addEventListener("change", function () {
+
+        if (this.checked) {
+            writeStorage("kabiniRememberLogin", "true");
+        } else {
+            try {
+                localStorage.removeItem("kabiniRememberLogin");
+            } catch (error) {
+                // Storage may be unavailable.
+            }
+        }
+
+    });
+
+
+    /* =====================================
+       PASSWORD VISIBILITY
+    ===================================== */
+
+    togglePassword.addEventListener("click", function () {
+
+        const passwordVisible = passwordInput.type === "text";
+
+        passwordInput.type = passwordVisible ? "password" : "text";
+
+        this.setAttribute(
+            "aria-label",
+            passwordVisible ? "Show password" : "Hide password"
+        );
+
+        this.setAttribute(
+            "aria-pressed",
+            String(!passwordVisible)
+        );
+
+        const icon = this.querySelector("i");
+
+        if (icon) {
+            icon.className = passwordVisible
+                ? "fa-regular fa-eye"
+                : "fa-regular fa-eye-slash";
+        }
+
+    });
+
+
+    /* =====================================
+       ALERT HANDLER
+    ===================================== */
+
+    function showAlert(message, type) {
+
+        loginAlert.textContent = message;
+
+        loginAlert.classList.remove("success");
+
+        if (type === "success") {
+            loginAlert.classList.add("success");
+        }
+
+        loginAlert.hidden = false;
+
+    }
+
+
+    function hideAlert() {
+
+        loginAlert.textContent = "";
+        loginAlert.classList.remove("success");
+        loginAlert.hidden = true;
+
+    }
+
+
+    /* =====================================
+       FIELD ERROR HANDLING
+    ===================================== */
+
+    function clearErrors() {
+
+        identityError.textContent = "";
+        passwordError.textContent = "";
+
+        identityInput.removeAttribute("aria-invalid");
+        passwordInput.removeAttribute("aria-invalid");
+
+    }
+
+
+    function setFieldError(input, errorElement, message) {
+
+        errorElement.textContent = message;
+
+        input.setAttribute("aria-invalid", "true");
+
+    }
+
+
+    /* =====================================
+       INPUT VALIDATION
+    ===================================== */
+
+    function validateIdentity(value) {
+
+        const identity = value.trim();
+
+        if (!identity) {
+            return "Enter your email address or phone number.";
+        }
+
+        if (identity.length < 5) {
+            return "Please enter a valid email address or phone number.";
+        }
+
+        if (identity.includes("@")) {
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(identity)) {
+                return "Enter a valid email address.";
+            }
+
+        } else {
+
+            const phonePattern = /^\+?[0-9\s()-]{7,20}$/;
+
+            if (!phonePattern.test(identity)) {
+                return "Enter a valid phone number.";
+            }
+
+        }
+
+        return "";
+
+    }
+
+
+    function validatePassword(value) {
+
+        if (!value) {
+            return "Enter your password.";
+        }
+
+        return "";
+
+    }
+
+
+    /* =====================================
+       LIVE FIELD ERROR CLEARING
+    ===================================== */
+
+    identityInput.addEventListener("input", function () {
+
+        identityError.textContent = "";
+        identityInput.removeAttribute("aria-invalid");
+
+        hideAlert();
+
+    });
+
+
+    passwordInput.addEventListener("input", function () {
+
+        passwordError.textContent = "";
+        passwordInput.removeAttribute("aria-invalid");
+
+        hideAlert();
+
+    });
+
+
+    /* =====================================
+       LOGIN FORM SUBMISSION
+    ===================================== */
+
+    loginForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        clearErrors();
+        hideAlert();
+
+        const identity = identityInput.value.trim();
+        const password = passwordInput.value;
+
+        const identityMessage = validateIdentity(identity);
+        const passwordMessage = validatePassword(password);
+
+        let isValid = true;
+
+        if (identityMessage) {
+
+            setFieldError(
+                identityInput,
+                identityError,
+                identityMessage
+            );
+
+            isValid = false;
+
+        }
+
+        if (passwordMessage) {
+
+            setFieldError(
+                passwordInput,
+                passwordError,
+                passwordMessage
+            );
+
+            isValid = false;
+
+        }
+
+        if (!isValid) {
+
+            showAlert(
+                "Please correct the highlighted fields and try again.",
+                "error"
+            );
+
+            const firstInvalidField = loginForm.querySelector(
+                '[aria-invalid="true"]'
+            );
+
+            if (firstInvalidField) {
+                firstInvalidField.focus();
+            }
+
+            return;
+
+        }
+
+
+        /*
+         * FRONTEND DEMONSTRATION ONLY.
+         *
+         * No authentication server is connected.
+         * No password is saved.
+         * No login session is created.
+         */
+
+        showAlert(
+            "Your details passed the basic form checks, but KABINI account authentication is not connected yet. Please try again after the secure login service has been configured.",
+            "error"
+        );
+
+    });
+
+
+    /* =====================================
+       PREVENT ACCIDENTAL PASSWORD STORAGE
+    ===================================== */
+
+    window.addEventListener("pagehide", function () {
+
+        passwordInput.value = "";
+
+    });
+
+});
+</script>
+<!-- =========================================
+     KABINI LOGIN PAGE FOOTER
+========================================= -->
+
+<footer class="kabini-footer">
+
+    <div class="kabini-container">
+
+        <div class="kabini-footer-main">
+
+            <div class="kabini-footer-brand">
+
+                <a href="index.html" class="kabini-footer-logo">
+                    <img
+                        src="assets/logo/kabini-logo.png"
+                        alt="KABINI Global Marketplace"
+                        loading="lazy"
+                    >
+                </a>
+
+                <p>
+                    KABINI Global Marketplace connects shoppers with products
+                    across electronics, computing, home appliances, fashion,
+                    power solutions and more.
+                </p>
+
+                <div class="kabini-footer-socials">
+
+                    <a href="https://instagram.com/YOUR_KABINI_USERNAME"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="https://wa.me/234XXXXXXXXXX"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+
+                    <a href="contact.html"
+                       aria-label="Contact KABINI">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="kabini-footer-column">
+
+                <h3>Shop KABINI</h3>
+
+                <ul>
+                    <li><a href="product.html">All Products</a></li>
+                    <li><a href="categories.html">All Categories</a></li>
+                    <li><a href="product.html?category=electronics">Electronics</a></li>
+                    <li><a href="product.html?category=computing">Computing</a></li>
+                    <li><a href="product.html?category=power">Power Solutions</a></li>
+                </ul>
+
+            </div>
+
+
+            <div class="kabini-footer-column">
+
+                <h3>Customer Service</h3>
+
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="faq.html">Frequently Asked Questions</a></li>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="cart.html">Shopping Cart</a></li>
+                    <li><a href="wishlist.html">My Wishlist</a></li>
+                </ul>
+
+            </div>
+
+
+            <div class="kabini-footer-column">
+
+                <h3>About KABINI</h3>
+
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="terms.html">Terms and Conditions</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="contact.html">Business Enquiries</a></li>
+                    <li><a href="login.html">Customer Login</a></li>
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="kabini-footer-bottom">
+
+            <p>
+                &copy; <span id="kabiniCurrentYear">2026</span>
+                KABINI Global Marketplace. All rights reserved.
+            </p>
+
+            <div class="kabini-footer-payment">
+
+                <span>Shopping made simple</span>
+
+                <i class="fa-solid fa-lock"></i>
+
+                <span>Secure shopping experience</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================
+     MOBILE BOTTOM NAVIGATION
+========================================= -->
+
+<nav class="kabini-mobile-bottom-nav" aria-label="Mobile navigation">
+
+    <a href="index.html" class="mobile-nav-item">
+
+        <i class="fa-solid fa-house"></i>
+
+        <span>Home</span>
+
+    </a>
+
+
+    <a href="categories.html" class="mobile-nav-item">
+
+        <i class="fa-solid fa-layer-group"></i>
+
+        <span>Categories</span>
+
+    </a>
+
+
+    <a href="search.html" class="mobile-nav-item">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <span>Search</span>
+
+    </a>
+
+
+    <a href="cart.html" class="mobile-nav-item">
+
+        <span class="mobile-nav-icon-wrapper">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            <span id="mobileCartCount">0</span>
+
+        </span>
+
+        <span>Cart</span>
+
+    </a>
+
+
+    <a href="account.html" class="mobile-nav-item active">
+
+        <i class="fa-regular fa-user"></i>
+
+        <span>Account</span>
+
+    </a>
+
+</nav>
+
+
+<!-- =========================================
+     LOGIN PAGE SHARED SCRIPTS
+========================================= -->
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/wishlist.js"></script>
+
+
+<!-- =========================================
+     LOGIN PAGE INITIALISATION
+========================================= -->
 
 <script>
 
-function login(){
+document.addEventListener("DOMContentLoaded", function () {
 
-let email=document.getElementById("email").value;
-let password=document.getElementById("password").value;
+    "use strict";
 
-let user=JSON.parse(localStorage.getItem("kabiniUser"));
+    /* Current year */
 
-if(!user){
-alert("No account found. Please register first.");
-return;
-}
+    const yearElement = document.getElementById("kabiniCurrentYear");
 
-if(email===user.email && password==="1234"){
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
 
-localStorage.setItem("kabiniLoggedIn","true");
 
-alert("Login Successful");
+    /* Cart count */
 
-window.location.href="account.html";
+    function updateLoginCartCount() {
 
-}else{
+        let cart = [];
 
-alert("Invalid login details");
+        try {
+            cart = JSON.parse(localStorage.getItem("kabiniCart")) || [];
+        } catch (error) {
+            cart = [];
+        }
 
-}
+        if (!Array.isArray(cart)) {
+            cart = [];
+        }
 
-}
+        const totalQuantity = cart.reduce(function (total, item) {
 
-function goRegister(){
-window.location.href="register.html";
-}
+            const quantity = Number(item.quantity) || 0;
+
+            return total + Math.max(0, quantity);
+
+        }, 0);
+
+        const desktopCount = document.getElementById("cartCount");
+        const mobileCount = document.getElementById("mobileCartCount");
+
+        if (desktopCount) {
+            desktopCount.textContent = totalQuantity;
+        }
+
+        if (mobileCount) {
+            mobileCount.textContent = totalQuantity;
+        }
+
+    }
+
+    updateLoginCartCount();
+
+
+    /* Keep cart count updated across browser tabs */
+
+    window.addEventListener("storage", function (event) {
+
+        if (event.key === "kabiniCart") {
+            updateLoginCartCount();
+        }
+
+    });
+
+});
 
 </script>
+
+
+<!-- =========================================
+     LOGIN PAGE DOCUMENT END
+========================================= -->
 
 </body>
 </html>
