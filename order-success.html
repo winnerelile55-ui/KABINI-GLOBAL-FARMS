@@ -1,0 +1,2705 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Your KABINI Global Marketplace order confirmation and purchase summary.">
+
+    <meta name="theme-color" content="#0057B8">
+
+    <title>Order Confirmation | KABINI Global Marketplace</title>
+
+    <link rel="icon" type="image/png" href="assets/logo/kabini-logo.png">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- MAIN WEBSITE STYLESHEETS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+    /* =========================================
+       KABINI ORDER SUCCESS PAGE
+    ========================================= */
+
+    :root {
+        --kabini-blue: #0057B8;
+        --kabini-blue-dark: #00448F;
+        --kabini-blue-light: #EAF3FF;
+        --kabini-red: #E31B23;
+        --kabini-navy: #071A33;
+        --kabini-white: #FFFFFF;
+        --kabini-bg: #F4F6F8;
+        --kabini-text: #172033;
+        --kabini-muted: #6B7280;
+        --kabini-border: #E5EAF0;
+        --kabini-success: #168447;
+        --kabini-success-bg: #EAF8F0;
+        --kabini-warning: #A66A00;
+        --kabini-warning-bg: #FFF7E5;
+
+        --order-shadow: 0 12px 40px rgba(7, 26, 51, .07);
+        --order-radius: 14px;
+        --order-transition: all .25s ease;
+    }
+
+
+    /* =========================================
+       BASE STYLES
+    ========================================= */
+
+    .kabini-order-page,
+    .kabini-order-page * {
+        box-sizing: border-box;
+    }
+
+    .kabini-order-page {
+        width: 100%;
+        min-height: 600px;
+        padding: 35px 0 75px;
+        background: var(--kabini-bg);
+        color: var(--kabini-text);
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .kabini-order-container {
+        width: min(1180px, calc(100% - 36px));
+        margin: 0 auto;
+    }
+
+    .kabini-order-page a {
+        text-decoration: none;
+    }
+
+    .kabini-order-page button {
+        font-family: inherit;
+    }
+
+
+    /* =========================================
+       BREADCRUMB
+    ========================================= */
+
+    .kabini-order-breadcrumb {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-bottom: 28px;
+        color: var(--kabini-muted);
+        font-size: 12px;
+    }
+
+    .kabini-order-breadcrumb a {
+        color: var(--kabini-blue);
+        font-weight: 700;
+    }
+
+    .kabini-order-breadcrumb i {
+        color: #AAB3C0;
+        font-size: 9px;
+    }
+
+    .kabini-order-breadcrumb span {
+        color: var(--kabini-text);
+        font-weight: 700;
+    }
+
+
+    /* =========================================
+       ORDER SUCCESS HERO
+    ========================================= */
+
+    .order-success-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 48px 30px;
+        margin-bottom: 25px;
+        text-align: center;
+        background: var(--kabini-white);
+        border: 1px solid var(--kabini-border);
+        border-radius: var(--order-radius);
+        box-shadow: var(--order-shadow);
+    }
+
+    .order-success-icon {
+        width: 82px;
+        height: 82px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 22px;
+        color: var(--kabini-success);
+        background: var(--kabini-success-bg);
+        border: 1px solid #C9EAD6;
+        border-radius: 50%;
+        font-size: 34px;
+    }
+
+    .order-success-hero h1 {
+        margin: 0 0 12px;
+        color: var(--kabini-navy);
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(25px, 4vw, 36px);
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+    .order-success-hero > p {
+        max-width: 610px;
+        margin: 0 auto;
+        color: var(--kabini-muted);
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .order-success-hero strong {
+        color: var(--kabini-success);
+    }
+
+
+    /* =========================================
+       ORDER REFERENCE
+    ========================================= */
+
+    .order-reference-card {
+        max-width: 530px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin: 28px auto 0;
+        padding: 16px 19px;
+        background: #F7F9FC;
+        border: 1px dashed #C9D5E4;
+        border-radius: 10px;
+        text-align: left;
+    }
+
+    .order-reference-details {
+        min-width: 0;
+    }
+
+    .order-reference-details span {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--kabini-muted);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .order-reference-details strong {
+        display: block;
+        overflow-wrap: anywhere;
+        color: var(--kabini-navy);
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .order-reference-copy {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        display: grid;
+        place-items: center;
+        color: var(--kabini-blue);
+        background: #FFFFFF;
+        border: 1px solid var(--kabini-border);
+        border-radius: 9px;
+        cursor: pointer;
+        transition: var(--order-transition);
+    }
+
+    .order-reference-copy:hover {
+        color: #FFFFFF;
+        background: var(--kabini-blue);
+        border-color: var(--kabini-blue);
+    }
+
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+
+    @media (max-width: 600px) {
+
+        .kabini-order-page {
+            padding: 24px 0 55px;
+        }
+
+        .kabini-order-container {
+            width: calc(100% - 24px);
+        }
+
+        .order-success-hero {
+            padding: 35px 18px;
+        }
+
+        .order-success-icon {
+            width: 70px;
+            height: 70px;
+            font-size: 29px;
+        }
+
+        .order-success-hero > p {
+            font-size: 12px;
+        }
+
+        .order-reference-card {
+            padding: 13px;
+        }
+
+        .order-reference-details strong {
+            font-size: 13px;
+        }
+
+    }
+/* =========================================
+   ORDER STATUS BANNER
+========================================= */
+
+.order-status-banner {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 25px;
+    margin-bottom: 25px;
+    background: #FFFFFF;
+    border: 1px solid var(--kabini-border);
+    border-left: 4px solid var(--kabini-warning);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(7,26,51,.035);
+}
+
+.order-status-banner.is-success {
+    border-left-color: var(--kabini-success);
+}
+
+.order-status-banner.is-warning {
+    border-left-color: var(--kabini-warning);
+}
+
+.order-status-banner.is-error {
+    border-left-color: var(--kabini-red);
+}
+
+.order-status-icon {
+    width: 49px;
+    height: 49px;
+    flex: 0 0 49px;
+    display: grid;
+    place-items: center;
+    color: var(--kabini-warning);
+    background: var(--kabini-warning-bg);
+    border-radius: 50%;
+    font-size: 19px;
+}
+
+.order-status-banner.is-success .order-status-icon {
+    color: var(--kabini-success);
+    background: var(--kabini-success-bg);
+}
+
+.order-status-banner.is-error .order-status-icon {
+    color: var(--kabini-red);
+    background: #FFF0F0;
+}
+
+.order-status-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.order-status-label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--kabini-muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.order-status-content h2 {
+    margin: 0 0 5px;
+    color: var(--kabini-navy);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.order-status-content p {
+    margin: 0;
+    color: var(--kabini-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.order-status-badge {
+    padding: 8px 12px;
+    color: var(--kabini-warning);
+    background: var(--kabini-warning-bg);
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.order-status-banner.is-success .order-status-badge {
+    color: var(--kabini-success);
+    background: var(--kabini-success-bg);
+}
+
+.order-status-banner.is-error .order-status-badge {
+    color: var(--kabini-red);
+    background: #FFF0F0;
+}
+
+
+/* =========================================
+   MAIN DETAILS LAYOUT
+========================================= */
+
+.order-success-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    gap: 23px;
+}
+
+.order-success-main-column {
+    display: grid;
+    gap: 22px;
+}
+
+.order-success-sidebar {
+    display: grid;
+    gap: 22px;
+}
+
+.order-details-card {
+    min-width: 0;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid var(--kabini-border);
+    border-radius: var(--order-radius);
+    box-shadow: 0 5px 20px rgba(7,26,51,.035);
+}
+
+.order-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--kabini-border);
+}
+
+.order-section-eyebrow {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--kabini-blue);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.order-card-heading h2,
+.order-next-steps-card > h2 {
+    margin: 0;
+    color: var(--kabini-navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.order-heading-icon {
+    color: #A4B2C4;
+    font-size: 20px;
+}
+
+.order-item-count {
+    padding: 7px 10px;
+    color: var(--kabini-blue);
+    background: var(--kabini-blue-light);
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   ORDER ITEMS
+========================================= */
+
+.success-order-items {
+    display: grid;
+    gap: 16px;
+}
+
+.order-loading-state {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 0;
+    color: var(--kabini-muted);
+    font-size: 12px;
+}
+
+.order-loading-state i {
+    color: var(--kabini-blue);
+}
+
+.success-order-item {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #EDF0F4;
+}
+
+.success-order-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.success-order-item-image {
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #F7F9FC;
+    border: 1px solid var(--kabini-border);
+    border-radius: 9px;
+}
+
+.success-order-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.success-order-item-image i {
+    color: #AAB4C2;
+    font-size: 23px;
+}
+
+.success-order-item-info {
+    min-width: 0;
+}
+
+.success-order-item-info h3 {
+    margin: 0 0 7px;
+    color: var(--kabini-text);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.success-order-item-info p {
+    margin: 0;
+    color: var(--kabini-muted);
+    font-size: 11px;
+}
+
+.success-order-item-price {
+    color: var(--kabini-navy);
+    font-size: 13px;
+    font-weight: 800;
+    text-align: right;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   CUSTOMER DETAILS
+========================================= */
+
+.order-customer-grid,
+.order-payment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 18px;
+}
+
+.order-customer-field,
+.order-payment-field {
+    min-width: 0;
+}
+
+.order-customer-field > span,
+.order-payment-field > span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--kabini-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.order-customer-field strong,
+.order-payment-field strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--kabini-text);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.order-customer-full {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   PAYMENT NOTICE
+========================================= */
+
+.order-payment-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 23px;
+    padding: 14px;
+    color: #76510C;
+    background: #FFF8E9;
+    border: 1px solid #F2E2B9;
+    border-radius: 9px;
+}
+
+.order-payment-notice i {
+    margin-top: 2px;
+    font-size: 14px;
+}
+
+.order-payment-notice p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   ORDER TOTALS
+========================================= */
+
+.order-total-lines {
+    display: grid;
+    gap: 17px;
+}
+
+.order-total-line,
+.order-total-grand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.order-total-line span {
+    color: var(--kabini-muted);
+    font-size: 12px;
+}
+
+.order-total-line strong {
+    color: var(--kabini-text);
+    font-size: 12px;
+    font-weight: 800;
+    text-align: right;
+}
+
+.order-total-divider {
+    height: 1px;
+    background: var(--kabini-border);
+}
+
+.order-total-grand {
+    align-items: flex-start;
+}
+
+.order-total-grand span {
+    color: var(--kabini-navy);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.order-total-grand strong {
+    color: var(--kabini-blue);
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: right;
+}
+
+.order-total-footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid var(--kabini-border);
+}
+
+.order-total-footer i {
+    margin-top: 2px;
+    color: var(--kabini-blue);
+    font-size: 14px;
+}
+
+.order-total-footer p {
+    margin: 0;
+    color: var(--kabini-muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   NEXT STEPS
+========================================= */
+
+.order-next-steps-card > h2 {
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--kabini-border);
+}
+
+.order-next-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 21px;
+}
+
+.order-next-step:last-child {
+    margin-bottom: 0;
+}
+
+.order-next-step-number {
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    display: grid;
+    place-items: center;
+    color: var(--kabini-blue);
+    background: var(--kabini-blue-light);
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.order-next-step h3 {
+    margin: 2px 0 5px;
+    color: var(--kabini-text);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.order-next-step p {
+    margin: 0;
+    color: var(--kabini-muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   ORDER ACTIONS
+========================================= */
+
+.order-success-actions {
+    margin-top: 25px;
+    padding: 27px;
+    background: #FFFFFF;
+    border: 1px solid var(--kabini-border);
+    border-radius: var(--order-radius);
+    text-align: center;
+}
+
+.order-actions-heading h2 {
+    margin: 0 0 8px;
+    color: var(--kabini-navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.order-actions-heading p {
+    margin: 0;
+    color: var(--kabini-muted);
+    font-size: 12px;
+}
+
+.order-action-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.order-action-primary,
+.order-action-secondary {
+    min-height: 47px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 19px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: var(--order-transition);
+}
+
+.order-action-primary {
+    color: #FFFFFF;
+    background: var(--kabini-blue);
+}
+
+.order-action-primary:hover {
+    color: #FFFFFF;
+    background: var(--kabini-blue-dark);
+    transform: translateY(-2px);
+}
+
+.order-action-secondary {
+    color: var(--kabini-blue);
+    background: #FFFFFF;
+    border-color: #C9DDF3;
+}
+
+.order-action-secondary:hover {
+    background: var(--kabini-blue-light);
+    border-color: var(--kabini-blue);
+}
+
+
+/* =========================================
+   RESPONSIVE ORDER DETAILS
+========================================= */
+
+@media (max-width: 950px) {
+
+    .order-success-layout {
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 16px;
+    }
+
+    .order-details-card {
+        padding: 19px;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .order-success-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .order-success-sidebar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+}
+
+@media (max-width: 560px) {
+
+    .order-status-banner {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 17px;
+    }
+
+    .order-status-content {
+        flex-basis: calc(100% - 70px);
+    }
+
+    .order-status-badge {
+        margin-left: 67px;
+    }
+
+    .order-success-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .order-details-card {
+        padding: 17px;
+    }
+
+    .order-customer-grid,
+    .order-payment-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .success-order-item {
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .success-order-item-image {
+        width: 60px;
+        height: 60px;
+    }
+
+    .success-order-item-price {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .order-success-actions {
+        padding: 22px 16px;
+    }
+
+    .order-action-buttons {
+        flex-direction: column;
+    }
+
+    .order-action-primary,
+    .order-action-secondary {
+        width: 100%;
+    }
+
+}
+/* =========================================
+   ORDER SUCCESS PAGE FOOTER
+========================================= */
+
+.kabini-footer {
+    background: #071A33;
+    color: #FFFFFF;
+    margin-top: 65px;
+    padding: 55px 5% 20px;
+}
+
+.kabini-footer-main {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.kabini-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.kabini-logo-mark {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    background: #0057B8;
+    border-radius: 9px;
+    color: #FFFFFF;
+    font-size: 23px;
+}
+
+.kabini-footer-brand p {
+    max-width: 340px;
+    margin: 20px 0;
+    color: #B9C5D6;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.kabini-footer-socials {
+    display: flex;
+    gap: 11px;
+}
+
+.kabini-footer-socials a {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.kabini-footer-socials a:hover {
+    background: #0057B8;
+    transform: translateY(-3px);
+}
+
+.kabini-footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.kabini-footer-column h3 {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 5px 0 8px;
+    color: #FFFFFF;
+}
+
+.kabini-footer-column a {
+    color: #B9C5D6;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.kabini-footer-column a:hover {
+    color: #FFFFFF;
+}
+
+.kabini-footer-bottom {
+    max-width: 1400px;
+    margin: 45px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.13);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    color: #B9C5D6;
+    font-size: 12px;
+}
+
+.kabini-footer-payment {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+
+/* =========================================
+   MOBILE BOTTOM NAVIGATION
+========================================= */
+
+.kabini-mobile-bottom-nav {
+    display: none;
+}
+
+.kabini-mobile-nav-item.active {
+    color: #0057B8;
+}
+
+.kabini-mobile-nav-icon {
+    position: relative;
+}
+
+.kabini-mobile-cart-count {
+    position: absolute;
+    top: -9px;
+    right: -12px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #E31B23;
+    color: #FFFFFF;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   RESPONSIVE FOOTER
+========================================= */
+
+@media (max-width: 900px) {
+    .kabini-footer-main {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+    }
+}
+
+@media (max-width: 600px) {
+    .kabini-footer {
+        padding: 40px 20px 100px;
+    }
+
+    .kabini-footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 18px;
+    }
+
+    .kabini-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .kabini-footer-brand p {
+        max-width: 100%;
+    }
+
+    .kabini-footer-column h3 {
+        font-size: 13px;
+    }
+
+    .kabini-footer-column a {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .kabini-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        line-height: 1.7;
+        margin-top: 30px;
+    }
+
+    .kabini-mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 999;
+        height: 66px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        background: #FFFFFF;
+        border-top: 1px solid #E5E7EB;
+        box-shadow: 0 -4px 18px rgba(7,26,51,0.08);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .kabini-mobile-nav-item {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        color: #6B7280;
+        text-decoration: none;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .kabini-mobile-nav-item > i,
+    .kabini-mobile-nav-icon > i {
+        font-size: 18px;
+    }
+
+    .kabini-mobile-nav-item.active {
+        color: #0057B8;
+    }
+
+    body {
+        padding-bottom: 66px;
+    }
+}
+    </style>
+
+</head>
+
+<script>
+/* =========================================
+   KABINI ORDER SUCCESS ENGINE
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    "use strict";
+
+
+    /* =====================================
+       DOM REFERENCES
+    ===================================== */
+
+    const elements = {
+        orderReference: document.getElementById("successOrderReference"),
+        copyReference: document.getElementById("copyOrderReference"),
+
+        statusBanner: document.getElementById("orderStatusBanner"),
+        statusIcon: document.getElementById("orderStatusIcon"),
+        statusLabel: document.getElementById("orderStatusLabel"),
+        statusTitle: document.getElementById("orderStatusTitle"),
+        statusDescription: document.getElementById("orderStatusDescription"),
+        statusBadge: document.getElementById("orderStatusBadge"),
+
+        itemCount: document.getElementById("successItemCount"),
+        orderItems: document.getElementById("successOrderItems"),
+
+        customerName: document.getElementById("successCustomerName"),
+        customerPhone: document.getElementById("successCustomerPhone"),
+        customerEmail: document.getElementById("successCustomerEmail"),
+        customerLocation: document.getElementById("successCustomerLocation"),
+        customerAddress: document.getElementById("successCustomerAddress"),
+
+        paymentMethod: document.getElementById("successPaymentMethod"),
+        paymentStatus: document.getElementById("successPaymentStatus"),
+        transactionReference: document.getElementById("successTransactionReference"),
+
+        subtotal: document.getElementById("successSubtotal"),
+        deliveryFee: document.getElementById("successDeliveryFee"),
+        discount: document.getElementById("successDiscount"),
+        grandTotal: document.getElementById("successGrandTotal"),
+
+        invoiceLink: document.getElementById("successInvoiceLink")
+    };
+
+
+    /* =====================================
+       SAFE STORAGE
+    ===================================== */
+
+    function readStorage(key) {
+
+        try {
+
+            const value = localStorage.getItem(key);
+
+            return value ? JSON.parse(value) : null;
+
+        } catch (error) {
+
+            return null;
+
+        }
+
+    }
+
+
+    /* =====================================
+       URL PARAMETERS
+    ===================================== */
+
+    const urlParams = new URLSearchParams(window.location.search);
+
+    const requestedOrderId =
+        urlParams.get("order") ||
+        urlParams.get("orderId") ||
+        urlParams.get("reference") ||
+        "";
+
+
+    /* =====================================
+       ORDER NORMALISATION
+    ===================================== */
+
+    function getOrderReference(order) {
+
+        if (!order || typeof order !== "object") {
+            return "";
+        }
+
+        return String(
+            order.orderId ||
+            order.orderID ||
+            order.orderNumber ||
+            order.orderReference ||
+            order.reference ||
+            order.id ||
+            ""
+        ).trim();
+
+    }
+
+
+    function getOrderDate(order) {
+
+        return (
+            order.orderDate ||
+            order.createdAt ||
+            order.date ||
+            order.created_at ||
+            ""
+        );
+
+    }
+
+
+    function getOrderItems(order) {
+
+        if (!order || typeof order !== "object") {
+            return [];
+        }
+
+        const possibleItems = [
+            order.items,
+            order.cart,
+            order.products,
+            order.orderItems,
+            order.order_items
+        ];
+
+        for (const candidate of possibleItems) {
+
+            if (Array.isArray(candidate)) {
+                return candidate;
+            }
+
+        }
+
+        return [];
+
+    }
+
+
+    function getCustomer(order) {
+
+        if (!order || typeof order !== "object") {
+            return {};
+        }
+
+        return (
+            order.customer ||
+            order.shippingAddress ||
+            order.deliveryAddress ||
+            order.billingAddress ||
+            order.address ||
+            {}
+        );
+
+    }
+
+
+    function getPayment(order) {
+
+        if (!order || typeof order !== "object") {
+            return {};
+        }
+
+        return order.payment || order.paymentDetails || {};
+
+    }
+
+
+    /* =====================================
+       COLLECT AVAILABLE ORDERS
+    ===================================== */
+
+    function collectOrders() {
+
+        const keys = [
+            "kabiniOrders",
+            "kabiniOrderHistory",
+            "kabiniLastOrder",
+            "kabiniCheckoutOrder",
+            "kabiniOrderData",
+            "kabiniRecentOrder"
+        ];
+
+        const collected = [];
+
+        keys.forEach(function (key) {
+
+            const stored = readStorage(key);
+
+            if (!stored) {
+                return;
+            }
+
+            if (Array.isArray(stored)) {
+
+                stored.forEach(function (order) {
+
+                    if (order && typeof order === "object") {
+                        collected.push(order);
+                    }
+
+                });
+
+            } else if (typeof stored === "object") {
+
+                if (Array.isArray(stored.orders)) {
+
+                    stored.orders.forEach(function (order) {
+
+                        if (order && typeof order === "object") {
+                            collected.push(order);
+                        }
+
+                    });
+
+                } else if (
+                    stored.order &&
+                    typeof stored.order === "object"
+                ) {
+
+                    collected.push(stored.order);
+
+                } else {
+
+                    collected.push(stored);
+
+                }
+
+            }
+
+        });
+
+        return collected;
+
+    }
+
+
+    /* =====================================
+       FIND ORDER
+    ===================================== */
+
+    function findOrder() {
+
+        const orders = collectOrders();
+
+        if (!orders.length) {
+            return null;
+        }
+
+        if (requestedOrderId) {
+
+            return orders.find(function (order) {
+
+                return getOrderReference(order) === requestedOrderId;
+
+            }) || null;
+
+        }
+
+        /*
+         * Without an order reference in the URL,
+         * use the most recent available order record.
+         */
+
+        return orders[0];
+
+    }
+
+
+    /* =====================================
+       CURRENCY FORMATTER
+    ===================================== */
+
+    const nairaFormatter = new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        maximumFractionDigits: 0
+    });
+
+
+    function formatMoney(amount) {
+
+        const numericAmount = Number(amount);
+
+        if (!Number.isFinite(numericAmount)) {
+            return "Not available";
+        }
+
+        return nairaFormatter.format(numericAmount);
+
+    }
+
+
+    function formatDate(dateValue) {
+
+        if (!dateValue) {
+            return "Not available";
+        }
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Not available";
+        }
+
+        return new Intl.DateTimeFormat("en-NG", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }).format(date);
+
+    }
+
+
+    /* =====================================
+       SAFE TEXT HELPERS
+    ===================================== */
+
+    function getValue(object, keys, fallback) {
+
+        if (!object || typeof object !== "object") {
+            return fallback;
+        }
+
+        for (const key of keys) {
+
+            const value = object[key];
+
+            if (
+                value !== undefined &&
+                value !== null &&
+                String(value).trim() !== ""
+            ) {
+                return value;
+            }
+
+        }
+
+        return fallback;
+
+    }
+
+
+    function setText(element, value, fallback) {
+
+        if (!element) {
+            return;
+        }
+
+        element.textContent =
+            value === undefined ||
+            value === null ||
+            String(value).trim() === ""
+                ? fallback
+                : String(value);
+
+    }
+
+
+    /* =====================================
+       ORDER STATUS
+    ===================================== */
+
+    function getStatus(order) {
+
+        const payment = getPayment(order);
+
+        return String(
+            getValue(order, [
+                "status",
+                "orderStatus",
+                "order_status"
+            ], getValue(payment, [
+                "status",
+                "paymentStatus",
+                "payment_status"
+            ], "pending"))
+        ).toLowerCase().trim();
+
+    }
+
+
+    function updateOrderStatus(order) {
+
+        const status = getStatus(order);
+
+        let config = {
+            type: "warning",
+            icon: "fa-clock",
+            label: "ORDER STATUS",
+            title: "Order Received",
+            description: "Your order record is available. Payment and fulfilment must be verified separately.",
+            badge: "Pending"
+        };
+
+
+        if (
+            ["paid", "confirmed", "processing", "completed", "delivered"].includes(status)
+        ) {
+
+            config = {
+                type: "success",
+                icon: "fa-circle-check",
+                label: "ORDER STATUS",
+                title: "Order Confirmed",
+                description: "The saved order record indicates confirmation. Check your order details for the latest information.",
+                badge: "Confirmed"
+            };
+
+        } else if (
+            ["cancelled", "canceled", "failed", "rejected"].includes(status)
+        ) {
+
+            config = {
+                type: "error",
+                icon: "fa-circle-exclamation",
+                label: "ORDER STATUS",
+                title: "Order Requires Attention",
+                description: "The saved order record indicates a problem. Please contact KABINI support for assistance.",
+                badge: "Attention Required"
+            };
+
+        }
+
+
+        elements.statusBanner.classList.remove(
+            "is-success",
+            "is-warning",
+            "is-error"
+        );
+
+        elements.statusBanner.classList.add("is-" + config.type);
+
+        elements.statusIcon.innerHTML =
+            '<i class="fa-solid ' + config.icon + '"></i>';
+
+        setText(elements.statusLabel, config.label, "ORDER STATUS");
+        setText(elements.statusTitle, config.title, "Order Received");
+        setText(elements.statusDescription, config.description, "");
+        setText(elements.statusBadge, config.badge, "Pending");
+
+    }
+
+
+    /* =====================================
+       CUSTOMER DETAILS
+    ===================================== */
+
+    function renderCustomer(order) {
+
+        const customer = getCustomer(order);
+
+        const fullName = getValue(customer, [
+            "fullName",
+            "fullname",
+            "name",
+            "customerName"
+        ], getValue(order, [
+            "customerName",
+            "fullName",
+            "name"
+        ], "Not available"));
+
+        const phone = getValue(customer, [
+            "phone",
+            "phoneNumber",
+            "telephone",
+            "mobile"
+        ], getValue(order, [
+            "phone",
+            "phoneNumber"
+        ], "Not available"));
+
+        const email = getValue(customer, [
+            "email",
+            "emailAddress"
+        ], getValue(order, [
+            "email",
+            "customerEmail"
+        ], "Not available"));
+
+        const state = getValue(customer, ["state"], "");
+        const city = getValue(customer, ["city"], "");
+
+        const location = [city, state]
+            .filter(Boolean)
+            .join(", ");
+
+        const address = getValue(customer, [
+            "street",
+            "addressLine",
+            "address",
+            "deliveryAddress",
+            "fullAddress"
+        ], "Not available");
+
+        setText(elements.customerName, fullName, "Not available");
+        setText(elements.customerPhone, phone, "Not available");
+        setText(elements.customerEmail, email, "Not available");
+
+        setText(
+            elements.customerLocation,
+            location,
+            "Not available"
+        );
+
+        setText(
+            elements.customerAddress,
+            address,
+            "Not available"
+        );
+
+    }
+
+
+    /* =====================================
+       PAYMENT DETAILS
+    ===================================== */
+
+    function renderPayment(order) {
+
+        const payment = getPayment(order);
+
+        const method = getValue(payment, [
+            "method",
+            "paymentMethod",
+            "provider",
+            "channel"
+        ], getValue(order, [
+            "paymentMethod",
+            "payment_method"
+        ], "Not available"));
+
+        const paymentStatus = getValue(payment, [
+            "status",
+            "paymentStatus",
+            "payment_status"
+        ], getValue(order, [
+            "paymentStatus",
+            "payment_status"
+        ], "Awaiting verification"));
+
+        const transactionReference = getValue(payment, [
+            "transactionReference",
+            "transactionId",
+            "reference",
+            "transaction_id"
+        ], getValue(order, [
+            "transactionReference",
+            "transactionId"
+        ], "Not available"));
+
+        setText(elements.paymentMethod, method, "Not available");
+
+        setText(
+            elements.paymentStatus,
+            paymentStatus,
+            "Awaiting verification"
+        );
+
+        setText(
+            elements.transactionReference,
+            transactionReference,
+            "Not available"
+        );
+
+    }
+
+
+    /* =====================================
+       ORDER TOTALS
+    ===================================== */
+
+    function renderTotals(order) {
+
+        const totals = order.totals || order.summary || {};
+
+        const subtotal = getValue(order, [
+            "subtotal",
+            "subTotal",
+            "itemsTotal"
+        ], getValue(totals, [
+            "subtotal",
+            "subTotal"
+        ], 0));
+
+        const delivery = getValue(order, [
+            "deliveryFee",
+            "shippingFee",
+            "shipping"
+        ], getValue(totals, [
+            "deliveryFee",
+            "shippingFee"
+        ], null));
+
+        const discount = getValue(order, [
+            "discount",
+            "discountAmount"
+        ], getValue(totals, [
+            "discount",
+            "discountAmount"
+        ], 0));
+
+        const total = getValue(order, [
+            "total",
+            "grandTotal",
+            "totalAmount",
+            "amount"
+        ], getValue(totals, [
+            "total",
+            "grandTotal",
+            "totalAmount"
+        ], null));
+
+
+        setText(
+            elements.subtotal,
+            formatMoney(subtotal),
+            formatMoney(0)
+        );
+
+        setText(
+            elements.deliveryFee,
+            delivery === null ? "To be confirmed" : formatMoney(delivery),
+            "To be confirmed"
+        );
+
+        setText(
+            elements.discount,
+            formatMoney(discount),
+            formatMoney(0)
+        );
+
+        setText(
+            elements.grandTotal,
+            total === null ? "Not available" : formatMoney(total),
+            "Not available"
+        );
+
+    }
+
+
+    /* =====================================
+       ORDER REFERENCE
+    ===================================== */
+
+    function renderReference(order) {
+
+        const reference = getOrderReference(order);
+
+        setText(
+            elements.orderReference,
+            reference,
+            "Reference unavailable"
+        );
+
+        if (reference) {
+
+            elements.copyReference.disabled = false;
+
+            elements.copyReference.addEventListener("click", async function () {
+
+                try {
+
+                    await navigator.clipboard.writeText(reference);
+
+                    const originalIcon = this.innerHTML;
+
+                    this.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+                    this.setAttribute("aria-label", "Order reference copied");
+
+                    setTimeout(function () {
+                        elements.copyReference.innerHTML = originalIcon;
+                        elements.copyReference.setAttribute(
+                            "aria-label",
+                            "Copy order reference"
+                        );
+                    }, 1600);
+
+                } catch (error) {
+
+                    window.prompt("Copy your order reference:", reference);
+
+                }
+
+            });
+
+        }
+
+        if (elements.invoiceLink && reference) {
+
+            elements.invoiceLink.href =
+                "invoice.html?order=" + encodeURIComponent(reference);
+
+        }
+
+    }
+
+
+    /* =====================================
+       ORDER ITEMS
+    ===================================== */
+
+    function renderItems(order) {
+
+        const items = getOrderItems(order);
+
+        elements.orderItems.innerHTML = "";
+
+        if (!items.length) {
+
+            elements.orderItems.textContent =
+                "No order items were found in the saved order record.";
+
+            setText(elements.itemCount, "0 Items", "0 Items");
+
+            return;
+
+        }
+
+        const fragment = document.createDocumentFragment();
+
+        let totalQuantity = 0;
+
+        items.forEach(function (item) {
+
+            const quantity = Math.max(
+                1,
+                Number(item.quantity || item.qty || 1)
+            );
+
+            totalQuantity += quantity;
+
+            const productName = getValue(item, [
+                "name",
+                "title",
+                "productName",
+                "product_name"
+            ], "KABINI Product");
+
+            const price = Number(
+                getValue(item, [
+                    "price",
+                    "unitPrice",
+                    "sellingPrice"
+                ], 0)
+            ) || 0;
+
+            const lineTotal = Number(
+                getValue(item, [
+                    "lineTotal",
+                    "totalPrice",
+                    "subtotal"
+                ], price * quantity)
+            ) || 0;
+
+            const image = getValue(item, [
+                "image",
+                "imageUrl",
+                "thumbnail",
+                "productImage"
+            ], "");
+
+            const article = document.createElement("article");
+
+            article.className = "success-order-item";
+
+
+            const imageContainer = document.createElement("div");
+
+            imageContainer.className = "success-order-item-image";
+
+
+            if (
+                typeof image === "string" &&
+                /^https?:\/\//i.test(image)
+            ) {
+
+                const img = document.createElement("img");
+
+                img.src = image;
+                img.alt = productName;
+                img.loading = "lazy";
+
+                img.addEventListener("error", function () {
+
+                    imageContainer.innerHTML =
+                        '<i class="fa-solid fa-box-open"></i>';
+
+                });
+
+                imageContainer.appendChild(img);
+
+            } else {
+
+                imageContainer.innerHTML =
+                    '<i class="fa-solid fa-box-open"></i>';
+
+            }
+
+
+            const info = document.createElement("div");
+
+            info.className = "success-order-item-info";
+
+
+            const name = document.createElement("h3");
+
+            name.textContent = productName;
+
+
+            const quantityText = document.createElement("p");
+
+            quantityText.textContent = "Quantity: " + quantity;
+
+
+            info.appendChild(name);
+            info.appendChild(quantityText);
+
+
+            const priceElement = document.createElement("strong");
+
+            priceElement.className = "success-order-item-price";
+            priceElement.textContent = formatMoney(lineTotal);
+
+
+            article.appendChild(imageContainer);
+            article.appendChild(info);
+            article.appendChild(priceElement);
+
+            fragment.appendChild(article);
+
+        });
+
+
+        elements.orderItems.appendChild(fragment);
+
+        setText(
+            elements.itemCount,
+            totalQuantity + (totalQuantity === 1 ? " Item" : " Items"),
+            "0 Items"
+        );
+
+    }
+
+
+    /* =====================================
+       NO ORDER RECORD
+    ===================================== */
+
+    function showMissingOrder() {
+
+        setText(
+            elements.orderReference,
+            "Order record not found",
+            "Order record not found"
+        );
+
+        elements.copyReference.disabled = true;
+
+        elements.statusBanner.classList.add("is-error");
+
+        elements.statusIcon.innerHTML =
+            '<i class="fa-solid fa-circle-exclamation"></i>';
+
+        setText(
+            elements.statusTitle,
+            "Order Information Unavailable",
+            "Order Information Unavailable"
+        );
+
+        setText(
+            elements.statusDescription,
+            "We could not locate a saved order record. This page cannot confirm that an order was placed or payment was received.",
+            ""
+        );
+
+        setText(
+            elements.statusBadge,
+            "Not Found",
+            "Not Found"
+        );
+
+        elements.orderItems.textContent =
+            "No order information is currently available.";
+
+        setText(elements.itemCount, "0 Items", "0 Items");
+
+        setText(elements.customerName, "Not available", "Not available");
+        setText(elements.customerPhone, "Not available", "Not available");
+        setText(elements.customerEmail, "Not available", "Not available");
+        setText(elements.customerLocation, "Not available", "Not available");
+        setText(elements.customerAddress, "Not available", "Not available");
+
+        setText(elements.paymentMethod, "Not available", "Not available");
+        setText(elements.paymentStatus, "Not verified", "Not verified");
+        setText(elements.transactionReference, "Not available", "Not available");
+
+        setText(elements.subtotal, "Not available", "Not available");
+        setText(elements.deliveryFee, "Not available", "Not available");
+        setText(elements.discount, "Not available", "Not available");
+        setText(elements.grandTotal, "Not available", "Not available");
+
+        if (elements.invoiceLink) {
+            elements.invoiceLink.href = "invoice.html";
+        }
+
+    }
+
+
+    /* =====================================
+       INITIALISE ORDER PAGE
+    ===================================== */
+
+    const order = findOrder();
+
+    if (!order) {
+
+        showMissingOrder();
+
+        return;
+
+    }
+
+
+    renderReference(order);
+    renderItems(order);
+    renderCustomer(order);
+    renderPayment(order);
+    renderTotals(order);
+    updateOrderStatus(order);
+
+
+    /* =====================================
+       ORDER DATE
+    ===================================== */
+
+    const orderDate = getOrderDate(order);
+
+    if (orderDate) {
+
+        const dateElement = document.createElement("p");
+
+        dateElement.className = "order-date-display";
+
+        dateElement.textContent =
+            "Order date: " + formatDate(orderDate);
+
+        const hero = document.querySelector(".order-success-hero");
+
+        if (hero) {
+            hero.appendChild(dateElement);
+        }
+
+    }
+
+});
+</script>
+<body>
+
+
+<!-- =========================================
+     TOP INFORMATION BAR
+========================================= -->
+
+<div class="kabini-topbar">
+
+    <div class="kabini-container">
+
+        <div class="kabini-topbar-left">
+
+            <span>
+                <i class="fa-solid fa-truck-fast"></i>
+                Your shopping journey continues with KABINI
+            </span>
+
+        </div>
+
+        <div class="kabini-topbar-right">
+
+            <a href="faq.html">Help Centre</a>
+
+            <a href="contact.html">Contact Us</a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     MAIN HEADER
+========================================= -->
+
+<header class="kabini-header">
+
+    <div class="kabini-container">
+
+        <div class="kabini-header-inner">
+
+            <a href="index.html" class="kabini-logo">
+
+                <img
+                    src="assets/logo/kabini-logo.png"
+                    alt="KABINI Global Marketplace"
+                >
+
+            </a>
+
+
+            <form class="kabini-search-form" action="search.html" method="GET">
+
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="Search products, brands and categories..."
+                    aria-label="Search products"
+                >
+
+                <button type="submit" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </form>
+
+
+            <div class="kabini-header-actions">
+
+                <a href="account.html" class="kabini-header-action">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Account</span>
+                </a>
+
+                <a href="wishlist.html" class="kabini-header-action">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>Wishlist</span>
+                </a>
+
+                <a href="cart.html" class="kabini-header-action">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Cart</span>
+                    <span id="cartCount">0</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================
+     PRIMARY NAVIGATION
+========================================= -->
+
+<nav class="kabini-main-nav">
+
+    <div class="kabini-container">
+
+        <div class="kabini-main-nav-inner">
+
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="categories.html">
+                <i class="fa-solid fa-layer-group"></i>
+                Categories
+            </a>
+
+            <a href="product.html">
+                <i class="fa-solid fa-store"></i>
+                Shop Products
+            </a>
+
+            <a href="about.html">
+                About Us
+            </a>
+
+            <a href="contact.html">
+                Contact Us
+            </a>
+
+            <a href="faq.html">
+                Help Centre
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================================
+     ORDER SUCCESS MAIN CONTENT
+========================================= -->
+
+<main class="kabini-order-page">
+
+    <div class="kabini-order-container">
+
+        <div class="kabini-order-breadcrumb">
+
+            <a href="index.html">Home</a>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <a href="cart.html">Cart</a>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <span>Order Confirmation</span>
+
+        </div>
+
+
+        <section class="order-success-hero">
+
+            <div class="order-success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h1>Thank You for Choosing KABINI!</h1>
+
+            <p>
+                Your order information is being checked. Please review the
+                order reference and confirmation details below. An order
+                confirmation does not by itself mean payment has been verified.
+            </p>
+
+            <div class="order-reference-card">
+
+                <div class="order-reference-details">
+
+                    <span>Order Reference</span>
+
+                    <strong id="successOrderReference">
+                        Checking order information...
+                    </strong>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="order-reference-copy"
+                    id="copyOrderReference"
+                    aria-label="Copy order reference"
+                    title="Copy order reference"
+                    disabled
+                >
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ORDER DETAILS CONTINUE IN PART 2 -->
+
+    </div>
+
+</main>
+<!-- =========================================
+     ORDER STATUS BANNER
+========================================= -->
+
+<section class="order-status-banner" id="orderStatusBanner">
+
+    <div class="order-status-icon" id="orderStatusIcon">
+        <i class="fa-solid fa-clock"></i>
+    </div>
+
+    <div class="order-status-content">
+
+        <span class="order-status-label" id="orderStatusLabel">
+            ORDER STATUS
+        </span>
+
+        <h2 id="orderStatusTitle">
+            Checking Order Status
+        </h2>
+
+        <p id="orderStatusDescription">
+            Retrieving the latest available information for this order.
+        </p>
+
+    </div>
+
+    <span class="order-status-badge" id="orderStatusBadge">
+        Checking
+    </span>
+
+</section>
+
+
+<!-- =========================================
+     ORDER DETAILS LAYOUT
+========================================= -->
+
+<div class="order-success-layout">
+
+    <div class="order-success-main-column">
+
+        <!-- ORDER ITEMS -->
+
+        <section class="order-details-card">
+
+            <div class="order-card-heading">
+
+                <div>
+                    <span class="order-section-eyebrow">PURCHASE SUMMARY</span>
+                    <h2>Items in Your Order</h2>
+                </div>
+
+                <span class="order-item-count" id="successItemCount">
+                    0 Items
+                </span>
+
+            </div>
+
+
+            <div class="success-order-items" id="successOrderItems">
+
+                <div class="order-loading-state">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <span>Loading order items...</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER INFORMATION -->
+
+        <section class="order-details-card">
+
+            <div class="order-card-heading">
+
+                <div>
+                    <span class="order-section-eyebrow">DELIVERY INFORMATION</span>
+                    <h2>Customer Details</h2>
+                </div>
+
+                <i class="fa-solid fa-user-check order-heading-icon"></i>
+
+            </div>
+
+
+            <div class="order-customer-grid">
+
+                <div class="order-customer-field">
+
+                    <span>Full Name</span>
+
+                    <strong id="successCustomerName">
+                        Not available
+                    </strong>
+
+                </div>
+
+
+                <div class="order-customer-field">
+
+                    <span>Phone Number</span>
+
+                    <strong id="successCustomerPhone">
+                        Not available
+                    </strong>
+
+                </div>
+
+
+                <div class="order-customer-field">
+
+                    <span>Email Address</span>
+
+                    <strong id="successCustomerEmail">
+                        Not available
+                    </strong>
+
+                </div>
+
+
+                <div class="order-customer-field">
+
+                    <span>Delivery Location</span>
+
+                    <strong id="successCustomerLocation">
+                        Not available
+                    </strong>
+
+                </div>
+
+
+                <div class="order-customer-field order-customer-full">
+
+                    <span>Delivery Address</span>
+
+                    <strong id="successCustomerAddress">
+                        Not available
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAYMENT INFORMATION -->
+
+        <section class="order-details-card">
+
+            <div class="order-card-heading">
+
+                <div>
+                    <span class="order-section-eyebrow">PAYMENT SUMMARY</span>
+                    <h2>Payment Information</h2>
+                </div>
+
+                <i class="fa-solid fa-credit-card order-heading-icon"></i>
+
+            </div>
+
+
+            <div class="order-payment-grid">
+
+                <div class="order-payment-field">
+
+                    <span>Payment Method</span>
+
+                    <strong id="successPaymentMethod">
+                        Not available
+                    </strong>
+
+                </div>
+
+
+                <div class="order-payment-field">
+
+                    <span>Payment Status</span>
+
+                    <strong id="successPaymentStatus">
+                        Awaiting verification
+                    </strong>
+
+                </div>
+
+
+                <div class="order-payment-field">
+
+                    <span>Transaction Reference</span>
+
+                    <strong id="successTransactionReference">
+                        Not available
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="order-payment-notice">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <p>
+                    Payment confirmation must come from KABINI's verified
+                    payment provider or backend system. This page does not
+                    independently verify transactions.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- =====================================
+         ORDER TOTAL SIDEBAR
+    ====================================== -->
+
+    <aside class="order-success-sidebar">
+
+        <section class="order-details-card order-total-card">
+
+            <div class="order-card-heading">
+
+                <div>
+                    <span class="order-section-eyebrow">ORDER BREAKDOWN</span>
+                    <h2>Order Summary</h2>
+                </div>
+
+            </div>
+
+
+            <div class="order-total-lines">
+
+                <div class="order-total-line">
+
+                    <span>Subtotal</span>
+
+                    <strong id="successSubtotal">
+                        ₦0
+                    </strong>
+
+                </div>
+
+
+                <div class="order-total-line">
+
+                    <span>Delivery Fee</span>
+
+                    <strong id="successDeliveryFee">
+                        To be confirmed
+                    </strong>
+
+                </div>
+
+
+                <div class="order-total-line">
+
+                    <span>Discount</span>
+
+                    <strong id="successDiscount">
+                        ₦0
+                    </strong>
+
+                </div>
+
+
+                <div class="order-total-divider"></div>
+
+
+                <div class="order-total-grand">
+
+                    <span>Total Amount</span>
+
+                    <strong id="successGrandTotal">
+                        ₦0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="order-total-footer">
+
+                <i class="fa-solid fa-receipt"></i>
+
+                <p>
+                    Your order summary is based on the information available
+                    in your saved checkout record.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ORDER NEXT STEPS -->
+
+        <section class="order-details-card order-next-steps-card">
+
+            <h2>What Happens Next?</h2>
+
+            <div class="order-next-step">
+
+                <span class="order-next-step-number">1</span>
+
+                <div>
+                    <h3>Order Review</h3>
+                    <p>Your order information is reviewed.</p>
+                </div>
+
+            </div>
+
+
+            <div class="order-next-step">
+
+                <span class="order-next-step-number">2</span>
+
+                <div>
+                    <h3>Payment Verification</h3>
+                    <p>Payment is confirmed through the payment provider.</p>
+                </div>
+
+            </div>
+
+
+            <div class="order-next-step">
+
+                <span class="order-next-step-number">3</span>
+
+                <div>
+                    <h3>Order Processing</h3>
+                    <p>Confirmed orders can proceed to fulfilment.</p>
+                </div>
+
+            </div>
+
+
+            <div class="order-next-step">
+
+                <span class="order-next-step-number">4</span>
+
+                <div>
+                    <h3>Delivery Updates</h3>
+                    <p>Delivery information is provided when available.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </aside>
+
+</div>
+
+
+<!-- =========================================
+     ORDER ACTIONS
+========================================= -->
+
+<section class="order-success-actions">
+
+    <div class="order-actions-heading">
+
+        <h2>Continue Shopping with KABINI</h2>
+
+        <p>
+            Explore more products or review your order information.
+        </p>
+
+    </div>
+
+
+    <div class="order-action-buttons">
+
+        <a href="product.html" class="order-action-primary">
+
+            <i class="fa-solid fa-bag-shopping"></i>
+
+            Continue Shopping
+
+        </a>
+
+
+        <a href="invoice.html" class="order-action-secondary" id="successInvoiceLink">
+
+            <i class="fa-solid fa-file-invoice"></i>
+
+            View Invoice
+
+        </a>
+
+
+        <a href="account.html" class="order-action-secondary">
+
+            <i class="fa-regular fa-user"></i>
+
+            My Account
+
+        </a>
+
+    </div>
+
+</section>
