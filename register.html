@@ -1,198 +1,5376 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kabini LTD | Register</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<head>
+
+    <!-- =====================================================
+         KABINI GLOBAL MARKETPLACE
+         CUSTOMER REGISTRATION PAGE
+    ====================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta name="theme-color" content="#0057B8">
+
+    <meta name="description"
+          content="Create your KABINI Global Marketplace account. Discover products, manage your shopping experience and access your customer account.">
+
+    <meta name="robots" content="index, follow">
+
+    <title>Create Your Account | KABINI Global Marketplace</title>
+
+
+    <!-- =====================================================
+         FAVICON
+    ====================================================== -->
+
+    <link rel="icon"
+          type="image/png"
+          href="assets/logo/kabini-logo.png">
+
+
+    <!-- =====================================================
+         GOOGLE FONTS
+    ====================================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+
+    <!-- =====================================================
+         FONT AWESOME
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- =====================================================
+         KABINI SHARED STYLESHEETS
+    ====================================================== -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/components.css">
+
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <link rel="stylesheet" href="css/animations.css">
+
+
+    <!-- =====================================================
+         REGISTRATION PAGE DESIGN FOUNDATION
+    ====================================================== -->
+
+    <style>
+
+        :root {
+
+            --register-primary: #0057B8;
+
+            --register-primary-dark: #00438F;
+
+            --register-secondary: #E31B23;
+
+            --register-navy: #071A33;
+
+            --register-white: #FFFFFF;
+
+            --register-background: #F4F6F8;
+
+            --register-text: #172033;
+
+            --register-muted: #6B7280;
+
+            --register-border: #E2E8F0;
+
+            --register-success: #15803D;
+
+            --register-warning: #D97706;
+
+            --register-danger: #DC2626;
+
+            --register-radius: 12px;
+
+            --register-shadow:
+                0 12px 35px rgba(7, 26, 51, .07);
+
+        }
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body.kabini-register-page {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            background: var(--register-background);
+
+            color: var(--register-text);
+
+            font-family: "DM Sans", sans-serif;
+
+            -webkit-font-smoothing: antialiased;
+
+        }
+
+
+        .register-page-shell {
+
+            width: 100%;
+
+            min-height: 100vh;
+
+            overflow: hidden;
+
+        }
+
+
+        .register-container {
+
+            width: min(1180px, calc(100% - 40px));
+
+            margin: 0 auto;
+
+        }
+
+
+        .register-main {
+
+            padding: 35px 0 55px;
+
+        }
+
+
+        .register-breadcrumb {
+
+            display: flex;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 9px;
+
+            margin-bottom: 25px;
+
+            color: var(--register-muted);
+
+            font-size: 12px;
+
+        }
+
+
+        .register-breadcrumb a {
+
+            color: var(--register-primary);
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+        }
+
+
+        .register-breadcrumb a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        .register-breadcrumb i {
+
+            font-size: 9px;
+
+            color: #9CA3AF;
+
+        }
+
+
+        /* =================================================
+           REGISTRATION HEADER
+        ================================================== */
+
+        .register-header {
+
+            width: 100%;
+
+            background: var(--register-white);
+
+            border-bottom: 1px solid var(--register-border);
+
+            position: relative;
+
+            z-index: 100;
+
+        }
+
+
+        .register-header-main {
+
+            min-height: 76px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 25px;
+
+        }
+
+
+        .register-brand {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            text-decoration: none;
+
+            flex-shrink: 0;
+
+        }
+
+
+        .register-brand img {
+
+            width: 145px;
+
+            height: auto;
+
+            max-height: 55px;
+
+            object-fit: contain;
+
+        }
+
+
+        .register-header-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 23px;
+
+        }
+
+
+        .register-header-help {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: var(--register-muted);
+
+            font-size: 12px;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+        }
+
+
+        .register-header-help i {
+
+            color: var(--register-primary);
+
+            font-size: 15px;
+
+        }
+
+
+        .register-header-login {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            min-height: 39px;
+
+            padding: 0 17px;
+
+            border: 1px solid var(--register-primary);
+
+            border-radius: 7px;
+
+            color: var(--register-primary);
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            text-decoration: none;
+
+            transition: .2s ease;
+
+        }
+
+
+        .register-header-login:hover {
+
+            background: var(--register-primary);
+
+            color: var(--register-white);
+
+        }
+
+
+        /* =================================================
+           TRUST STRIP
+        ================================================== */
+
+        .register-trust-strip {
+
+            background: var(--register-navy);
+
+            color: var(--register-white);
+
+        }
+
+
+        .register-trust-inner {
+
+            min-height: 35px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 30px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .register-trust-item {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: rgba(255,255,255,.82);
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+        }
+
+
+        .register-trust-item i {
+
+            color: #75B9FF;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =================================================
+           PAGE INTRODUCTION
+        ================================================== */
+
+        .register-intro {
+
+            text-align: center;
+
+            max-width: 650px;
+
+            margin: 0 auto 30px;
+
+        }
+
+
+        .register-intro-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 7px 13px;
+
+            margin-bottom: 13px;
+
+            background: #E8F2FF;
+
+            color: var(--register-primary);
+
+            border-radius: 30px;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: .6px;
+
+        }
+
+
+        .register-intro h1 {
+
+            margin: 0 0 12px;
+
+            color: var(--register-navy);
+
+            font-family: "Montserrat", sans-serif;
+
+            font-size: clamp(25px, 4vw, 36px);
+
+            font-weight: 900;
+
+            line-height: 1.2;
+
+        }
+
+
+        .register-intro p {
+
+            max-width: 530px;
+
+            margin: 0 auto;
+
+            color: var(--register-muted);
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+        }
+
+
+        /* =================================================
+           RESPONSIVE FOUNDATION
+        ================================================== */
+
+        @media (max-width: 700px) {
+
+            .register-container {
+
+                width: calc(100% - 28px);
+
+            }
+
+            .register-header-main {
+
+                min-height: 65px;
+
+            }
+
+            .register-brand img {
+
+                width: 118px;
+
+            }
+
+            .register-header-right {
+
+                gap: 10px;
+
+            }
+
+            .register-header-help {
+
+                display: none;
+
+            }
+
+            .register-header-login {
+
+                min-height: 35px;
+
+                padding: 0 12px;
+
+                font-size: 11px;
+
+            }
+
+            .register-trust-inner {
+
+                gap: 12px 18px;
+
+                padding: 9px 0;
+
+            }
+
+            .register-trust-item {
+
+                font-size: 9px;
+
+            }
+
+            .register-main {
+
+                padding-top: 23px;
+
+            }
+
+        }
+
+
+        @media (max-width: 380px) {
+
+            .register-trust-inner {
+
+                justify-content: flex-start;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="kabini-register-page" id="registerPageTop">
+
+
+<div class="register-page-shell">
+
+
+    <!-- =====================================================
+         REGISTRATION HEADER
+    ====================================================== -->
+
+    <header class="register-header">
+
+        <div class="register-container">
+
+            <div class="register-header-main">
+
+
+                <!-- KABINI LOGO -->
+
+                <a href="index.html"
+                   class="register-brand"
+                   aria-label="KABINI homepage">
+
+                    <img src="assets/logo/kabini-logo.png"
+                         alt="KABINI Global Marketplace">
+
+                </a>
+
+
+                <!-- HEADER ACTIONS -->
+
+                <div class="register-header-right">
+
+                    <a href="contact.html"
+                       class="register-header-help">
+
+                        <i class="fas fa-headset"></i>
+
+                        Need Help?
+
+                    </a>
+
+
+                    <a href="login.html"
+                       class="register-header-login">
+
+                        <i class="fas fa-sign-in-alt"></i>
+
+                        Sign In
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TRUST STRIP -->
+
+        <div class="register-trust-strip">
+
+            <div class="register-container">
+
+                <div class="register-trust-inner">
+
+                    <span class="register-trust-item">
+
+                        <i class="fas fa-user-shield"></i>
+
+                        Account Protection
+
+                    </span>
+
+
+                    <span class="register-trust-item">
+
+                        <i class="fas fa-shopping-bag"></i>
+
+                        Marketplace Access
+
+                    </span>
+
+
+                    <span class="register-trust-item">
+
+                        <i class="fas fa-headset"></i>
+
+                        Customer Support
+
+                    </span>
+
+
+                    <span class="register-trust-item">
+
+                        <i class="fas fa-globe-africa"></i>
+
+                        Nigeria & Beyond
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         REGISTRATION MAIN CONTENT
+    ====================================================== -->
+
+    <main class="register-main" id="registerMainContent">
+
+        <div class="register-container">
+
+
+            <!-- BREADCRUMB -->
+
+            <nav class="register-breadcrumb"
+                 aria-label="Breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <i class="fas fa-chevron-right"></i>
+
+                <span>Create Account</span>
+
+            </nav>
+
+
+
+            <!-- PAGE INTRODUCTION -->
+
+            <section class="register-intro">
+
+                <div class="register-intro-badge">
+
+                    <i class="fas fa-user-plus"></i>
+
+                    JOIN THE KABINI MARKETPLACE
+
+                </div>
+
+
+                <h1>Create Your KABINI Account</h1>
+
+
+                <p>
+                    Join KABINI Global Marketplace and create your
+                    customer account. Manage your shopping activities,
+                    save products, and access your personal marketplace
+                    dashboard.
+                </p>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 PART 2 CONTINUES HERE
+            ================================================== -->
+            <!-- =========================================================
+     KABINI REGISTRATION PAGE — PART 2
+     MAIN REGISTRATION LAYOUT & CUSTOMER FORM
+========================================================= -->
 
 <style>
 
-:root{
---green:#0B3D2E;
---gold:#D4AF37;
---dark:#050505;
---light:#f5f7fb;
---white:#ffffff;
---shadow:0 15px 40px rgba(0,0,0,.12);
-}
+    /* =====================================================
+       REGISTRATION CONTENT GRID
+    ===================================================== */
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-}
+    .register-content-grid {
 
-body{
-background:
-linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
-url('https://images.unsplash.com/photo-1521791136064-7986c2920216');
-background-size:cover;
-background-position:center;
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-}
+        display: grid;
 
-/* ================= REGISTER BOX ================= */
+        grid-template-columns: .88fr 1.12fr;
 
-.register-box{
-width:100%;
-max-width:450px;
-background:white;
-padding:35px;
-border-radius:20px;
-box-shadow:var(--shadow);
-text-align:center;
-}
+        gap: 25px;
 
-.register-box img{
-width:80px;
-height:80px;
-border-radius:50%;
-margin-bottom:10px;
-}
+        align-items: stretch;
 
-.register-box h2{
-color:var(--green);
-margin-bottom:20px;
-font-weight:900;
-}
+        max-width: 1050px;
 
-.input-box{
-text-align:left;
-margin-bottom:15px;
-}
+        margin: 0 auto;
 
-.input-box label{
-font-weight:600;
-font-size:14px;
-}
+    }
 
-.input-box input{
-width:100%;
-padding:14px;
-margin-top:6px;
-border-radius:10px;
-border:1px solid #ddd;
-}
 
-.btn{
-width:100%;
-padding:15px;
-border:none;
-border-radius:12px;
-font-weight:700;
-cursor:pointer;
-margin-top:10px;
-}
+    /* =====================================================
+       WELCOME PANEL
+    ===================================================== */
 
-.btn-green{
-background:var(--green);
-color:white;
-}
+    .register-welcome-panel {
 
-.btn-gold{
-background:var(--gold);
-color:black;
-}
+        position: relative;
 
-.link{
-margin-top:15px;
-font-size:14px;
-}
+        overflow: hidden;
 
-.link a{
-color:var(--green);
-text-decoration:none;
-font-weight:700;
-}
+        min-height: 650px;
 
-/* ================= MOBILE ================= */
+        padding: 35px 30px;
 
-@media(max-width:500px){
-.register-box{
-margin:20px;
-}
-}
+        background:
+            linear-gradient(
+                145deg,
+                rgba(7,26,51,.98),
+                rgba(0,87,184,.96)
+            );
+
+        border-radius: 15px;
+
+        color: #FFFFFF;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: space-between;
+
+    }
+
+
+    .register-welcome-panel::before {
+
+        content: "";
+
+        position: absolute;
+
+        width: 280px;
+
+        height: 280px;
+
+        border: 1px solid rgba(255,255,255,.12);
+
+        border-radius: 50%;
+
+        top: -100px;
+
+        right: -100px;
+
+    }
+
+
+    .register-welcome-panel::after {
+
+        content: "";
+
+        position: absolute;
+
+        width: 220px;
+
+        height: 220px;
+
+        border: 1px solid rgba(255,255,255,.09);
+
+        border-radius: 50%;
+
+        bottom: -90px;
+
+        left: -90px;
+
+    }
+
+
+    .register-welcome-content,
+    .register-welcome-bottom {
+
+        position: relative;
+
+        z-index: 2;
+
+    }
+
+
+    .register-welcome-label {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+        padding: 8px 12px;
+
+        background: rgba(255,255,255,.12);
+
+        border: 1px solid rgba(255,255,255,.16);
+
+        border-radius: 30px;
+
+        color: #FFFFFF;
+
+        font-size: 10px;
+
+        font-weight: 800;
+
+        letter-spacing: .7px;
+
+        text-transform: uppercase;
+
+    }
+
+
+    .register-welcome-label i {
+
+        color: #8CC8FF;
+
+    }
+
+
+    .register-welcome-panel h2 {
+
+        margin: 25px 0 14px;
+
+        color: #FFFFFF;
+
+        font-family: "Montserrat", sans-serif;
+
+        font-size: clamp(24px, 3vw, 32px);
+
+        font-weight: 900;
+
+        line-height: 1.25;
+
+    }
+
+
+    .register-welcome-description {
+
+        margin: 0;
+
+        color: rgba(255,255,255,.77);
+
+        font-size: 13px;
+
+        line-height: 1.9;
+
+    }
+
+
+    /* =====================================================
+       ACCOUNT BENEFITS
+    ===================================================== */
+
+    .register-benefits {
+
+        display: grid;
+
+        gap: 21px;
+
+        margin-top: 35px;
+
+    }
+
+
+    .register-benefit {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 13px;
+
+    }
+
+
+    .register-benefit-icon {
+
+        width: 39px;
+
+        height: 39px;
+
+        flex-shrink: 0;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        background: rgba(255,255,255,.13);
+
+        border: 1px solid rgba(255,255,255,.15);
+
+        border-radius: 9px;
+
+        color: #FFFFFF;
+
+        font-size: 15px;
+
+    }
+
+
+    .register-benefit-content h3 {
+
+        margin: 1px 0 5px;
+
+        color: #FFFFFF;
+
+        font-size: 13px;
+
+        font-weight: 800;
+
+    }
+
+
+    .register-benefit-content p {
+
+        margin: 0;
+
+        color: rgba(255,255,255,.68);
+
+        font-size: 11px;
+
+        line-height: 1.7;
+
+    }
+
+
+    /* =====================================================
+       WELCOME PANEL FOOTER
+    ===================================================== */
+
+    .register-welcome-bottom {
+
+        margin-top: 45px;
+
+        padding-top: 20px;
+
+        border-top: 1px solid rgba(255,255,255,.17);
+
+    }
+
+
+    .register-welcome-bottom p {
+
+        margin: 0;
+
+        color: rgba(255,255,255,.72);
+
+        font-size: 11px;
+
+        line-height: 1.8;
+
+    }
+
+
+    .register-welcome-bottom strong {
+
+        color: #FFFFFF;
+
+    }
+
+
+    /* =====================================================
+       REGISTRATION FORM PANEL
+    ===================================================== */
+
+    .register-form-panel {
+
+        min-width: 0;
+
+        padding: 34px 32px;
+
+        background: #FFFFFF;
+
+        border: 1px solid #E8EDF3;
+
+        border-radius: 15px;
+
+        box-shadow: 0 12px 35px rgba(7,26,51,.06);
+
+    }
+
+
+    .register-form-heading {
+
+        margin-bottom: 26px;
+
+        padding-bottom: 19px;
+
+        border-bottom: 1px solid #EDF0F4;
+
+    }
+
+
+    .register-form-heading h2 {
+
+        margin: 0 0 8px;
+
+        color: #071A33;
+
+        font-family: "Montserrat", sans-serif;
+
+        font-size: 21px;
+
+        font-weight: 900;
+
+    }
+
+
+    .register-form-heading p {
+
+        margin: 0;
+
+        color: #6B7280;
+
+        font-size: 12px;
+
+        line-height: 1.7;
+
+    }
+
+
+    .register-required-note {
+
+        display: inline-block;
+
+        margin-top: 10px;
+
+        color: #6B7280;
+
+        font-size: 10px;
+
+    }
+
+
+    .register-required-note span {
+
+        color: #E31B23;
+
+        font-weight: 900;
+
+    }
+
+
+    /* =====================================================
+       FORM GROUPS
+    ===================================================== */
+
+    .register-form {
+
+        display: grid;
+
+        gap: 19px;
+
+    }
+
+
+    .register-form-row {
+
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+
+    }
+
+
+    .register-field {
+
+        min-width: 0;
+
+    }
+
+
+    .register-field label {
+
+        display: block;
+
+        margin-bottom: 8px;
+
+        color: #172033;
+
+        font-size: 11px;
+
+        font-weight: 800;
+
+    }
+
+
+    .register-field label .required {
+
+        color: #E31B23;
+
+        margin-left: 2px;
+
+    }
+
+
+    .register-input-wrapper {
+
+        position: relative;
+
+    }
+
+
+    .register-input-wrapper > i {
+
+        position: absolute;
+
+        top: 50%;
+
+        left: 13px;
+
+        transform: translateY(-50%);
+
+        color: #8B96A5;
+
+        font-size: 13px;
+
+        pointer-events: none;
+
+    }
+
+
+    .register-field input,
+    .register-field select {
+
+        width: 100%;
+
+        min-height: 47px;
+
+        padding: 0 13px 0 39px;
+
+        border: 1px solid #DCE3EB;
+
+        border-radius: 7px;
+
+        outline: none;
+
+        background: #FFFFFF;
+
+        color: #172033;
+
+        font-family: "DM Sans", sans-serif;
+
+        font-size: 12px;
+
+        transition: border-color .2s ease,
+                    box-shadow .2s ease;
+
+    }
+
+
+    .register-field input::placeholder {
+
+        color: #A0A9B6;
+
+    }
+
+
+    .register-field input:focus,
+    .register-field select:focus {
+
+        border-color: #0057B8;
+
+        box-shadow: 0 0 0 3px rgba(0,87,184,.09);
+
+    }
+
+
+    .register-field input[aria-invalid="true"],
+    .register-field select[aria-invalid="true"] {
+
+        border-color: #DC2626;
+
+        box-shadow: 0 0 0 2px rgba(220,38,38,.06);
+
+    }
+
+
+    .register-field-error {
+
+        display: none;
+
+        margin-top: 6px;
+
+        color: #DC2626;
+
+        font-size: 10px;
+
+        line-height: 1.5;
+
+    }
+
+
+    .register-field-help {
+
+        display: block;
+
+        margin-top: 6px;
+
+        color: #8A94A3;
+
+        font-size: 10px;
+
+        line-height: 1.6;
+
+    }
+
+
+    /* =====================================================
+       COUNTRY CODE FIELD
+    ===================================================== */
+
+    .register-phone-wrapper {
+
+        display: grid;
+
+        grid-template-columns: 100px minmax(0, 1fr);
+
+        gap: 8px;
+
+    }
+
+
+    .register-phone-code {
+
+        min-height: 47px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        gap: 6px;
+
+        border: 1px solid #DCE3EB;
+
+        border-radius: 7px;
+
+        background: #F8FAFC;
+
+        color: #172033;
+
+        font-size: 11px;
+
+        font-weight: 800;
+
+    }
+
+
+    .register-phone-code img {
+
+        width: 19px;
+
+        height: 13px;
+
+        object-fit: cover;
+
+        border-radius: 2px;
+
+    }
+
+
+    .register-phone-wrapper input {
+
+        padding-left: 13px;
+
+    }
+
+
+    /* =====================================================
+       RESPONSIVE FORM GRID
+    ===================================================== */
+
+    @media (max-width: 950px) {
+
+        .register-content-grid {
+
+            grid-template-columns: 1fr;
+
+            max-width: 680px;
+
+        }
+
+        .register-welcome-panel {
+
+            min-height: auto;
+
+            padding: 30px;
+
+        }
+
+        .register-welcome-bottom {
+
+            margin-top: 30px;
+
+        }
+
+        .register-benefits {
+
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        }
+
+    }
+
+
+    @media (max-width: 600px) {
+
+        .register-form-panel {
+
+            padding: 25px 18px;
+
+        }
+
+        .register-welcome-panel {
+
+            padding: 26px 21px;
+
+        }
+
+        .register-benefits {
+
+            grid-template-columns: 1fr;
+
+            gap: 16px;
+
+        }
+
+        .register-form-row {
+
+            grid-template-columns: 1fr;
+
+            gap: 19px;
+
+        }
+
+        .register-form-heading h2 {
+
+            font-size: 19px;
+
+        }
+
+    }
 
 </style>
-</head>
-<body>
 
-<div class="register-box">
 
-<img src="https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/IMG-20260323-WA0001.jpg">
 
-<h2>Create Account</h2>
+<!-- =========================================================
+     REGISTRATION CONTENT GRID
+========================================================= -->
 
-<div class="input-box">
-<label>Full Name</label>
-<input id="name" type="text" placeholder="Enter name">
+<section class="register-content-grid"
+         id="registerContentGrid">
+
+
+    <!-- =====================================================
+         LEFT WELCOME PANEL
+    ====================================================== -->
+
+    <aside class="register-welcome-panel">
+
+        <div class="register-welcome-content">
+
+
+            <div class="register-welcome-label">
+
+                <i class="fas fa-star"></i>
+
+                YOUR MARKETPLACE STARTS HERE
+
+            </div>
+
+
+            <h2>
+                Discover More.
+                Shop Smarter.
+                Stay Connected.
+            </h2>
+
+
+            <p class="register-welcome-description">
+
+                Your KABINI account gives you a convenient place
+                to manage your marketplace experience, keep track
+                of your shopping activities and save products
+                you want to explore later.
+
+            </p>
+
+
+
+            <!-- ACCOUNT BENEFITS -->
+
+            <div class="register-benefits">
+
+
+                <div class="register-benefit">
+
+                    <div class="register-benefit-icon">
+
+                        <i class="fas fa-user-circle"></i>
+
+                    </div>
+
+
+                    <div class="register-benefit-content">
+
+                        <h3>Your Personal Dashboard</h3>
+
+                        <p>
+                            Access your account profile and
+                            manage your customer information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="register-benefit">
+
+                    <div class="register-benefit-icon">
+
+                        <i class="fas fa-heart"></i>
+
+                    </div>
+
+
+                    <div class="register-benefit-content">
+
+                        <h3>Save Your Favourite Products</h3>
+
+                        <p>
+                            Keep products in your wishlist
+                            for easier access.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="register-benefit">
+
+                    <div class="register-benefit-icon">
+
+                        <i class="fas fa-shopping-cart"></i>
+
+                    </div>
+
+
+                    <div class="register-benefit-content">
+
+                        <h3>Manage Your Shopping</h3>
+
+                        <p>
+                            Access your cart and manage your
+                            shopping activities.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="register-benefit">
+
+                    <div class="register-benefit-icon">
+
+                        <i class="fas fa-bell"></i>
+
+                    </div>
+
+
+                    <div class="register-benefit-content">
+
+                        <h3>Stay Connected</h3>
+
+                        <p>
+                            Manage account preferences and
+                            communication settings.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- WELCOME PANEL BOTTOM -->
+
+        <div class="register-welcome-bottom">
+
+            <p>
+
+                Already registered with KABINI?
+
+                <strong>
+                    <a href="login.html"
+                       style="color:#FFFFFF;text-decoration:underline;">
+
+                        Sign in to your account
+
+                    </a>
+                </strong>
+
+            </p>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         RIGHT REGISTRATION FORM PANEL
+    ====================================================== -->
+
+    <section class="register-form-panel"
+             aria-labelledby="registerFormTitle">
+
+
+        <div class="register-form-heading">
+
+            <h2 id="registerFormTitle">
+                Create Customer Account
+            </h2>
+
+
+            <p>
+                Enter your details below to begin creating
+                your KABINI customer account.
+            </p>
+
+
+            <span class="register-required-note">
+
+                Fields marked with
+                <span>*</span>
+                are required.
+
+            </span>
+
+        </div>
+
+
+
+        <!-- =================================================
+             REGISTRATION FORM START
+        ================================================== -->
+
+        <form class="register-form"
+              id="kabiniRegisterForm"
+              method="post"
+              novalidate>
+
+
+            <!-- FIRST NAME AND LAST NAME -->
+
+            <div class="register-form-row">
+
+
+                <div class="register-field">
+
+                    <label for="registerFirstName">
+
+                        First Name
+
+                        <span class="required">*</span>
+
+                    </label>
+
+
+                    <div class="register-input-wrapper">
+
+                        <i class="fas fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="registerFirstName"
+                            name="firstName"
+                            placeholder="Enter first name"
+                            autocomplete="given-name"
+                            maxlength="60"
+                            required
+                            aria-describedby="registerFirstNameError">
+
+                    </div>
+
+
+                    <small class="register-field-error"
+                           id="registerFirstNameError"
+                           aria-live="polite"></small>
+
+                </div>
+
+
+
+                <div class="register-field">
+
+                    <label for="registerLastName">
+
+                        Last Name
+
+                        <span class="required">*</span>
+
+                    </label>
+
+
+                    <div class="register-input-wrapper">
+
+                        <i class="fas fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="registerLastName"
+                            name="lastName"
+                            placeholder="Enter last name"
+                            autocomplete="family-name"
+                            maxlength="60"
+                            required
+                            aria-describedby="registerLastNameError">
+
+                    </div>
+
+
+                    <small class="register-field-error"
+                           id="registerLastNameError"
+                           aria-live="polite"></small>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- EMAIL ADDRESS -->
+
+            <div class="register-field">
+
+                <label for="registerEmail">
+
+                    Email Address
+
+                    <span class="required">*</span>
+
+                </label>
+
+
+                <div class="register-input-wrapper">
+
+                    <i class="fas fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        name="email"
+                        placeholder="example@email.com"
+                        autocomplete="email"
+                        maxlength="254"
+                        required
+                        aria-describedby="registerEmailError">
+
+                </div>
+
+
+                <small class="register-field-error"
+                       id="registerEmailError"
+                       aria-live="polite"></small>
+
+
+                <small class="register-field-help">
+
+                    Use an email address you can access.
+
+                </small>
+
+            </div>
+
+
+
+            <!-- PHONE NUMBER -->
+
+            <div class="register-field">
+
+                <label for="registerPhone">
+
+                    Phone Number
+
+                    <span class="required">*</span>
+
+                </label>
+
+
+                <div class="register-phone-wrapper">
+
+
+                    <div class="register-phone-code">
+
+                        <img
+                            src="https://flagcdn.com/w40/ng.png"
+                            alt="Nigeria flag">
+
+                        <span>+234</span>
+
+                        <i class="fas fa-chevron-down"
+                           style="font-size:9px;color:#7B8794;"></i>
+
+                    </div>
+
+
+                    <input
+                        type="tel"
+                        id="registerPhone"
+                        name="phone"
+                        placeholder="801 234 5678"
+                        autocomplete="tel-national"
+                        inputmode="tel"
+                        maxlength="15"
+                        required
+                        aria-describedby="registerPhoneError">
+
+                </div>
+
+
+                <small class="register-field-error"
+                       id="registerPhoneError"
+                       aria-live="polite"></small>
+
+
+                <small class="register-field-help">
+
+                    Enter your Nigerian phone number without
+                    the country code.
+
+                </small>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PART 3 CONTINUES HERE
+            ================================================== -->
+            <!-- =========================================================
+     KABINI REGISTRATION PAGE — PART 3
+     PASSWORD SECURITY & ACCOUNT PREFERENCES
+========================================================= -->
+
+<style>
+
+    /* =====================================================
+       PASSWORD INPUT
+    ===================================================== */
+
+    .register-password-wrapper {
+
+        position: relative;
+
+    }
+
+
+    .register-password-wrapper input {
+
+        padding-right: 48px;
+
+    }
+
+
+    .register-password-toggle {
+
+        position: absolute;
+
+        top: 50%;
+
+        right: 13px;
+
+        transform: translateY(-50%);
+
+        width: 25px;
+
+        height: 25px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border: none;
+
+        background: transparent;
+
+        color: #8792A1;
+
+        cursor: pointer;
+
+        font-size: 13px;
+
+    }
+
+
+    .register-password-toggle:hover {
+
+        color: #0057B8;
+
+    }
+
+
+    /* =====================================================
+       PASSWORD STRENGTH INDICATOR
+    ===================================================== */
+
+    .register-password-strength {
+
+        margin-top: 11px;
+
+    }
+
+
+    .register-strength-track {
+
+        display: grid;
+
+        grid-template-columns: repeat(4, 1fr);
+
+        gap: 5px;
+
+        margin-bottom: 7px;
+
+    }
+
+
+    .register-strength-segment {
+
+        height: 4px;
+
+        background: #E8EDF3;
+
+        border-radius: 5px;
+
+        transition: background .2s ease;
+
+    }
+
+
+    .register-strength-label {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        gap: 10px;
+
+        color: #8993A1;
+
+        font-size: 10px;
+
+    }
+
+
+    .register-strength-label strong {
+
+        color: #6B7280;
+
+        font-size: 10px;
+
+    }
+
+
+    .register-strength-segment.weak {
+
+        background: #DC2626;
+
+    }
+
+
+    .register-strength-segment.fair {
+
+        background: #D97706;
+
+    }
+
+
+    .register-strength-segment.good {
+
+        background: #2563EB;
+
+    }
+
+
+    .register-strength-segment.strong {
+
+        background: #15803D;
+
+    }
+
+
+    .register-password-tips {
+
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 8px 12px;
+
+        margin-top: 11px;
+
+    }
+
+
+    .register-password-tip {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 7px;
+
+        color: #8A94A3;
+
+        font-size: 10px;
+
+    }
+
+
+    .register-password-tip i {
+
+        color: #AAB3BF;
+
+        font-size: 10px;
+
+    }
+
+
+    .register-password-tip.valid {
+
+        color: #15803D;
+
+    }
+
+
+    .register-password-tip.valid i {
+
+        color: #15803D;
+
+    }
+
+
+    /* =====================================================
+       DATE OF BIRTH FIELD
+    ===================================================== */
+
+    .register-field input[type="date"] {
+
+        color: #172033;
+
+        cursor: pointer;
+
+    }
+
+
+    /* =====================================================
+       ACCOUNT PREFERENCE PANEL
+    ===================================================== */
+
+    .register-preferences {
+
+        padding: 17px;
+
+        background: #F8FAFC;
+
+        border: 1px solid #E8EDF3;
+
+        border-radius: 9px;
+
+    }
+
+
+    .register-preferences-heading {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 9px;
+
+        margin-bottom: 13px;
+
+    }
+
+
+    .register-preferences-heading i {
+
+        color: #0057B8;
+
+        font-size: 14px;
+
+    }
+
+
+    .register-preferences-heading h3 {
+
+        margin: 0;
+
+        color: #172033;
+
+        font-size: 12px;
+
+        font-weight: 800;
+
+    }
+
+
+    .register-preferences-description {
+
+        margin: 0 0 14px;
+
+        color: #6B7280;
+
+        font-size: 10px;
+
+        line-height: 1.7;
+
+    }
+
+
+    .register-checkbox-row {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+        cursor: pointer;
+
+    }
+
+
+    .register-checkbox-row + .register-checkbox-row {
+
+        margin-top: 13px;
+
+    }
+
+
+    .register-checkbox-row input[type="checkbox"] {
+
+        width: 15px;
+
+        height: 15px;
+
+        flex-shrink: 0;
+
+        margin: 2px 0 0;
+
+        accent-color: #0057B8;
+
+        cursor: pointer;
+
+    }
+
+
+    .register-checkbox-text {
+
+        color: #596579;
+
+        font-size: 10px;
+
+        line-height: 1.7;
+
+    }
+
+
+    .register-checkbox-text strong {
+
+        color: #172033;
+
+        font-weight: 800;
+
+    }
+
+
+    .register-checkbox-text a {
+
+        color: #0057B8;
+
+        font-weight: 700;
+
+        text-decoration: none;
+
+    }
+
+
+    .register-checkbox-text a:hover {
+
+        text-decoration: underline;
+
+    }
+
+
+    /* =====================================================
+       REGISTRATION SECURITY NOTE
+    ===================================================== */
+
+    .register-security-note {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+        padding: 13px;
+
+        background: #EFF6FF;
+
+        border: 1px solid #D8E9FF;
+
+        border-radius: 8px;
+
+    }
+
+
+    .register-security-note i {
+
+        margin-top: 2px;
+
+        color: #0057B8;
+
+        font-size: 14px;
+
+    }
+
+
+    .register-security-note p {
+
+        margin: 0;
+
+        color: #52647A;
+
+        font-size: 10px;
+
+        line-height: 1.7;
+
+    }
+
+
+    /* =====================================================
+       RESPONSIVE PASSWORD ELEMENTS
+    ===================================================== */
+
+    @media (max-width: 480px) {
+
+        .register-password-tips {
+
+            grid-template-columns: 1fr;
+
+            gap: 9px;
+
+        }
+
+        .register-preferences {
+
+            padding: 14px;
+
+        }
+
+    }
+
+</style>
+
+
+
+<!-- =========================================================
+     PASSWORD CREATION
+========================================================= -->
+
+<div class="register-field">
+
+    <label for="registerPassword">
+
+        Create Password
+
+        <span class="required">*</span>
+
+    </label>
+
+
+    <div class="register-input-wrapper register-password-wrapper">
+
+        <i class="fas fa-lock"></i>
+
+
+        <input
+            type="password"
+            id="registerPassword"
+            name="password"
+            placeholder="Create a secure password"
+            autocomplete="new-password"
+            minlength="8"
+            maxlength="128"
+            required
+            aria-describedby="registerPasswordError registerPasswordStrength">
+
+
+        <button
+            type="button"
+            class="register-password-toggle"
+            id="registerPasswordToggle"
+            aria-label="Show password"
+            aria-pressed="false">
+
+            <i class="fas fa-eye"></i>
+
+        </button>
+
+    </div>
+
+
+    <small class="register-field-error"
+           id="registerPasswordError"
+           aria-live="polite"></small>
+
+
+
+    <!-- PASSWORD STRENGTH -->
+
+    <div class="register-password-strength"
+         id="registerPasswordStrength">
+
+
+        <div class="register-strength-track">
+
+            <span class="register-strength-segment"
+                  id="registerStrength1"></span>
+
+            <span class="register-strength-segment"
+                  id="registerStrength2"></span>
+
+            <span class="register-strength-segment"
+                  id="registerStrength3"></span>
+
+            <span class="register-strength-segment"
+                  id="registerStrength4"></span>
+
+        </div>
+
+
+        <div class="register-strength-label">
+
+            <span>Password strength</span>
+
+            <strong id="registerStrengthText">
+                Not entered
+            </strong>
+
+        </div>
+
+
+
+        <!-- PASSWORD REQUIREMENTS -->
+
+        <div class="register-password-tips">
+
+
+            <div class="register-password-tip"
+                 id="registerTipLength">
+
+                <i class="fas fa-circle"></i>
+
+                At least 8 characters
+
+            </div>
+
+
+            <div class="register-password-tip"
+                 id="registerTipUppercase">
+
+                <i class="fas fa-circle"></i>
+
+                One uppercase letter
+
+            </div>
+
+
+            <div class="register-password-tip"
+                 id="registerTipNumber">
+
+                <i class="fas fa-circle"></i>
+
+                One number
+
+            </div>
+
+
+            <div class="register-password-tip"
+                 id="registerTipSymbol">
+
+                <i class="fas fa-circle"></i>
+
+                One special character
+
+            </div>
+
+
+        </div>
+
+    </div>
+
 </div>
 
-<div class="input-box">
-<label>Email</label>
-<input id="email" type="email" placeholder="Enter email">
+
+
+<!-- =========================================================
+     CONFIRM PASSWORD
+========================================================= -->
+
+<div class="register-field">
+
+    <label for="registerConfirmPassword">
+
+        Confirm Password
+
+        <span class="required">*</span>
+
+    </label>
+
+
+    <div class="register-input-wrapper register-password-wrapper">
+
+        <i class="fas fa-lock"></i>
+
+
+        <input
+            type="password"
+            id="registerConfirmPassword"
+            name="confirmPassword"
+            placeholder="Enter your password again"
+            autocomplete="new-password"
+            maxlength="128"
+            required
+            aria-describedby="registerConfirmPasswordError">
+
+
+        <button
+            type="button"
+            class="register-password-toggle"
+            id="registerConfirmPasswordToggle"
+            aria-label="Show confirmation password"
+            aria-pressed="false">
+
+            <i class="fas fa-eye"></i>
+
+        </button>
+
+    </div>
+
+
+    <small class="register-field-error"
+           id="registerConfirmPasswordError"
+           aria-live="polite"></small>
+
 </div>
 
-<div class="input-box">
-<label>Phone</label>
-<input id="phone" type="text" placeholder="Enter phone">
+
+
+<!-- =========================================================
+     DATE OF BIRTH
+========================================================= -->
+
+<div class="register-field">
+
+    <label for="registerDateOfBirth">
+
+        Date of Birth
+
+        <span class="required">*</span>
+
+    </label>
+
+
+    <div class="register-input-wrapper">
+
+        <i class="fas fa-calendar-alt"></i>
+
+
+        <input
+            type="date"
+            id="registerDateOfBirth"
+            name="dateOfBirth"
+            autocomplete="bday"
+            required
+            aria-describedby="registerDateOfBirthError">
+
+    </div>
+
+
+    <small class="register-field-error"
+           id="registerDateOfBirthError"
+           aria-live="polite"></small>
+
+
+    <small class="register-field-help">
+
+        Your date of birth may be used for age eligibility
+        and account verification where legally required.
+
+    </small>
+
 </div>
 
-<div class="input-box">
-<label>Password</label>
-<input id="password" type="password" placeholder="Create password">
+
+
+<!-- =========================================================
+     CUSTOMER PREFERENCES
+========================================================= -->
+
+<div class="register-preferences">
+
+
+    <div class="register-preferences-heading">
+
+        <i class="fas fa-sliders-h"></i>
+
+        <h3>Account Preferences</h3>
+
+    </div>
+
+
+    <p class="register-preferences-description">
+
+        Choose how you would like KABINI to communicate
+        with you. Optional marketing preferences can
+        be changed later.
+
+    </p>
+
+
+
+    <!-- EMAIL MARKETING CONSENT -->
+
+    <label class="register-checkbox-row">
+
+        <input
+            type="checkbox"
+            id="registerEmailMarketing"
+            name="emailMarketing"
+            value="yes">
+
+
+        <span class="register-checkbox-text">
+
+            <strong>Product updates and offers</strong>
+
+            <br>
+
+            I would like to receive optional product news,
+            marketplace announcements and promotional
+            messages by email.
+
+        </span>
+
+    </label>
+
+
+
+    <!-- SMS MARKETING CONSENT -->
+
+    <label class="register-checkbox-row">
+
+        <input
+            type="checkbox"
+            id="registerSmsMarketing"
+            name="smsMarketing"
+            value="yes">
+
+
+        <span class="register-checkbox-text">
+
+            <strong>SMS notifications and offers</strong>
+
+            <br>
+
+            I would like to receive optional promotional
+            messages and marketplace updates by SMS.
+
+        </span>
+
+    </label>
+
+
+
+    <!-- ACCOUNT SECURITY NOTIFICATION -->
+
+    <label class="register-checkbox-row">
+
+        <input
+            type="checkbox"
+            id="registerSecurityNotifications"
+            name="securityNotifications"
+            value="yes"
+            checked
+            disabled>
+
+
+        <span class="register-checkbox-text">
+
+            <strong>Essential account security notifications</strong>
+
+            <br>
+
+            Important security and account-related messages
+            may be sent where necessary to protect and
+            manage your account.
+
+        </span>
+
+    </label>
+
+
 </div>
 
-<button class="btn btn-green" onclick="register()">
-Register
+
+
+<!-- =========================================================
+     SECURITY NOTE
+========================================================= -->
+
+<div class="register-security-note">
+
+    <i class="fas fa-shield-alt"></i>
+
+
+    <p>
+
+        Your password should be unique and difficult to guess.
+        Never share your password or verification codes with
+        anyone. KABINI must process account creation through
+        a secure backend before an account is activated.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================================================
+     PART 4 CONTINUES HERE
+========================================================= -->
+<!-- =========================================================
+     KABINI REGISTRATION PAGE — PART 4
+     TERMS, ACCOUNT CREATION & FORM ACTIONS
+========================================================= -->
+
+<style>
+
+    /* =====================================================
+       TERMS AND CONDITIONS
+    ===================================================== */
+
+    .register-terms-section {
+
+        padding: 16px;
+
+        background: #FFFFFF;
+
+        border: 1px solid #E8EDF3;
+
+        border-radius: 9px;
+
+    }
+
+
+    .register-terms-checkbox {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+        cursor: pointer;
+
+    }
+
+
+    .register-terms-checkbox input {
+
+        width: 16px;
+
+        height: 16px;
+
+        flex-shrink: 0;
+
+        margin: 2px 0 0;
+
+        accent-color: #0057B8;
+
+    }
+
+
+    .register-terms-text {
+
+        color: #596579;
+
+        font-size: 10px;
+
+        line-height: 1.8;
+
+    }
+
+
+    .register-terms-text a {
+
+        color: #0057B8;
+
+        font-weight: 800;
+
+        text-decoration: none;
+
+    }
+
+
+    .register-terms-text a:hover {
+
+        text-decoration: underline;
+
+    }
+
+
+    .register-terms-error {
+
+        display: none;
+
+        margin: 9px 0 0 26px;
+
+        color: #DC2626;
+
+        font-size: 10px;
+
+    }
+
+
+    /* =====================================================
+       REGISTRATION STATUS
+    ===================================================== */
+
+    .register-form-status {
+
+        display: none;
+
+        padding: 13px 14px;
+
+        border-radius: 8px;
+
+        font-size: 11px;
+
+        line-height: 1.7;
+
+    }
+
+
+    .register-form-status.is-error {
+
+        display: block;
+
+        color: #991B1B;
+
+        background: #FEF2F2;
+
+        border: 1px solid #FECACA;
+
+    }
+
+
+    .register-form-status.is-success {
+
+        display: block;
+
+        color: #166534;
+
+        background: #F0FDF4;
+
+        border: 1px solid #BBF7D0;
+
+    }
+
+
+    .register-form-status.is-info {
+
+        display: block;
+
+        color: #1E40AF;
+
+        background: #EFF6FF;
+
+        border: 1px solid #BFDBFE;
+
+    }
+
+
+    /* =====================================================
+       CREATE ACCOUNT BUTTON
+    ===================================================== */
+
+    .register-submit-button {
+
+        width: 100%;
+
+        min-height: 51px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        gap: 11px;
+
+        padding: 12px 18px;
+
+        border: none;
+
+        border-radius: 8px;
+
+        background: #0057B8;
+
+        color: #FFFFFF;
+
+        font-family: "DM Sans", sans-serif;
+
+        font-size: 13px;
+
+        font-weight: 900;
+
+        cursor: pointer;
+
+        transition:
+            background .2s ease,
+            transform .2s ease,
+            box-shadow .2s ease;
+
+    }
+
+
+    .register-submit-button:hover {
+
+        background: #00438F;
+
+        box-shadow: 0 7px 18px rgba(0,87,184,.2);
+
+        transform: translateY(-1px);
+
+    }
+
+
+    .register-submit-button:active {
+
+        transform: translateY(0);
+
+    }
+
+
+    .register-submit-button:disabled {
+
+        opacity: .65;
+
+        cursor: not-allowed;
+
+        transform: none;
+
+    }
+
+
+    /* =====================================================
+       EXISTING ACCOUNT
+    ===================================================== */
+
+    .register-existing-account {
+
+        text-align: center;
+
+        padding: 4px 0;
+
+        color: #6B7280;
+
+        font-size: 11px;
+
+    }
+
+
+    .register-existing-account a {
+
+        color: #0057B8;
+
+        font-weight: 900;
+
+        text-decoration: none;
+
+    }
+
+
+    .register-existing-account a:hover {
+
+        text-decoration: underline;
+
+    }
+
+
+    /* =====================================================
+       ALTERNATIVE REGISTRATION
+    ===================================================== */
+
+    .register-divider {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 13px;
+
+        color: #9AA3AF;
+
+        font-size: 10px;
+
+        font-weight: 700;
+
+        text-transform: uppercase;
+
+    }
+
+
+    .register-divider::before,
+    .register-divider::after {
+
+        content: "";
+
+        flex: 1;
+
+        height: 1px;
+
+        background: #E8EDF3;
+
+    }
+
+
+    .register-alternative-actions {
+
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+    }
+
+
+    .register-alternative-button {
+
+        min-height: 44px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        gap: 9px;
+
+        padding: 9px;
+
+        border: 1px solid #DCE3EB;
+
+        border-radius: 7px;
+
+        background: #FFFFFF;
+
+        color: #344054;
+
+        font-family: "DM Sans", sans-serif;
+
+        font-size: 11px;
+
+        font-weight: 800;
+
+        cursor: pointer;
+
+        transition: .2s ease;
+
+    }
+
+
+    .register-alternative-button:hover {
+
+        border-color: #0057B8;
+
+        background: #F8FBFF;
+
+    }
+
+
+    .register-alternative-button i {
+
+        font-size: 14px;
+
+    }
+
+
+    .register-google-icon {
+
+        color: #4285F4;
+
+    }
+
+
+    .register-phone-icon {
+
+        color: #0057B8;
+
+    }
+
+
+    /* =====================================================
+       FORM FOOTNOTE
+    ===================================================== */
+
+    .register-form-footnote {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        justify-content: center;
+
+        gap: 8px;
+
+        padding-top: 5px;
+
+        color: #8A94A3;
+
+        font-size: 10px;
+
+        line-height: 1.7;
+
+        text-align: center;
+
+    }
+
+
+    .register-form-footnote i {
+
+        margin-top: 2px;
+
+        color: #15803D;
+
+    }
+
+
+    @media (max-width: 420px) {
+
+        .register-alternative-actions {
+
+            grid-template-columns: 1fr;
+
+        }
+
+    }
+
+</style>
+
+
+
+<!-- =========================================================
+     TERMS AND CONDITIONS AGREEMENT
+========================================================= -->
+
+<div class="register-terms-section">
+
+    <label class="register-terms-checkbox">
+
+        <input
+            type="checkbox"
+            id="registerTermsAccepted"
+            name="termsAccepted"
+            value="yes"
+            required
+            aria-describedby="registerTermsError">
+
+
+        <span class="register-terms-text">
+
+            I have read and agree to the KABINI
+
+            <a href="terms.html"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Terms and Conditions
+
+            </a>
+
+            and acknowledge the
+
+            <a href="privacy.html"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Privacy Policy
+
+            </a>.
+
+            <strong>
+                This agreement is required to create an account.
+            </strong>
+
+        </span>
+
+    </label>
+
+
+    <small class="register-terms-error"
+           id="registerTermsError"
+           aria-live="polite">
+
+        Please accept the Terms and Conditions to continue.
+
+    </small>
+
+</div>
+
+
+
+<!-- =========================================================
+     REGISTRATION FORM STATUS
+========================================================= -->
+
+<div class="register-form-status"
+     id="registerFormStatus"
+     role="status"
+     aria-live="polite">
+
+</div>
+
+
+
+<!-- =========================================================
+     CREATE ACCOUNT BUTTON
+========================================================= -->
+
+<button
+    type="submit"
+    class="register-submit-button"
+    id="registerSubmitButton">
+
+    <span id="registerSubmitText">
+
+        Create My Account
+
+    </span>
+
+
+    <i class="fas fa-arrow-right"
+       id="registerSubmitIcon"></i>
+
 </button>
 
-<button class="btn btn-gold" onclick="goLogin()">
-Already have account
-</button>
 
-<div class="link">
-<a href="index.html">Back to Home</a>
+
+<!-- =========================================================
+     EXISTING CUSTOMER SIGN IN
+========================================================= -->
+
+<div class="register-existing-account">
+
+    Already have a KABINI account?
+
+    <a href="login.html">
+
+        Sign In
+
+    </a>
+
 </div>
 
+
+
+<!-- =========================================================
+     ALTERNATIVE REGISTRATION DIVIDER
+========================================================= -->
+
+<div class="register-divider">
+
+    OR EXPLORE OTHER SIGN-IN OPTIONS
+
 </div>
+
+
+
+<!-- =========================================================
+     ALTERNATIVE ACCOUNT ACCESS
+========================================================= -->
+
+<div class="register-alternative-actions">
+
+
+    <button
+        type="button"
+        class="register-alternative-button"
+        id="registerGoogleButton">
+
+        <i class="fab fa-google register-google-icon"></i>
+
+        Continue with Google
+
+    </button>
+
+
+
+    <button
+        type="button"
+        class="register-alternative-button"
+        id="registerPhoneButton">
+
+        <i class="fas fa-mobile-alt register-phone-icon"></i>
+
+        Phone Verification
+
+    </button>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     REGISTRATION SECURITY FOOTNOTE
+========================================================= -->
+
+<div class="register-form-footnote">
+
+    <i class="fas fa-shield-alt"></i>
+
+    <span>
+
+        Your registration details must be processed through
+        a secure KABINI authentication service. This page
+        does not create or activate accounts by itself.
+
+    </span>
+
+</div>
+
+
+
+<!-- =========================================================
+     CLOSE REGISTRATION FORM
+========================================================= -->
+
+</form>
+
+
+</section>
+<!-- END REGISTRATION FORM PANEL -->
+
+
+</section>
+<!-- END REGISTRATION CONTENT GRID -->
+
+
+<!-- =========================================================
+     PART 5 CONTINUES HERE
+========================================================= -->
+<!-- =========================================================
+     KABINI REGISTRATION PAGE — PART 5
+     CUSTOMER ASSURANCE & FOOTER
+========================================================= -->
+
+<style>
+
+    /* =====================================================
+       CUSTOMER ASSURANCE SECTION
+    ===================================================== */
+
+    .register-assurance-section {
+
+        max-width: 1050px;
+
+        margin: 35px auto 0;
+
+        padding: 24px;
+
+        background: #FFFFFF;
+
+        border: 1px solid #E8EDF3;
+
+        border-radius: 12px;
+
+    }
+
+
+    .register-assurance-heading {
+
+        margin-bottom: 20px;
+
+        text-align: center;
+
+    }
+
+
+    .register-assurance-heading h2 {
+
+        margin: 0 0 7px;
+
+        color: #071A33;
+
+        font-family: "Montserrat", sans-serif;
+
+        font-size: 16px;
+
+        font-weight: 900;
+
+    }
+
+
+    .register-assurance-heading p {
+
+        margin: 0;
+
+        color: #6B7280;
+
+        font-size: 11px;
+
+        line-height: 1.7;
+
+    }
+
+
+    .register-assurance-grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 20px;
+
+    }
+
+
+    .register-assurance-item {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+    }
+
+
+    .register-assurance-icon {
+
+        width: 38px;
+
+        height: 38px;
+
+        flex-shrink: 0;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        background: #EAF3FF;
+
+        color: #0057B8;
+
+        border-radius: 9px;
+
+        font-size: 14px;
+
+    }
+
+
+    .register-assurance-item h3 {
+
+        margin: 1px 0 5px;
+
+        color: #172033;
+
+        font-size: 11px;
+
+        font-weight: 900;
+
+    }
+
+
+    .register-assurance-item p {
+
+        margin: 0;
+
+        color: #7A8493;
+
+        font-size: 10px;
+
+        line-height: 1.7;
+
+    }
+
+
+    /* =====================================================
+       REGISTRATION FOOTER
+    ===================================================== */
+
+    .register-footer {
+
+        margin-top: 40px;
+
+        background: #071A33;
+
+        color: #FFFFFF;
+
+    }
+
+
+    .register-footer-inner {
+
+        width: min(1180px, calc(100% - 40px));
+
+        margin: 0 auto;
+
+        padding: 36px 0 22px;
+
+    }
+
+
+    .register-footer-grid {
+
+        display: grid;
+
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+
+        gap: 30px;
+
+        padding-bottom: 28px;
+
+        border-bottom: 1px solid rgba(255,255,255,.13);
+
+    }
+
+
+    .register-footer-brand img {
+
+        width: 130px;
+
+        max-height: 48px;
+
+        object-fit: contain;
+
+        object-position: left center;
+
+        filter: brightness(0) invert(1);
+
+        margin-bottom: 13px;
+
+    }
+
+
+    .register-footer-brand p {
+
+        max-width: 300px;
+
+        margin: 0;
+
+        color: rgba(255,255,255,.66);
+
+        font-size: 11px;
+
+        line-height: 1.9;
+
+    }
+
+
+    .register-footer-column h3 {
+
+        margin: 3px 0 16px;
+
+        color: #FFFFFF;
+
+        font-size: 12px;
+
+        font-weight: 900;
+
+    }
+
+
+    .register-footer-column ul {
+
+        display: grid;
+
+        gap: 12px;
+
+        padding: 0;
+
+        margin: 0;
+
+        list-style: none;
+
+    }
+
+
+    .register-footer-column a {
+
+        color: rgba(255,255,255,.65);
+
+        font-size: 11px;
+
+        text-decoration: none;
+
+        transition: color .2s ease;
+
+    }
+
+
+    .register-footer-column a:hover {
+
+        color: #FFFFFF;
+
+    }
+
+
+    .register-footer-contact {
+
+        display: grid;
+
+        gap: 13px;
+
+    }
+
+
+    .register-footer-contact-item {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 9px;
+
+        color: rgba(255,255,255,.68);
+
+        font-size: 11px;
+
+        line-height: 1.7;
+
+    }
+
+
+    .register-footer-contact-item i {
+
+        width: 14px;
+
+        margin-top: 3px;
+
+        color: #75B9FF;
+
+    }
+
+
+    /* =====================================================
+       FOOTER BOTTOM
+    ===================================================== */
+
+    .register-footer-bottom {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        flex-wrap: wrap;
+
+        gap: 15px;
+
+        padding-top: 20px;
+
+    }
+
+
+    .register-footer-copyright {
+
+        color: rgba(255,255,255,.55);
+
+        font-size: 10px;
+
+        line-height: 1.7;
+
+    }
+
+
+    .register-footer-legal {
+
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 17px;
+
+    }
+
+
+    .register-footer-legal a {
+
+        color: rgba(255,255,255,.65);
+
+        font-size: 10px;
+
+        text-decoration: none;
+
+    }
+
+
+    .register-footer-legal a:hover {
+
+        color: #FFFFFF;
+
+    }
+
+
+    .register-footer-security {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+        margin-top: 22px;
+
+        padding: 13px;
+
+        border: 1px solid rgba(255,255,255,.12);
+
+        border-radius: 8px;
+
+        color: rgba(255,255,255,.68);
+
+        font-size: 10px;
+
+        line-height: 1.7;
+
+    }
+
+
+    .register-footer-security i {
+
+        margin-top: 2px;
+
+        color: #54D69A;
+
+    }
+
+
+    /* =====================================================
+       RESPONSIVE ASSURANCE AND FOOTER
+    ===================================================== */
+
+    @media (max-width: 850px) {
+
+        .register-assurance-grid {
+
+            grid-template-columns: 1fr;
+
+            gap: 17px;
+
+        }
+
+        .register-footer-grid {
+
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            gap: 25px;
+
+        }
+
+        .register-footer-brand {
+
+            grid-column: 1 / -1;
+
+        }
+
+    }
+
+
+    @media (max-width: 520px) {
+
+        .register-assurance-section {
+
+            padding: 19px 16px;
+
+        }
+
+        .register-assurance-heading h2 {
+
+            font-size: 14px;
+
+        }
+
+        .register-footer-inner {
+
+            width: calc(100% - 30px);
+
+            padding-top: 29px;
+
+        }
+
+        .register-footer-grid {
+
+            gap: 23px 15px;
+
+        }
+
+        .register-footer-column h3 {
+
+            font-size: 11px;
+
+        }
+
+        .register-footer-column a {
+
+            font-size: 10px;
+
+        }
+
+        .register-footer-bottom {
+
+            align-items: flex-start;
+
+            flex-direction: column;
+
+        }
+
+        .register-footer-legal {
+
+            gap: 13px;
+
+        }
+
+    }
+
+</style>
+
+
+
+<!-- =========================================================
+     CUSTOMER ASSURANCE SECTION
+========================================================= -->
+
+<section class="register-assurance-section"
+         aria-labelledby="registerAssuranceTitle">
+
+
+    <div class="register-assurance-heading">
+
+        <h2 id="registerAssuranceTitle">
+
+            Your KABINI Marketplace Experience
+
+        </h2>
+
+
+        <p>
+
+            Convenient tools and customer resources
+            to support your marketplace activities.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="register-assurance-grid">
+
+
+        <!-- ACCOUNT MANAGEMENT -->
+
+        <div class="register-assurance-item">
+
+            <div class="register-assurance-icon">
+
+                <i class="fas fa-user-shield"></i>
+
+            </div>
+
+
+            <div>
+
+                <h3>Account Management</h3>
+
+                <p>
+
+                    Manage your personal information
+                    and account preferences.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SHOPPING MANAGEMENT -->
+
+        <div class="register-assurance-item">
+
+            <div class="register-assurance-icon">
+
+                <i class="fas fa-shopping-basket"></i>
+
+            </div>
+
+
+            <div>
+
+                <h3>Shopping Management</h3>
+
+                <p>
+
+                    Access your shopping cart,
+                    wishlist and marketplace products.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CUSTOMER SUPPORT -->
+
+        <div class="register-assurance-item">
+
+            <div class="register-assurance-icon">
+
+                <i class="fas fa-headset"></i>
+
+            </div>
+
+
+            <div>
+
+                <h3>Customer Support</h3>
+
+                <p>
+
+                    Find help through KABINI's
+                    published customer support channels.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     REGISTRATION FOOTER
+========================================================= -->
+
+<footer class="register-footer"
+        id="registerFooter">
+
+
+    <div class="register-footer-inner">
+
+
+        <div class="register-footer-grid">
+
+
+            <!-- BRAND INFORMATION -->
+
+            <div class="register-footer-brand">
+
+                <a href="index.html"
+                   aria-label="KABINI homepage">
+
+                    <img
+                        src="assets/logo/kabini-logo.png"
+                        alt="KABINI Global Marketplace">
+
+                </a>
+
+
+                <p>
+
+                    KABINI Global Marketplace is designed
+                    to bring shopping, product discovery
+                    and convenient customer account
+                    management together in one marketplace.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- CUSTOMER SERVICE -->
+
+            <div class="register-footer-column">
+
+                <h3>Customer Service</h3>
+
+
+                <ul>
+
+                    <li>
+                        <a href="contact.html">Contact Us</a>
+                    </li>
+
+                    <li>
+                        <a href="faq.html">Help Centre</a>
+                    </li>
+
+                    <li>
+                        <a href="account.html">My Account</a>
+                    </li>
+
+                    <li>
+                        <a href="login.html">Sign In</a>
+                    </li>
+
+                    <li>
+                        <a href="register.html">Create Account</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <!-- EXPLORE -->
+
+            <div class="register-footer-column">
+
+                <h3>Explore KABINI</h3>
+
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">Homepage</a>
+                    </li>
+
+                    <li>
+                        <a href="categories.html">Categories</a>
+                    </li>
+
+                    <li>
+                        <a href="product.html">Shop Products</a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">About KABINI</a>
+                    </li>
+
+                    <li>
+                        <a href="wishlist.html">My Wishlist</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <!-- SUPPORT -->
+
+            <div class="register-footer-column">
+
+                <h3>Get Assistance</h3>
+
+
+                <div class="register-footer-contact">
+
+
+                    <div class="register-footer-contact-item">
+
+                        <i class="fas fa-headset"></i>
+
+                        <span>
+
+                            Customer support information
+                            is available on our Contact page.
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="register-footer-contact-item">
+
+                        <i class="fas fa-globe-africa"></i>
+
+                        <span>
+
+                            Nigeria and international
+                            marketplace access.
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="register-footer-contact-item">
+
+                        <i class="fas fa-question-circle"></i>
+
+                        <span>
+
+                            Browse our FAQs for
+                            additional information.
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- FOOTER BOTTOM -->
+
+        <div class="register-footer-bottom">
+
+
+            <div class="register-footer-copyright">
+
+                © <span id="registerFooterYear">2026</span>
+                KABINI LTD. All rights reserved.
+
+            </div>
+
+
+
+            <div class="register-footer-legal">
+
+                <a href="privacy.html">
+
+                    Privacy Policy
+
+                </a>
+
+
+                <a href="terms.html">
+
+                    Terms & Conditions
+
+                </a>
+
+
+                <a href="faq.html">
+
+                    FAQs
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- SECURITY NOTICE -->
+
+        <div class="register-footer-security">
+
+            <i class="fas fa-shield-alt"></i>
+
+            <span>
+
+                Keep your account credentials private.
+                Never share your password or verification
+                codes. Use official KABINI channels for
+                account assistance.
+
+            </span>
+
+        </div>
+
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     PART 6 CONTINUES HERE
+========================================================= -->
+<!-- =========================================================
+     KABINI REGISTRATION PAGE — PART 6
+     NOTIFICATIONS, VALIDATION & JAVASCRIPT
+========================================================= -->
+
+<style>
+
+    /* =====================================================
+       REGISTRATION TOAST
+    ===================================================== */
+
+    .register-toast {
+
+        position: fixed;
+
+        right: 22px;
+
+        bottom: 25px;
+
+        z-index: 99999;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 11px;
+
+        max-width: calc(100% - 40px);
+
+        padding: 14px 18px;
+
+        background: #071A33;
+
+        color: #FFFFFF;
+
+        border-radius: 9px;
+
+        box-shadow: 0 12px 35px rgba(0,0,0,.2);
+
+        font-size: 12px;
+
+        line-height: 1.6;
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        transform: translateY(15px);
+
+        transition: .25s ease;
+
+    }
+
+
+    .register-toast.show {
+
+        opacity: 1;
+
+        visibility: visible;
+
+        transform: translateY(0);
+
+    }
+
+
+    .register-toast i {
+
+        color: #75B9FF;
+
+    }
+
+
+    .register-toast.error i {
+
+        color: #FF7777;
+
+    }
+
+
+    .register-toast.success i {
+
+        color: #54D69A;
+
+    }
+
+
+    /* =====================================================
+       ACCESSIBILITY
+    ===================================================== */
+
+    .register-form [aria-invalid="true"] {
+
+        border-color: #E31B23 !important;
+
+    }
+
+
+    .register-form .register-field-error {
+
+        display: block;
+
+        margin-top: 5px;
+
+        color: #D91E2B;
+
+        font-size: 10px;
+
+        line-height: 1.5;
+
+    }
+
+
+    .register-form-status:empty {
+
+        display: none;
+
+    }
+
+
+    .register-form-status {
+
+        margin-bottom: 14px;
+
+    }
+
+
+    .register-submit-button:disabled {
+
+        opacity: .65;
+
+        cursor: not-allowed;
+
+    }
+
+
+    @media (max-width: 520px) {
+
+        .register-toast {
+
+            right: 12px;
+
+            bottom: 15px;
+
+            left: 12px;
+
+            max-width: none;
+
+        }
+
+    }
+
+</style>
+
+
+
+<!-- =========================================================
+     GLOBAL REGISTRATION TOAST
+========================================================= -->
+
+<div class="register-toast"
+     id="registerToast"
+     role="status"
+     aria-live="polite">
+
+    <i class="fas fa-info-circle"
+       id="registerToastIcon"></i>
+
+    <span id="registerToastMessage">
+
+        Registration notification.
+
+    </span>
+
+</div>
+
+
+
+<!-- =========================================================
+     REGISTRATION JAVASCRIPT
+========================================================= -->
 
 <script>
 
-function register(){
+document.addEventListener("DOMContentLoaded", function () {
 
-let user={
-name:document.getElementById("name").value,
-email:document.getElementById("email").value,
-phone:document.getElementById("phone").value,
-password:document.getElementById("password").value
-};
 
-if(!user.name || !user.email || !user.phone || !user.password){
-alert("Please fill all fields");
-return;
-}
+    "use strict";
 
-localStorage.setItem("kabiniUser",JSON.stringify(user));
 
-alert("Account created successfully");
+    /* =====================================================
+       ELEMENT REFERENCES
+    ===================================================== */
 
-window.location.href="login.html";
+    const registerForm =
+        document.getElementById("kabiniRegisterForm");
 
-}
 
-function goLogin(){
-window.location.href="login.html";
-}
+    const firstName =
+        document.getElementById("registerFirstName");
+
+
+    const lastName =
+        document.getElementById("registerLastName");
+
+
+    const email =
+        document.getElementById("registerEmail");
+
+
+    const phone =
+        document.getElementById("registerPhone");
+
+
+    const password =
+        document.getElementById("registerPassword");
+
+
+    const confirmPassword =
+        document.getElementById("registerConfirmPassword");
+
+
+    const dateOfBirth =
+        document.getElementById("registerDateOfBirth");
+
+
+    const terms =
+        document.getElementById("registerTermsAccepted");
+
+
+    const submitButton =
+        document.getElementById("registerSubmitButton");
+
+
+    const submitText =
+        document.getElementById("registerSubmitText");
+
+
+    const submitIcon =
+        document.getElementById("registerSubmitIcon");
+
+
+    const formStatus =
+        document.getElementById("registerFormStatus");
+
+
+    const toast =
+        document.getElementById("registerToast");
+
+
+    const toastMessage =
+        document.getElementById("registerToastMessage");
+
+
+    const toastIcon =
+        document.getElementById("registerToastIcon");
+
+
+    /* =====================================================
+       FOOTER YEAR
+    ===================================================== */
+
+    const footerYear =
+        document.getElementById("registerFooterYear");
+
+
+    if (footerYear) {
+
+        footerYear.textContent =
+            new Date().getFullYear();
+
+    }
+
+
+
+    /* =====================================================
+       TOAST NOTIFICATION
+    ===================================================== */
+
+    let toastTimeout;
+
+
+    function showRegisterToast(message, type = "info") {
+
+        if (!toast) return;
+
+
+        toastMessage.textContent = message;
+
+
+        toast.classList.remove(
+            "success",
+            "error",
+            "show"
+        );
+
+
+        if (type === "success") {
+
+            toast.classList.add("success");
+
+            toastIcon.className =
+                "fas fa-check-circle";
+
+        }
+
+        else if (type === "error") {
+
+            toast.classList.add("error");
+
+            toastIcon.className =
+                "fas fa-exclamation-circle";
+
+        }
+
+        else {
+
+            toastIcon.className =
+                "fas fa-info-circle";
+
+        }
+
+
+        requestAnimationFrame(function () {
+
+            toast.classList.add("show");
+
+        });
+
+
+        clearTimeout(toastTimeout);
+
+
+        toastTimeout = setTimeout(function () {
+
+            toast.classList.remove("show");
+
+        }, 4000);
+
+    }
+
+
+
+    /* =====================================================
+       FORM STATUS MESSAGE
+    ===================================================== */
+
+    function setFormStatus(message, type = "info") {
+
+        if (!formStatus) return;
+
+
+        formStatus.textContent = message;
+
+
+        formStatus.className =
+            "register-form-status";
+
+
+        if (type === "error") {
+
+            formStatus.classList.add("error");
+
+        }
+
+        else if (type === "success") {
+
+            formStatus.classList.add("success");
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       FIELD ERROR MANAGEMENT
+    ===================================================== */
+
+    function clearFieldError(field) {
+
+        if (!field) return;
+
+
+        field.removeAttribute("aria-invalid");
+
+
+        const wrapper = field.closest(
+            ".register-form-group, .register-field, .register-input-group"
+        );
+
+
+        if (wrapper) {
+
+            const existingError =
+                wrapper.querySelector(".register-field-error");
+
+
+            if (existingError) {
+
+                existingError.remove();
+
+            }
+
+        }
+
+    }
+
+
+
+    function showFieldError(field, message) {
+
+        if (!field) return;
+
+
+        clearFieldError(field);
+
+
+        field.setAttribute("aria-invalid", "true");
+
+
+        const wrapper = field.closest(
+            ".register-form-group, .register-field, .register-input-group"
+        );
+
+
+        if (wrapper) {
+
+            const error =
+                document.createElement("span");
+
+
+            error.className =
+                "register-field-error";
+
+
+            error.textContent = message;
+
+
+            wrapper.appendChild(error);
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       PASSWORD VISIBILITY CONTROLS
+    ===================================================== */
+
+    function setupPasswordToggle(
+        inputId,
+        buttonId
+    ) {
+
+        const input =
+            document.getElementById(inputId);
+
+
+        const button =
+            document.getElementById(buttonId);
+
+
+        if (!input || !button) return;
+
+
+        button.addEventListener("click", function () {
+
+            const isPassword =
+                input.type === "password";
+
+
+            input.type =
+                isPassword ? "text" : "password";
+
+
+            const icon =
+                button.querySelector("i");
+
+
+            if (icon) {
+
+                icon.className = isPassword
+                    ? "fas fa-eye-slash"
+                    : "fas fa-eye";
+
+            }
+
+
+            button.setAttribute(
+                "aria-label",
+                isPassword
+                    ? "Hide password"
+                    : "Show password"
+            );
+
+
+            button.setAttribute(
+                "aria-pressed",
+                String(isPassword)
+            );
+
+        });
+
+    }
+
+
+
+    setupPasswordToggle(
+        "registerPassword",
+        "registerPasswordToggle"
+    );
+
+
+    setupPasswordToggle(
+        "registerConfirmPassword",
+        "registerConfirmPasswordToggle"
+    );
+
+
+
+    /* =====================================================
+       PASSWORD STRENGTH CALCULATION
+    ===================================================== */
+
+    const strengthBars = [
+
+        document.getElementById("registerStrength1"),
+
+        document.getElementById("registerStrength2"),
+
+        document.getElementById("registerStrength3"),
+
+        document.getElementById("registerStrength4")
+
+    ];
+
+
+    const strengthText =
+        document.getElementById("registerStrengthText");
+
+
+    const passwordTips = {
+
+        length: document.getElementById("registerTipLength"),
+
+        uppercase: document.getElementById("registerTipUppercase"),
+
+        number: document.getElementById("registerTipNumber"),
+
+        symbol: document.getElementById("registerTipSymbol")
+
+    };
+
+
+    function updatePasswordStrength() {
+
+        if (!password) return;
+
+
+        const value = password.value;
+
+
+        const checks = {
+
+            length: value.length >= 8,
+
+            uppercase: /[A-Z]/.test(value),
+
+            number: /[0-9]/.test(value),
+
+            symbol: /[^A-Za-z0-9]/.test(value)
+
+        };
+
+
+        Object.keys(checks).forEach(function (key) {
+
+            const tip = passwordTips[key];
+
+
+            if (tip) {
+
+                tip.classList.toggle(
+                    "completed",
+                    checks[key]
+                );
+
+
+                const icon = tip.querySelector("i");
+
+
+                if (icon) {
+
+                    icon.className = checks[key]
+                        ? "fas fa-check-circle"
+                        : "far fa-circle";
+
+                }
+
+            }
+
+        });
+
+
+        const score = Object.values(checks).filter(Boolean).length;
+
+
+        strengthBars.forEach(function (bar, index) {
+
+            if (!bar) return;
+
+
+            bar.classList.toggle(
+                "active",
+                index < score
+            );
+
+        });
+
+
+        if (strengthText) {
+
+            const labels = [
+
+                "Enter a password",
+
+                "Very weak",
+
+                "Weak",
+
+                "Good",
+
+                "Strong"
+
+            ];
+
+
+            strengthText.textContent =
+                value.length === 0
+                    ? labels[0]
+                    : labels[score];
+
+        }
+
+
+        return {
+
+            score: score,
+
+            checks: checks
+
+        };
+
+    }
+
+
+
+    if (password) {
+
+        password.addEventListener(
+            "input",
+            updatePasswordStrength
+        );
+
+    }
+
+
+
+    /* =====================================================
+       EMAIL VALIDATION
+    ===================================================== */
+
+    function isValidEmail(value) {
+
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(
+            value.trim()
+        );
+
+    }
+
+
+
+    /* =====================================================
+       NIGERIAN PHONE VALIDATION
+    ===================================================== */
+
+    function isValidNigerianPhone(value) {
+
+        const digits =
+            value.replace(/\D/g, "");
+
+
+        const normalized =
+            digits.startsWith("234")
+                ? digits.slice(3)
+                : digits.startsWith("0")
+                    ? digits.slice(1)
+                    : digits;
+
+
+        return /^[789][01]\d{8}$/.test(normalized);
+
+    }
+
+
+
+    /* =====================================================
+       DATE OF BIRTH VALIDATION
+    ===================================================== */
+
+    function isValidDateOfBirth(value) {
+
+        if (!value) return false;
+
+
+        const birthDate =
+            new Date(value + "T00:00:00");
+
+
+        if (Number.isNaN(birthDate.getTime())) {
+
+            return false;
+
+        }
+
+
+        const today = new Date();
+
+
+        if (birthDate >= today) {
+
+            return false;
+
+        }
+
+
+        let age =
+            today.getFullYear() - birthDate.getFullYear();
+
+
+        const monthDifference =
+            today.getMonth() - birthDate.getMonth();
+
+
+        if (
+            monthDifference < 0 ||
+            (
+                monthDifference === 0 &&
+                today.getDate() < birthDate.getDate()
+            )
+        ) {
+
+            age--;
+
+        }
+
+
+        /*
+         * This marketplace registration flow is
+         * intended for adult account holders.
+         */
+
+        return age >= 18;
+
+    }
+
+
+
+    /* =====================================================
+       INDIVIDUAL FIELD VALIDATION
+    ===================================================== */
+
+    function validateField(field) {
+
+        if (!field) return true;
+
+
+        const value =
+            field.value.trim();
+
+
+        clearFieldError(field);
+
+
+        if (field === firstName) {
+
+            if (value.length < 2) {
+
+                showFieldError(
+                    field,
+                    "Enter your first name."
+                );
+
+                return false;
+
+            }
+
+        }
+
+
+        if (field === lastName) {
+
+            if (value.length < 2) {
+
+                showFieldError(
+                    field,
+                    "Enter your last name."
+                );
+
+                return false;
+
+            }
+
+        }
+
+
+        if (field === email) {
+
+            if (!isValidEmail(value)) {
+
+                showFieldError(
+                    field,
+                    "Enter a valid email address."
+                );
+
+                return false;
+
+            }
+
+        }
+
+
+        if (field === phone) {
+
+            if (!isValidNigerianPhone(value)) {
+
+                showFieldError(
+                    field,
+                    "Enter a valid Nigerian mobile number."
+                );
+
+                return false;
+
+            }
+
+        }
+
+
+        if (field === password) {
+
+            const strength =
+                updatePasswordStrength();
+
+
+            if (strength.score < 3) {
+
+                showFieldError(
+                    field,
+                    "Improve your password using at least three security requirements."
+                );
+
+                return false;
+
+            }
+
+        }
+
+
+        if (field === confirmPassword) {
+
+            if (
+                value.length === 0 ||
+                value !== password.value
+            ) {
+
+                showFieldError(
+                    field,
+                    "Your passwords do not match."
+                );
+
+                return false;
+
+            }
+
+        }
+
+
+        if (field === dateOfBirth) {
+
+            if (!isValidDateOfBirth(value)) {
+
+                showFieldError(
+                    field,
+                    "Registration requires a valid date of birth and an adult account holder."
+                );
+
+                return false;
+
+            }
+
+        }
+
+
+        return true;
+
+    }
+
+
+
+    /* =====================================================
+       LIVE FIELD VALIDATION
+    ===================================================== */
+
+    const validationFields = [
+
+        firstName,
+
+        lastName,
+
+        email,
+
+        phone,
+
+        password,
+
+        confirmPassword,
+
+        dateOfBirth
+
+    ];
+
+
+    validationFields.forEach(function (field) {
+
+        if (!field) return;
+
+
+        field.addEventListener("blur", function () {
+
+            if (field.value.trim()) {
+
+                validateField(field);
+
+            }
+
+        });
+
+
+        field.addEventListener("input", function () {
+
+            if (
+                field.hasAttribute("aria-invalid")
+            ) {
+
+                clearFieldError(field);
+
+            }
+
+
+            if (
+                field === password &&
+                confirmPassword &&
+                confirmPassword.value
+            ) {
+
+                if (
+                    confirmPassword.value !== password.value
+                ) {
+
+                    showFieldError(
+                        confirmPassword,
+                        "Your passwords do not match."
+                    );
+
+                }
+
+                else {
+
+                    clearFieldError(confirmPassword);
+
+                }
+
+            }
+
+        });
+
+    });
+
+
+
+    /* =====================================================
+       TERMS CHECKBOX VALIDATION
+    ===================================================== */
+
+    if (terms) {
+
+        terms.addEventListener("change", function () {
+
+            const error =
+                document.getElementById("registerTermsError");
+
+
+            if (terms.checked && error) {
+
+                error.textContent = "";
+
+            }
+
+        });
+
+    }
+
+
+
+    /* =====================================================
+       FULL REGISTRATION VALIDATION
+    ===================================================== */
+
+    function validateRegistrationForm() {
+
+        let valid = true;
+
+
+        setFormStatus("");
+
+
+        validationFields.forEach(function (field) {
+
+            if (!validateField(field)) {
+
+                valid = false;
+
+            }
+
+        });
+
+
+        if (terms && !terms.checked) {
+
+            valid = false;
+
+
+            const termsError =
+                document.getElementById("registerTermsError");
+
+
+            if (termsError) {
+
+                termsError.textContent =
+                    "You must accept the Terms and Privacy Policy to continue.";
+
+            }
+
+        }
+
+
+        if (!valid) {
+
+            setFormStatus(
+                "Please review the highlighted fields before continuing.",
+                "error"
+            );
+
+
+            showRegisterToast(
+                "Some registration information needs attention.",
+                "error"
+            );
+
+
+            const firstInvalid =
+                registerForm.querySelector('[aria-invalid="true"]');
+
+
+            if (firstInvalid) {
+
+                firstInvalid.focus();
+
+            }
+
+        }
+
+
+        return valid;
+
+    }
+
+
+
+    /* =====================================================
+       REGISTRATION SUBMISSION
+    ===================================================== */
+
+    if (registerForm) {
+
+        registerForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                if (!validateRegistrationForm()) {
+
+                    return;
+
+                }
+
+
+                /*
+                 * IMPORTANT:
+                 *
+                 * No backend registration endpoint
+                 * is connected at this stage.
+                 *
+                 * Do not store passwords in localStorage.
+                 * Do not create a fake user session.
+                 * Do not redirect to the account dashboard.
+                 */
+
+
+                setFormStatus(
+                    "Your information passed the front-end checks. Account creation is not yet available because the secure registration service has not been connected.",
+                    "info"
+                );
+
+
+                showRegisterToast(
+                    "Form validated. Secure account registration is not connected yet.",
+                    "info"
+                );
+
+
+                if (submitButton) {
+
+                    submitButton.disabled = false;
+
+                }
+
+
+                if (submitText) {
+
+                    submitText.textContent =
+                        "Create Account";
+
+                }
+
+
+                if (submitIcon) {
+
+                    submitIcon.className =
+                        "fas fa-user-plus";
+
+                }
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       GOOGLE REGISTRATION PLACEHOLDER
+    ===================================================== */
+
+    const googleButton =
+        document.getElementById("registerGoogleButton");
+
+
+    if (googleButton) {
+
+        googleButton.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+
+                showRegisterToast(
+                    "Google account registration requires Google OAuth configuration.",
+                    "info"
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       PHONE REGISTRATION PLACEHOLDER
+    ===================================================== */
+
+    const phoneButton =
+        document.getElementById("registerPhoneButton");
+
+
+    if (phoneButton) {
+
+        phoneButton.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+
+                showRegisterToast(
+                    "Phone verification will become available after the SMS verification service is connected.",
+                    "info"
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       INITIAL PAGE STATE
+    ===================================================== */
+
+    updatePasswordStrength();
+
+
+    console.log(
+        "KABINI registration interface initialized."
+    );
+
+
+});
 
 </script>
 
+
+
+<!-- =========================================================
+     KABINI SHARED JAVASCRIPT FILES
+========================================================= -->
+
+<script src="js/products.js"></script>
+
+<script src="js/app.js"></script>
+
+<script src="js/cart.js"></script>
+
+<script src="js/wishlist.js"></script>
+
+<script src="js/search.js"></script>
+
+<script src="js/filters.js"></script>
+
+<script src="js/chatbot.js"></script>
+
+<script src="js/whatsapp.js"></script>
+
+<script src="js/instagram.js"></script>
+
+<script src="js/animations.js"></script>
+
+<script src="js/register.js"></script>
+
+
+
+<!-- =========================================================
+     END REGISTRATION PAGE
+========================================================= -->
+
+</div>
+
 </body>
+
 </html>
